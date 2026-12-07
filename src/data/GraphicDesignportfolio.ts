@@ -1,13 +1,13 @@
-import bercoffPackaging from "@/assets/projects/bercoff-tea-packaging-portfolio-showcase.png";
-import bercoffTeaCollection from "@/assets/projects/six-bercoff-teas-on-a-luxe-display.png";
-import bestieBitesPackaging from "@/assets/projects/bestie-bites-packaging-portfolio.png";
-import bestieBitesJars from "@/assets/projects/bestie-bites-premium-jar-showcase.png";
-import moonLightPackaging from "@/assets/projects/moon-light-cosmetic-packaging-showcase.png";
-import moonLightDisplay from "@/assets/projects/moon-light-luxury-cosmetics-display.png";
-import natureNestIdentity from "@/assets/projects/nature-nest-brand-identity.jpg";
-import roseRadianceIdentity from "@/assets/projects/rose-radiance-brand-identity.jpg";
-import suaadFitBizIdentity from "@/assets/projects/suaad-fitbiz-brand-identity.jpg";
-import fitFoodieIdentity from "@/assets/projects/fit-foodie-brand-identity.png";
+import bercoffPackaging from "@/assets/Projects/bercoff-tea-packaging-portfolio-showcase.png";
+import bercoffTeaCollection from "@/assets/Projects/six-bercoff-teas-on-a-luxe-display.png";
+import bestieBitesPackaging from "@/assets/Projects/bestie-bites-packaging-portfolio.png";
+import bestieBitesJars from "@/assets/Projects/bestie-bites-premium-jar-showcase.png";
+import moonLightPackaging from "@/assets/Projects/moon-light-cosmetic-packaging-showcase.png";
+import moonLightDisplay from "@/assets/Projects/moon-light-luxury-cosmetics-display.png";
+import natureNestIdentity from "@/assets/Projects/nature-nest-brand-identity.jpg";
+import roseRadianceIdentity from "@/assets/Projects/rose-radiance-brand-identity.jpg";
+import suaadFitBizIdentity from "@/assets/Projects/suaad-fitbiz-brand-identity.jpg";
+import fitFoodieIdentity from "@/assets/Projects/fit-foodie-brand-identity.png";
 
 type GraphicDesignProject = {
   client: string;
