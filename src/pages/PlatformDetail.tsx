@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, BarChart3, Bookmark, ChartPie, Diamond, Heart, MessageCircle, MoreHorizontal, Network, Radar, Repeat2, Search, Send, ThumbsUp, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3, Bell, Bookmark, CalendarDays, ChartPie, Database, Diamond, Eye, Heart, Mail, MessageCircle, MoreHorizontal, Network, Play, Radar, Repeat2, Search, Send, Settings2, ShoppingCart, Sparkles, Target, ThumbsUp, UsersRound, Workflow, Wrench, Zap } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
 import { categoryPageSlug, type platformBySlug } from "@/data/site";
@@ -176,7 +176,7 @@ type MetaAdCreative = CreativeStory & {
   intro: string;
   clientName: string;
   storyName: string;
-  logoMonogram: string;
+  logoSrc: string;
   followers: string;
   reactions: number;
 };
@@ -186,7 +186,7 @@ const META_AD_CREATIVES: MetaAdCreative[] = [
     title: "ProPlan Engineering",
     clientName: "ProPlan Engineering",
     storyName: "ProPlan",
-    logoMonogram: "P",
+    logoSrc: "/meta-ads/client-logos/proplan-engineering.webp",
     followers: "8.2K",
     reactions: 624,
     intro: "Planning, design and project coordination for smarter, safer builds.",
@@ -197,7 +197,7 @@ const META_AD_CREATIVES: MetaAdCreative[] = [
     title: "SkillSpring Academy",
     clientName: "SkillSpring Academy",
     storyName: "SkillSpring",
-    logoMonogram: "SS",
+    logoSrc: "/meta-ads/client-logos/skillspring-academy.webp",
     followers: "11.6K",
     reactions: 583,
     intro: "Flexible online courses for modern careers.",
@@ -208,7 +208,7 @@ const META_AD_CREATIVES: MetaAdCreative[] = [
     title: "ShopVerse Weekend Sale",
     clientName: "ShopVerse",
     storyName: "ShopVerse",
-    logoMonogram: "SV",
+    logoSrc: "/meta-ads/client-logos/shopverse.webp",
     followers: "5.4K",
     reactions: 712,
     intro: "A limited-time offer for shoppers ready to find something new.",
@@ -219,7 +219,7 @@ const META_AD_CREATIVES: MetaAdCreative[] = [
     title: "FitPulse Fitness App",
     clientName: "FitPulse Fitness App",
     storyName: "FitPulse",
-    logoMonogram: "F",
+    logoSrc: "/meta-ads/client-logos/fitpulse.webp",
     followers: "18.4K",
     reactions: 756,
     intro: "Workouts, progress tracking and motivation in one app.",
@@ -230,7 +230,7 @@ const META_AD_CREATIVES: MetaAdCreative[] = [
     title: "SoftFlow Solutions",
     clientName: "SoftFlow Solutions",
     storyName: "SoftFlow",
-    logoMonogram: "S",
+    logoSrc: "/meta-ads/client-logos/softflow-solutions.webp",
     followers: "3.8K",
     reactions: 492,
     intro: "Custom software, system integration and scalable solutions.",
@@ -245,8 +245,8 @@ function MetaAdFeedGroup({ duplicate = false }: { duplicate?: boolean }) {
       {META_AD_CREATIVES.map((creative) => (
         <article className="meta-feed-post" key={creative.title}>
           <div className="flex items-center gap-2.5 px-3 py-2.5">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-volt via-[#16d44e] to-[#0b7759] text-[0.55rem] font-bold text-white shadow-sm ring-1 ring-volt/60" aria-hidden="true">
-              {creative.logoMonogram}
+            <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm ring-1 ring-ink/15">
+              <img src={creative.logoSrc} alt="" aria-hidden="true" className="h-full w-full object-cover" />
             </span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[0.7rem] font-semibold">{creative.clientName}</span>
@@ -320,12 +320,10 @@ function MetaAdsPhone() {
             </div>
           </div>
           <div className="flex shrink-0 items-start justify-between px-3 pb-2 pt-1">
-            {META_AD_CREATIVES.map((creative, index) => (
+            {META_AD_CREATIVES.map((creative) => (
               <div className="flex w-14 flex-col items-center gap-1" key={creative.clientName}>
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-tr from-[#ff8c35] via-[#d64a8a] to-[#7843b8] p-[2px]">
-                  <span className="grid h-full w-full place-items-center rounded-full border-2 border-white bg-gradient-to-br from-volt via-[#16d44e] to-[#0b7759] text-[0.55rem] font-bold text-white">
-                    {creative.logoMonogram}
-                  </span>
+                  <img src={creative.logoSrc} alt="" aria-hidden="true" className="h-full w-full rounded-full border-2 border-white object-cover" />
                 </span>
                 <span className="max-w-full truncate text-[0.48rem] text-ink/70">{creative.storyName}</span>
               </div>
@@ -738,6 +736,501 @@ function LinkedInGrowthSection() {
   );
 }
 
+const TIKTOK_GOALS = [
+  { icon: Eye, title: "Awareness", description: "Put your brand in front of the right people as they explore new ideas." },
+  { icon: UsersRound, title: "Leads", description: "Turn interested viewers into qualified conversations and enquiries." },
+  { icon: ShoppingCart, title: "Sales", description: "Build a clear path from discovery to product pages and purchase." },
+];
+
+const TIKTOK_PROCESS = [
+  { icon: Search, title: "Research", description: "Understand your audience, category and the conversations already happening." },
+  { icon: Play, title: "Create", description: "Develop native-feeling hooks and short-form video concepts worth watching." },
+  { icon: Target, title: "Launch", description: "Match objectives, audiences and placements to the outcome you want." },
+  { icon: BarChart3, title: "Optimize", description: "Test, learn and refine campaigns using performance signals." },
+];
+
+const TIKTOK_FORMATS = [
+  { icon: Play, kind: "feed", title: "In-Feed Ads", description: "Native video placements designed to earn attention in the For You feed.", label: "In-feed", tone: "from-volt via-aqua to-deep" },
+  { icon: Sparkles, kind: "spark", title: "Spark Ads", description: "Boost organic posts while keeping the familiar feel and engagement of the original.", label: "Spark", tone: "from-aqua via-[#46a8bb] to-deep" },
+  { icon: ShoppingCart, kind: "shopping", title: "Video Shopping Ads", description: "Bring product storytelling and a direct shopping action together.", label: "Shop", tone: "from-[#8ccf5d] via-aqua to-deep" },
+  { icon: UsersRound, kind: "lead", title: "Lead Generation Ads", description: "Make it easy for interested viewers to take the next step and enquire.", label: "Leads", tone: "from-deep via-[#14636a] to-volt/80" },
+];
+
+const TIKTOK_STRENGTHS = [
+  { icon: Sparkles, title: "Creative-first", description: "Ideas built to stop the scroll and make your offer easy to remember." },
+  { icon: UsersRound, title: "Audience-focused", description: "Campaigns shaped around your ideal customer, not broad assumptions." },
+  { icon: BarChart3, title: "Performance monitored", description: "Track the metrics that show whether attention is turning into action." },
+  { icon: Target, title: "One accountable team", description: "Strategy, creative, campaign management and reporting work together." },
+];
+
+function TikTokAdsHero({ platform }: { platform: Platform }) {
+  const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
+
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(780px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">
+              {platform.category.short}
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Turn TikTok attention into <span className="text-volt">real growth.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+            Creative, targeted, performance-driven TikTok campaigns that connect the scroll to your business goals.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Get started</Button>
+            <Button to="/contact" variant="ghost">Book a strategy call</Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            <span>Creative strategy</span>
+            <span>Audience testing</span>
+            <span>Performance insights</span>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[460px] py-8 sm:py-12" role="img" aria-label="TikTok-style campaign preview showing a sponsored video and engagement actions">
+          <span className="absolute left-0 top-[15%] z-20 rounded-full bg-volt px-4 py-2 text-xs font-semibold text-ink shadow-lg sm:-left-3 sm:text-sm">Discovered</span>
+          <span className="absolute right-0 top-[43%] z-20 rounded-full bg-aqua px-4 py-2 text-xs font-semibold text-ink shadow-lg sm:-right-2 sm:text-sm">Added to cart</span>
+          <span className="absolute bottom-[13%] left-1 z-20 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow-lg sm:left-0 sm:text-sm">New lead</span>
+
+          <div className="relative mx-auto h-[450px] w-[min(74vw,270px)] rounded-[2.8rem] border-[7px] border-[#172627] bg-[#070d0d] p-[5px] shadow-[0_35px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/20 sm:h-[500px] sm:w-[290px]">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-[2.2rem] bg-deep">
+              <div className="flex h-11 shrink-0 items-center justify-between px-5 pt-1 text-[0.65rem] font-semibold">
+                <span>9:41</span>
+                <span className="h-4 w-20 rounded-full bg-black" aria-hidden="true" />
+                <span className="text-xs">•••</span>
+              </div>
+              <div className="flex shrink-0 justify-center gap-5 py-2 text-[0.65rem] font-semibold text-white/55">
+                <span>Following</span><span className="border-b-2 border-volt pb-1 text-white">For You</span>
+              </div>
+              <div className="tiktok-feed-window relative min-h-0 flex-1">
+                <div className="tiktok-feed-track">
+                  {[
+                    { eyebrow: "Make your next move", title: "A better way to grow.", caption: "Stories and offers made for the people you want to reach.", background: "bg-gradient-to-br from-deep via-[#14515a] to-ink" },
+                    { eyebrow: "Built around you", title: "Find your next favorite.", caption: "Show up with a message that feels made for your audience.", background: "bg-gradient-to-br from-[#14636a] via-deep to-ink" },
+                    { eyebrow: "Make your next move", title: "A better way to grow.", caption: "Stories and offers made for the people you want to reach.", background: "bg-gradient-to-br from-deep via-[#14515a] to-ink" },
+                    { eyebrow: "Make your next move", title: "A better way to grow.", caption: "Stories and offers made for the people you want to reach.", background: "bg-gradient-to-br from-deep via-[#14515a] to-ink" },
+                  ].map((slide, index) => (
+                    <div className={`tiktok-feed-slide ${slide.background}`} key={`${slide.title}-${index}`}>
+                      <div className="absolute -right-12 top-12 h-52 w-52 rounded-full border-[26px] border-volt/70" aria-hidden="true" />
+                      <div className="absolute -left-14 top-24 h-40 w-40 rounded-full bg-aqua/30 blur-2xl" aria-hidden="true" />
+                      <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.55rem] font-medium uppercase tracking-[0.18em] text-aqua backdrop-blur">
+                        Sponsored story
+                      </div>
+                      <div className="relative z-10 mb-auto mt-20 max-w-[190px] px-4">
+                        <p className="font-label text-[0.6rem] uppercase tracking-[0.2em] text-volt">{slide.eyebrow}</p>
+                        <p className="mt-2 font-display text-3xl font-semibold leading-tight text-white">{slide.title}</p>
+                        <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-volt px-3 py-2 text-[0.65rem] font-semibold text-ink">
+                          Discover more <ArrowUpRight size={13} />
+                        </span>
+                      </div>
+                      <div className="absolute bottom-4 left-4 z-10 max-w-[185px] text-white">
+                        <p className="text-xs font-semibold">@yourbrand · Sponsored</p>
+                        <p className="mt-1 text-[0.62rem] leading-relaxed text-white/75">{slide.caption}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="absolute bottom-24 right-3 z-10 flex flex-col items-center gap-4 text-white">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Heart size={17} fill="currentColor" /></span>
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur"><MessageCircle size={17} /></span>
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Bookmark size={16} /></span>
+                </div>
+              </div>
+              <div className="flex h-11 shrink-0 items-center justify-around border-t border-white/10 bg-ink text-[0.55rem] text-white/65">
+                <span>Home</span><span>Discover</span><span className="grid h-6 w-7 place-items-center rounded-md border border-white/60 text-sm text-white">+</span><span>Inbox</span><span>Profile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TikTokAdsSections() {
+  return (
+    <>
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">From discovery to action</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Your next customers are already scrolling.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3" data-stagger>
+            {TIKTOK_GOALS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className={`flex min-h-[230px] flex-col justify-between rounded-[24px] p-7 text-ink sm:p-8 ${index === 0 ? "bg-ink text-white" : index === 1 ? "bg-mint" : "bg-aqua"}`}>
+                <Icon size={34} strokeWidth={1.7} aria-hidden="true" />
+                <div>
+                  <h3 className="text-2xl">{title}</h3>
+                  <p className={`mt-2 max-w-sm leading-relaxed ${index === 0 ? "text-aqua/75" : "text-deep/70"}`}>{description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-lavender py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">A repeatable growth process</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Creative that captures attention.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {TIKTOK_PROCESS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="rounded-[24px] border border-ink/5 bg-white p-6 sm:p-7">
+                <span className={`grid h-14 w-14 place-items-center rounded-full ${index === 0 ? "bg-volt" : index === 1 ? "bg-aqua" : index === 2 ? "bg-mint" : "bg-deep text-volt"}`}>
+                  <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <p className="mt-6 font-label text-xs text-deep/45">0{index + 1}</p>
+                <h3 className="mt-2 text-xl text-ink">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-deep/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-aqua/60">Formats built for different moments</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">The right format for every goal.</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-aqua/70">We match each campaign objective with the format, message and next step that make sense for your audience.</p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {TIKTOK_FORMATS.map(({ icon: Icon, kind, title, description, label, tone }) => (
+              <article key={title} className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+                <div className="relative mx-auto mb-6 aspect-[0.68] max-w-[190px] overflow-hidden rounded-[24px] border-[5px] border-[#192725] bg-deep p-1.5 shadow-xl">
+                  <div className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[18px] bg-gradient-to-br ${tone} p-3`}>
+                    <span className="self-start rounded-full bg-black/35 px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-wide text-white">{label}</span>
+                    <div className={`tiktok-format-scene tiktok-format-scene--${kind} relative grid flex-1 place-items-center`}>
+                      {kind === "feed" && (
+                        <>
+                          <span className="tiktok-video-orb absolute h-28 w-28 rounded-full border-[14px] border-volt/70" />
+                          <span className="relative grid h-14 w-14 place-items-center rounded-full bg-ink/70 text-white"><Icon size={25} aria-hidden="true" /></span>
+                          <span className="absolute bottom-3 left-0 right-0 text-center text-[0.65rem] font-semibold text-white">Made for your next move</span>
+                        </>
+                      )}
+                      {kind === "spark" && (
+                        <div className="tiktok-creator-card w-full rounded-2xl border border-white/30 bg-ink/60 p-3 text-white backdrop-blur">
+                          <span className="grid h-10 w-10 place-items-center rounded-full bg-volt text-ink"><UsersRound size={20} aria-hidden="true" /></span>
+                          <p className="mt-3 text-[0.62rem] font-semibold">Creator story</p>
+                          <p className="mt-1 text-[0.52rem] text-white/75">Real voices. Real engagement.</p>
+                          <span className="mt-3 flex items-center gap-1 text-[0.52rem] text-aqua"><Heart size={11} fill="currentColor" /> Community approved</span>
+                        </div>
+                      )}
+                      {kind === "shopping" && (
+                        <div className="tiktok-product-demo w-full rounded-2xl bg-white p-3 text-ink shadow-xl">
+                          <span className="grid h-20 place-items-center rounded-xl bg-gradient-to-br from-mint to-aqua text-deep"><ShoppingCart size={34} strokeWidth={1.5} aria-hidden="true" /></span>
+                          <p className="mt-3 text-[0.6rem] font-semibold">Your next favorite</p>
+                          <p className="mt-1 text-[0.55rem] text-deep/65">Featured product</p>
+                          <span className="mt-3 block rounded-full bg-volt px-2 py-1.5 text-center text-[0.55rem] font-semibold">Shop now</span>
+                        </div>
+                      )}
+                      {kind === "lead" && (
+                        <div className="tiktok-lead-card w-full rounded-2xl bg-white p-3 text-ink shadow-xl">
+                          <p className="text-[0.62rem] font-semibold">Let’s find your fit.</p>
+                          <p className="mt-1 text-[0.5rem] text-deep/65">Get a plan made for you.</p>
+                          <span className="mt-3 block rounded-md border border-ink/10 px-2 py-2 text-[0.48rem] text-deep/45">Your name</span>
+                          <span className="mt-2 block rounded-md border border-ink/10 px-2 py-2 text-[0.48rem] text-deep/45">Email address</span>
+                          <span className="tiktok-lead-cta mt-3 block rounded-full bg-volt px-2 py-1.5 text-center text-[0.55rem] font-semibold">Get started</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <span className="block h-2 w-4/5 rounded-full bg-white/90" />
+                      <span className="block h-2 w-3/5 rounded-full bg-white/55" />
+                      <span className="mt-3 block rounded-full bg-volt px-3 py-2 text-center text-[0.62rem] font-semibold text-ink">Explore now</span>
+                    </div>
+                  </div>
+                </div>
+                <h3 className="text-xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-aqua/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-aqua py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/60">From strategy through reporting</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">One team, strategy to results.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {TIKTOK_STRENGTHS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="border-t-4 border-volt pt-5">
+                <Icon size={30} strokeWidth={1.7} className="text-deep" aria-hidden="true" />
+                <p className="mt-5 font-label text-xs text-deep/45">0{index + 1}</p>
+                <h3 className="mt-2 text-xl text-ink">{title}</h3>
+                <p className="mt-2 leading-relaxed text-deep/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+const GHL_BENEFITS = [
+  { icon: Database, title: "Centralize data", description: "Keep contacts, activity and conversations in one organized place." },
+  { icon: Zap, title: "Automate tasks", description: "Build reliable replies, follow-ups and reminders around your process." },
+  { icon: Eye, title: "Never miss a lead", description: "See where every opportunity sits and what needs attention next." },
+  { icon: MessageCircle, title: "Engage customers", description: "Coordinate email, SMS and conversations from one system." },
+];
+
+const GHL_SETUP_STEPS = [
+  { icon: Search, title: "Plan", description: "Map your customer journey, team needs and existing tools." },
+  { icon: Workflow, title: "Set up CRM", description: "Configure pipelines, custom fields and ownership rules." },
+  { icon: Zap, title: "Automate", description: "Connect practical workflows to your lead and sales process." },
+  { icon: BarChart3, title: "Optimize", description: "Review activity and refine the system as your team grows." },
+];
+
+const GHL_AUTOMATIONS = [
+  { icon: Zap, title: "Lead response", description: "Send a timely first reply." },
+  { icon: CalendarDays, title: "Reminders", description: "Confirm bookings and appointments." },
+  { icon: Mail, title: "Nurturing", description: "Guide prospects with useful follow-ups." },
+  { icon: Repeat2, title: "Follow-up", description: "Keep conversations moving forward." },
+  { icon: Bell, title: "Team alerts", description: "Let the right person know what changed." },
+];
+
+const GHL_PARTNERSHIP = [
+  { icon: UsersRound, title: "Custom CRM", description: "Built around your process." },
+  { icon: Zap, title: "Smart automation", description: "Practical, not overbuilt." },
+  { icon: Network, title: "Connected operations", description: "Connect leads to sales." },
+  { icon: Wrench, title: "Ongoing support", description: "Improve and maintain your system." },
+  { icon: Settings2, title: "One team", description: "Support from setup through growth." },
+];
+
+function GoHighLevelPipeline() {
+  const stages = [
+    { title: "New", name: "Jordan Smith", detail: "Website enquiry", count: "08" },
+    { title: "Contacted", name: "Jordan Smith", detail: "Follow-up sent", count: "04" },
+    { title: "Booked", name: "Jordan Smith", detail: "Consultation set", count: "03" },
+  ];
+
+  return (
+    <div className="ghl-pipeline-board relative rounded-[24px] border border-white/10 bg-[#09272c] p-3 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.8)] sm:rounded-[28px] sm:p-5" role="img" aria-label="CRM pipeline showing a lead progressing from new to contacted and booked">
+      <div className="ghl-pipeline-path" aria-hidden="true"><span /></div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {stages.map((stage, index) => (
+          <div className="ghl-pipeline-column min-h-[220px] rounded-xl bg-ink/80 p-2 sm:min-h-[270px] sm:rounded-2xl sm:p-3" key={stage.title}>
+            <div className="mb-3 flex items-center justify-between gap-1 text-[0.62rem] font-semibold text-aqua/75 sm:mb-4 sm:text-sm">
+              <span className="truncate">{stage.title}</span>
+              <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[0.5rem] sm:text-[0.6rem]">{stage.count}</span>
+            </div>
+            <div className={`ghl-pipeline-card rounded-lg border border-white/5 p-2 sm:rounded-xl sm:p-3 ${index === 0 ? "ghl-pipeline-card--one" : index === 1 ? "ghl-pipeline-card--two" : "ghl-pipeline-card--three"}`}>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-aqua/20 text-[0.45rem] font-semibold text-aqua sm:h-7 sm:w-7 sm:text-[0.55rem]">JS</span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[0.48rem] font-semibold text-white sm:text-[0.62rem]">{stage.name}</span>
+                  <span className="block truncate text-[0.42rem] text-aqua/50 sm:text-[0.52rem]">{stage.detail}</span>
+                </span>
+              </div>
+              <span className="mt-2 block h-1 w-4/5 rounded-full bg-aqua/20" />
+              <span className="mt-1.5 block h-1 w-1/2 rounded-full bg-aqua/10" />
+              <span className="mt-2 inline-flex rounded-full bg-volt/15 px-1.5 py-0.5 text-[0.42rem] font-medium text-volt sm:text-[0.5rem]">
+                {index === 2 ? "Appointment" : index === 1 ? "Follow-up" : "New lead"}
+              </span>
+            </div>
+            {index === 0 && (
+              <div className="mt-2 rounded-lg border border-white/5 bg-white/[0.03] p-2 sm:rounded-xl sm:p-3" aria-hidden="true">
+                <span className="block h-1 w-3/4 rounded-full bg-white/20" />
+                <span className="mt-2 block h-1 w-1/2 rounded-full bg-white/10" />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="ghl-pipeline-toast absolute -bottom-4 right-3 inline-flex items-center gap-2 rounded-full bg-volt px-3 py-2 text-[0.62rem] font-semibold text-ink shadow-lg sm:right-6 sm:px-4 sm:text-sm">
+        <span className="h-2 w-2 rounded-full bg-ink/60" aria-hidden="true" />
+        New lead received
+      </div>
+    </div>
+  );
+}
+
+function GoHighLevelHero({ platform }: { platform: Platform }) {
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">GoHighLevel CRM · Connected growth</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Turn your CRM into a <span className="text-volt">growth engine.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+            GoHighLevel systems that bring marketing, sales and communication together.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Get started</Button>
+            <Button to="/contact" variant="ghost">Book a strategy call</Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            <span>CRM setup</span>
+            <span>Workflow automation</span>
+            <span>Lead management</span>
+          </div>
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-[680px] px-1 py-6 sm:px-4 sm:py-10">
+          <GoHighLevelPipeline />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GoHighLevelHub() {
+  const nodes = [
+    { x: 240, y: 50, label: "Leads" },
+    { x: 90, y: 110, label: "Email" },
+    { x: 390, y: 110, label: "SMS" },
+    { x: 90, y: 290, label: "Booking" },
+    { x: 390, y: 290, label: "Pipeline" },
+    { x: 240, y: 350, label: "Reports" },
+  ];
+
+  return (
+    <svg viewBox="0 0 480 400" role="img" aria-label="GoHighLevel CRM connected to leads, email, SMS, booking, pipeline and reports" className="mx-auto w-full max-w-[520px]">
+      {nodes.map(({ x, y, label }) => (
+        <g key={label}>
+          <line x1="240" y1="200" x2={x} y2={y} stroke="#0c3640" strokeOpacity="0.18" strokeWidth="2" strokeDasharray="4 5" />
+          <circle cx={x} cy={y} r="37" fill="#ffffff" stroke="#0c3640" strokeOpacity="0.15" strokeWidth="2" />
+          <text x={x} y={y + 5} fill="#0c3640" fontSize="13" fontWeight="600" textAnchor="middle">{label}</text>
+        </g>
+      ))}
+      <circle cx="240" cy="200" r="52" fill="#1fe607" />
+      <text x="240" y="207" fill="#09272c" fontSize="20" fontWeight="800" textAnchor="middle">CRM</text>
+    </svg>
+  );
+}
+
+function GoHighLevelSections() {
+  return (
+    <>
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">One connected platform</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Bring your customer journey together.</h2>
+          </div>
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <GoHighLevelHub />
+            <p className="max-w-xl text-2xl font-medium leading-relaxed text-deep sm:text-3xl">
+              CRM setup, automation, lead management, booking and messaging, connected.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-lavender py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">A clearer way to work</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">More control. Less manual work.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {GHL_BENEFITS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="rounded-[24px] border border-ink/5 bg-white p-6 sm:p-7">
+                <span className={`grid h-14 w-14 place-items-center rounded-full ${index === 0 ? "bg-volt" : index === 1 ? "bg-aqua" : index === 2 ? "bg-mint" : "bg-deep text-volt"}`}>
+                  <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 text-xl text-ink">{title}</h3>
+                <p className="mt-2 leading-relaxed text-deep/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">A practical implementation path</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">From setup to full automation.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {GHL_SETUP_STEPS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="relative rounded-[24px] border border-ink/10 bg-white p-6 text-center sm:p-7">
+                <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${index === 0 ? "bg-volt" : index === 1 ? "bg-aqua" : index === 2 ? "bg-mint" : "bg-deep text-volt"}`}>
+                  <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <p className="mt-5 font-label text-xs text-deep/45">STEP 0{index + 1}</p>
+                <h3 className="mt-2 text-xl text-ink">{title}</h3>
+                <p className="mt-2 leading-relaxed text-deep/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-aqua/60">Workflows that keep things moving</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">More time to focus on growth.</h2>
+          </div>
+          <div className="ghl-flow-grid mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
+            {GHL_AUTOMATIONS.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="ghl-flow-card relative rounded-[22px] border border-white/10 bg-white/[0.04] p-5 text-center sm:p-6">
+                <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${index % 2 === 0 ? "bg-volt text-ink" : "bg-aqua text-deep"}`}>
+                  <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-aqua/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-aqua py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/60">Your GoHighLevel partner</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">A system that fits the way you work.</h2>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" data-stagger>
+            {GHL_PARTNERSHIP.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="rounded-[22px] border border-deep/10 bg-white/75 p-6">
+                <span className={`grid h-12 w-12 place-items-center rounded-full ${index % 2 === 0 ? "bg-volt" : "bg-mint"}`}>
+                  <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg text-ink">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-deep/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export default function PlatformDetail({ platform }: { platform: Platform }) {
   const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
 
@@ -752,6 +1245,10 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <MetaAdsHero platform={platform} />
       ) : platform.slug === "linkedin-ads" ? (
         <LinkedInAdsHero platform={platform} />
+      ) : platform.slug === "tiktok-ads" ? (
+        <TikTokAdsHero platform={platform} />
+      ) : platform.slug === "go-high-level" ? (
+        <GoHighLevelHero platform={platform} />
       ) : pageCopy ? (
         <section className="grain relative isolate overflow-hidden bg-ink text-white">
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
@@ -879,6 +1376,10 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
 
       {platform.slug === "meta-ads" ? (
         <MetaFounderSection />
+      ) : platform.slug === "tiktok-ads" ? (
+        <TikTokAdsSections />
+      ) : platform.slug === "go-high-level" ? (
+        <GoHighLevelSections />
       ) : pageCopy && platform.slug !== "linkedin-ads" && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
@@ -935,7 +1436,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && pageCopy && (
+      {platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && platform.slug !== "tiktok-ads" && pageCopy && (
         <section className="bg-aqua py-20 sm:py-28">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-3xl">

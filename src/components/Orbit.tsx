@@ -15,7 +15,7 @@ const RINGS: Ring[] = [
     radius: 47,
     duration: 70,
     offset: -90,
-    items: ["Lead Generation", "Paid Advertising", "UI/UX Design", "Landing Pages", "Advertising Creatives", "Logo Design"],
+    items: ["Lead Generation", "Paid Advertising", "UI/UX Design", "Landing Pages", "Logo Design"],
   },
   {
     radius: 31,

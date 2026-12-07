@@ -1,5 +1,114 @@
 @import "tailwindcss";
 
+/* TikTok Ads looping phone and format previews */
+.tiktok-feed-window {
+  overflow: hidden;
+}
+.tiktok-feed-track {
+  display: flex;
+  height: 400%;
+  flex-direction: column;
+  animation: tiktok-feed-scroll 18s ease-in-out infinite;
+  will-change: transform;
+}
+.tiktok-feed-window:hover .tiktok-feed-track {
+  animation-play-state: paused;
+}
+.tiktok-feed-slide {
+  position: relative;
+  flex: 0 0 25%;
+  overflow: hidden;
+}
+@keyframes tiktok-feed-scroll {
+  0%, 24% { transform: translateY(0); }
+  32%, 56% { transform: translateY(-25%); }
+  64%, 88% { transform: translateY(-50%); }
+  96%, 100% { transform: translateY(-75%); }
+}
+.tiktok-format-scene--feed {
+  animation: tiktok-scene-drift 4.5s ease-in-out infinite;
+}
+.tiktok-video-orb {
+  animation: tiktok-orb-rotate 7s linear infinite;
+}
+.tiktok-creator-card,
+.tiktok-lead-card {
+  animation: tiktok-scene-lift 4.5s ease-in-out infinite;
+}
+.tiktok-product-demo {
+  animation: tiktok-product-float 3.5s ease-in-out infinite;
+}
+.tiktok-lead-cta {
+  animation: tiktok-cta-pulse 2.4s ease-in-out infinite;
+}
+@keyframes tiktok-scene-drift {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes tiktok-orb-rotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes tiktok-scene-lift {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes tiktok-product-float {
+  0%, 100% { transform: translateY(5px) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@keyframes tiktok-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(31 230 7 / 22%); }
+  50% { box-shadow: 0 0 0 5px rgb(31 230 7 / 0%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiktok-feed-track,
+  .tiktok-format-scene--feed,
+  .tiktok-video-orb,
+  .tiktok-creator-card,
+  .tiktok-product-demo,
+  .tiktok-lead-card,
+  .tiktok-lead-cta {
+    animation: none;
+  }
+}
+
+/* GoHighLevel CRM pipeline preview */
+.ghl-pipeline-card {
+  background: rgb(255 255 255 / 4%);
+  animation: ghl-pipeline-card-advance 5.4s ease-in-out infinite;
+}
+.ghl-pipeline-card--two {
+  animation-delay: 1.8s;
+}
+.ghl-pipeline-card--three {
+  animation-delay: 3.6s;
+}
+.ghl-pipeline-toast {
+  animation: ghl-pipeline-toast-pulse 3.2s ease-in-out infinite;
+}
+@keyframes ghl-pipeline-card-advance {
+  0%, 28% {
+    transform: translateY(-3px);
+    border-color: rgb(31 230 7 / 45%);
+    background: rgb(31 230 7 / 12%);
+  }
+  34%, 100% {
+    transform: translateY(0);
+    border-color: rgb(255 255 255 / 5%);
+    background: rgb(255 255 255 / 4%);
+  }
+}
+@keyframes ghl-pipeline-toast-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghl-pipeline-card,
+  .ghl-pipeline-toast {
+    animation: none;
+  }
+}
+
 /* Meta Ads phone mockup feed */
 .meta-feed-window {
   overflow: hidden;

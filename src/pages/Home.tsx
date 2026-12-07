@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Link } from "@/lib/router";
 import { useSeo } from "@/lib/seo";
 import { gsap } from "@/lib/anim";
-import { CATEGORIES, INDUSTRIES, PROCESS, PROMISES, REASONS, STATS, servicesIn } from "@/data/site";
+import { CATEGORIES, INDUSTRIES, PROCESS, REASONS, STATS, servicesIn } from "@/data/site";
 import { IMG } from "@/data/site";
 import { LOGO } from "@/components/Logo";
 import { Button, Eyebrow, RollingNumber, SectionHeading, SplitText } from "@/components/ui";
@@ -29,7 +29,6 @@ export default function Home() {
       <WhyZervv />
       <Process />
       <TeamSection />
-      <PromiseSection />
       <CTASection />
     </>
   );
@@ -303,59 +302,6 @@ export function Process() {
                 <p className="mt-3 max-w-xs text-aqua/65">{p.text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================ PROMISE (testimonials) ============================ */
-function PromiseSection() {
-  const [i, setI] = useState(0);
-  const n = PROMISES.length;
-  useEffect(() => {
-    const t = window.setInterval(() => setI((v) => (v + 1) % n), 7000);
-    return () => window.clearInterval(t);
-  }, [n, i]);
-  const p = PROMISES[i];
-  return (
-    <section className="relative overflow-hidden bg-lavender py-24 sm:py-32" id="testimonials">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <SectionHeading eyebrow="Client Promise" title="What every client *can count on.*" />
-            <div className="mt-10 flex gap-3" data-fade>
-              <button type="button" aria-label="Previous" onClick={() => setI((i - 1 + n) % n)} className="grid h-14 w-14 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink hover:text-volt">
-                <ArrowLeft size={20} />
-              </button>
-              <button type="button" aria-label="Next" onClick={() => setI((i + 1) % n)} className="grid h-14 w-14 place-items-center rounded-full bg-ink text-volt transition-colors hover:bg-volt hover:text-ink">
-                <ArrowRight size={20} />
-              </button>
-            </div>
-          </div>
-          <div className="relative rounded-[32px] bg-white p-8 sm:p-14" data-fade>
-            <Quote className="h-12 w-12 fill-volt text-volt" />
-            <blockquote key={i} className="mt-8 min-h-[9em] font-display text-2xl leading-snug text-ink animate-[fadeSlide_0.8s_cubic-bezier(0.16,1,0.3,1)_both] sm:min-h-[7em] sm:text-4xl">
-              “{p.quote}”
-            </blockquote>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-ink/10 pt-8">
-              <div className="flex items-center gap-4">
-                <img src={LOGO.badge} alt="" className="h-12 w-12" />
-                <div>
-                  <p className="font-medium text-ink">The ZERVV Commitment</p>
-                  <p className="text-sm text-deep/60">{p.label}</p>
-                </div>
-              </div>
-              <div className="flex gap-2" role="tablist" aria-label="Promises">
-                {PROMISES.map((_, k) => (
-                  <button key={k} type="button" role="tab" aria-selected={k === i} aria-label={`Promise ${k + 1}`} onClick={() => setI(k)} className="relative h-1.5 w-10 overflow-hidden rounded-full bg-ink/10">
-                    {k === i && <span className="absolute inset-y-0 left-0 w-full origin-left animate-[progress_7s_linear_both] bg-deep" />}
-                    {k < i && <span className="absolute inset-0 bg-deep/40" />}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>

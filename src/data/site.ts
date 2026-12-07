@@ -30,7 +30,7 @@ const px = (id: number, w = 1400, h = 900, ext = "jpeg") =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
 
 export const IMG = {
-  realEstate: px(30580640),
+  realEstate: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&h=600&q=85",
   villa: px(37692742),
   healthcare: px(6627929),
   clinic: px(8460095),
@@ -109,7 +109,6 @@ export const CATEGORIES: Category[] = [
     platforms: ["Custom Code", "Go High Level", "Webflow / Lovable"],
     howTo: [
       { name: "UI/UX Design", slug: "ui-ux-design" },
-      { name: "Forms", slug: "forms" },
       { name: "Landing Pages & Sales Funnel", slug: "landing-pages-sales-funnels" },
       { name: "E-commerce Store", slug: "ecommerce-store" },
     ],
@@ -126,7 +125,6 @@ export const CATEGORIES: Category[] = [
       { name: "Social Media Design", slug: "social-media-design" },
       { name: "Packaging Concepts", slug: "packaging-concepts" },
       { name: "Brochures", slug: "brochures" },
-      { name: "Advertising Creatives", slug: "advertising-creatives" },
       { name: "Logo Design", slug: "logo-design" },
     ],
     image: IMG.branding,
@@ -230,15 +228,6 @@ export const SERVICES: Service[] = [
     image: IMG.webDesign,
   },
   {
-    slug: "forms",
-    name: "Forms",
-    category: "creative",
-    tagline: "High-converting forms that capture the right information.",
-    description: "Streamlined lead, application and checkout forms designed for completion, qualification and reliable data capture.",
-    deliverables: ["Form strategy & field planning", "Responsive form design", "Conditional logic", "CRM and tool integrations", "Submission analytics"],
-    image: IMG.laptopSite,
-  },
-  {
     slug: "ecommerce-store",
     name: "E-commerce Store",
     category: "creative",
@@ -311,15 +300,6 @@ export const SERVICES: Service[] = [
     description: "Structured, persuasive brochures that present your offer clearly across sales meetings, events and digital downloads.",
     deliverables: ["Content structure", "Editorial and visual layout", "Print and digital formats", "Brand application", "Production-ready files"],
     image: IMG.branding,
-  },
-  {
-    slug: "advertising-creatives",
-    name: "Advertising Creatives",
-    category: "graphic",
-    tagline: "Scroll-stopping assets engineered for campaigns.",
-    description: "Channel-specific advertising creative designed to communicate quickly, test clearly and support paid campaign goals.",
-    deliverables: ["Creative concepts", "Static and display assets", "Ad copy alignment", "Campaign variations", "Format exports"],
-    image: IMG.dataLaptop,
   },
   {
     slug: "logo-design",

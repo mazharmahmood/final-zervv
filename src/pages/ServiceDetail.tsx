@@ -1210,11 +1210,11 @@ export default function ServiceDetail({ service }: { service: Service }) {
               <Button to="/contact" variant="outline-dark">Get in touch</Button>
             </div>
 
-            <div className="mt-14 grid items-center gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0" data-stagger>
+            <div className="mt-14 grid items-center gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4" data-stagger>
               {timeline.phases.map((phase, index) => (
                 <article
                   key={phase.period}
-                  className={`group relative mx-auto flex aspect-square w-full max-w-[330px] flex-col items-center justify-center rounded-full border border-ink/15 bg-white px-7 text-center transition-colors duration-500 hover:border-volt lg:max-w-none lg:px-8 ${index === 0 ? "hover:bg-volt/35" : index === 1 ? "hover:bg-volt/55" : index === 2 ? "hover:bg-volt/75" : "hover:bg-volt"}`}
+                  className={`group relative mx-auto flex aspect-square w-full max-w-[330px] flex-col items-center justify-center rounded-full border-2 border-deep/35 bg-white px-7 text-center transition-colors duration-500 hover:border-volt lg:max-w-none lg:px-8 ${index === 0 ? "hover:bg-volt/35" : index === 1 ? "hover:bg-volt/55" : index === 2 ? "hover:bg-volt/75" : "hover:bg-volt"}`}
                 >
                   <p className="text-sm text-deep/60 transition-colors group-hover:text-ink/70">{phase.period}</p>
                   <h3 className="mt-16 text-xl font-medium text-ink sm:text-2xl">{phase.title}</h3>
@@ -1382,7 +1382,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       )}
 
       <MarketingPlanCTA />
-      <CTASection />
+      {!["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
     </div>
   );
 }

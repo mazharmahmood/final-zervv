@@ -1,112 +1,174 @@
-import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
 import { INDUSTRIES, serviceBySlug, type Industry } from "@/data/site";
 import { CTASection } from "@/components/Sections";
-import { ServiceCard } from "@/components/Cards";
-import { INDUSTRY_ICONS } from "@/components/icons";
-import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
+import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
+import { Button, Eyebrow } from "@/components/ui";
 
 export default function IndustryDetail({ industry }: { industry: Industry }) {
   useSeo(`${industry.name} Marketing & Support`, `${industry.tagline} ${industry.description}`);
   const Icon = INDUSTRY_ICONS[industry.slug];
   const services = industry.services.map(serviceBySlug).filter(Boolean) as NonNullable<ReturnType<typeof serviceBySlug>>[];
   const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
+  const serviceTrack = useRef<HTMLDivElement>(null);
 
   return (
     <>
-      {/* Full-bleed hero */}
-      <section className="grain relative flex min-h-[92svh] items-end overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0 overflow-hidden">
-          <img src={industry.image} alt="" className="h-[120%] w-full object-cover grayscale" data-parallax="10" />
-        </div>
-        <div className="absolute inset-0 bg-deep/60 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20" />
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-40 sm:px-8 sm:pb-24 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70" data-hero-fade data-delay="0.2">
+      <section
+        className="grain relative overflow-x-clip bg-deep pt-32 text-white sm:pt-36"
+        style={{ paddingBottom: "calc(clamp(6rem, 20vw, 18rem) + 2rem)" }}
+      >
+        <div className="grid-lines absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-32 top-20 h-[520px] w-[520px] rounded-full bg-volt/10 blur-[140px]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
             <Link to="/" className="ulink hover:text-white">Home</Link>
             <span className="text-white/30">/</span>
             <Link to="/industries" className="ulink hover:text-white">Industries</Link>
             <span className="text-white/30">/</span>
             <span className="text-volt">{industry.name}</span>
           </nav>
-          <div className="flex items-center gap-4" data-hero-fade data-delay="0.15">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-volt text-ink">
-              <Icon size={24} />
-            </span>
-            <span className="eyebrow text-aqua/70">Industry</span>
+
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-aqua/85">
+            <Icon size={15} className="text-volt" />
+            {industry.name}
           </div>
-          <h1 className="mt-6 max-w-5xl text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[5rem]" data-hero data-delay="0.25">
-            <SplitText text={industry.name} />
-          </h1>
-          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-xl text-xl text-aqua/80" data-hero-fade data-delay="0.7">{industry.tagline}</p>
-            <div className="flex flex-wrap gap-3" data-hero-fade data-delay="0.85">
-              <Button to="/contact" variant="volt">Book a Consultation</Button>
-              <Button to="/industries" variant="ghost">All Industries</Button>
+
+          <div className="mt-5 grid gap-8 border-b border-white/15 pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <h1 className="max-w-4xl text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-[3.25rem]">
+                Digital growth for the {industry.name} industry
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg text-aqua/80 sm:text-xl">{industry.tagline}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:pb-1">
+              <Button to="/contact" variant="volt">Free Strategy Call</Button>
+              <Button to="/contact" variant="ghost">Get in touch</Button>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* Overview */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[220px_1fr] lg:px-10">
-          <Eyebrow>Overview</Eyebrow>
-          <p className="font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.4rem]" data-scrub-text>
-            <SplitText mode="plain" text={industry.description} />
-          </p>
+      <section className="flow-root bg-white pb-20 sm:pb-28">
+        <div
+          className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10"
+          style={{ marginTop: "calc(0rem - clamp(6rem, 20vw, 18rem))" }}
+        >
+          <img
+            src={industry.image}
+            alt={`${industry.name} industry`}
+            loading="eager"
+            className="aspect-[16/8] w-full rounded-[20px] object-cover shadow-[0_30px_90px_-28px_rgba(0,0,0,0.65)] sm:aspect-[7/3] sm:rounded-[28px]"
+          />
+        </div>
+
+        <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+          <section aria-labelledby="industry-landscape-heading" className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
+            <Eyebrow>Industry perspective</Eyebrow>
+            <h2 id="industry-landscape-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              Landscape &amp; trends
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{industry.description}</p>
+          </section>
+
+          <section aria-labelledby="industry-help-heading" className="pt-10 sm:pt-12">
+            <Eyebrow>Our approach</Eyebrow>
+            <h2 id="industry-help-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              How we can help you
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">
+              We shape marketing and support around the realities of {industry.name.toLowerCase()}—connecting the right services to your goals and the challenges your team needs to solve.
+            </p>
+            <ul className="mt-5 space-y-3">
+              {industry.challenges.map((challenge) => (
+                <li key={challenge} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                  {challenge}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
 
-      {/* Challenges */}
-      <section className="bg-lavender py-24 sm:py-32">
+      <section className="bg-mint py-16 sm:py-20" aria-labelledby="industry-services-heading">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading eyebrow="Challenges we solve" title="What's holding *growth* back." />
-          <div className="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
-            {industry.challenges.map((c, i) => (
-              <div key={c} className="group flex min-h-[260px] flex-col justify-between rounded-[28px] bg-white p-8 transition-colors duration-500 hover:bg-deep">
-                <span className="font-label text-sm text-deep/40 transition-colors group-hover:text-volt">0{i + 1}</span>
-                <div>
-                  <span className="mb-6 block h-[3px] w-10 rounded-full bg-volt transition-all duration-700 group-hover:w-24" />
-                  <h3 className="text-2xl text-ink transition-colors group-hover:text-white sm:text-3xl">{c}</h3>
-                </div>
-              </div>
-            ))}
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <Eyebrow>Services for {industry.name}</Eyebrow>
+              <h2 id="industry-services-heading" className="mt-4 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+                The right expertise for your next stage.
+              </h2>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                aria-label="Scroll services left"
+                onClick={() => serviceTrack.current?.scrollBy({ left: -320, behavior: "smooth" })}
+                className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white"
+              >
+                <ChevronLeft size={19} />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll services right"
+                onClick={() => serviceTrack.current?.scrollBy({ left: 320, behavior: "smooth" })}
+                className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white"
+              >
+                <ChevronRight size={19} />
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* How we help */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading eyebrow="How we help" title={`Recommended services for *${industry.name.split(" ")[0]}*`} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-            {services.map((s, i) => (
-              <ServiceCard key={s.slug} s={s} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Other industries */}
-      <section className="bg-deep py-20 text-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <Eyebrow light>Other industries</Eyebrow>
-          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
-            {others.map((o) => (
-              <li key={o.slug}>
-                <Link to={`/industries/${o.slug}`} className="group flex items-center justify-between py-5">
-                  <span className="font-display text-2xl text-white/80 transition-all duration-500 group-hover:translate-x-3 group-hover:text-volt sm:text-4xl">{o.name}</span>
-                  <ArrowRight className="text-white/30 transition-all duration-500 group-hover:-rotate-45 group-hover:text-volt" />
+          <div ref={serviceTrack} className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3">
+            {services.map((service, index) => {
+              const ServiceIcon = SERVICE_ICONS[service.slug] ?? ArrowRight;
+              return (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  className="group flex min-h-[220px] w-[min(78vw,280px)] shrink-0 snap-start flex-col rounded-[20px] bg-white p-6 text-ink shadow-sm transition-transform hover:-translate-y-1 sm:w-[280px]"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-mint text-deep transition-colors group-hover:bg-volt">
+                      <ServiceIcon size={22} />
+                    </span>
+                    <span className="font-label text-xs text-deep/40">{String(index + 1).padStart(2, "0")}</span>
+                  </span>
+                  <span className="mt-auto pt-8 font-display text-xl leading-tight">{service.name}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-deep/65">{service.tagline}</span>
                 </Link>
-              </li>
-            ))}
-          </ul>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <CTASection />
+      <section className="bg-white py-10" aria-label="Explore other industries">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 px-5 sm:px-8 lg:px-10">
+          <span className="mr-1 eyebrow text-deep/50">More industries</span>
+          {others.map((other) => (
+            <Link
+              key={other.slug}
+              to={`/industries/${other.slug}`}
+              className="rounded-full border border-ink/10 px-4 py-2 text-sm text-deep transition-colors hover:border-volt hover:bg-volt hover:text-ink"
+            >
+              {other.name}
+            </Link>
+          ))}
+          <Link to="/industries" className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-ink hover:text-deep">
+            All industries <ArrowRight size={15} />
+          </Link>
+        </div>
+      </section>
+
+      <CTASection
+        title={`Let's grow your\n${industry.name} *business.*`}
+        text={`Talk with ZERVV about a practical growth plan for your ${industry.name.toLowerCase()} business.`}
+      />
     </>
   );
 }

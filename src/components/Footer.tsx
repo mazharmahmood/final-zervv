@@ -27,7 +27,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
+    <footer className="relative overflow-hidden bg-deep text-white">
       <div className="border-b border-white/10 py-6">
         <Marquee
           items={["Strategy", "Performance", "Creative", "Automation", "Support", "Growth"]}

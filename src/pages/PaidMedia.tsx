@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Building2, Check, Magnet, Target, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Building2, Magnet, Target, TrendingUp, type LucideIcon } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { categoryByKey, IMG } from "@/data/site";
 import { ServiceHero } from "@/components/ServiceHero";
@@ -38,17 +38,6 @@ export default function PaidMedia() {
         platforms={CATEGORY.platforms}
         variant="paid-media"
       />
-
-      <section className="border-b border-ink/10 bg-white py-9 sm:py-12" aria-label="Past client">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-5 px-5 sm:flex-row sm:px-8 lg:px-10">
-          <p className="eyebrow text-deep/55">A brand we’ve worked with</p>
-          <img
-            src="/paid-media/start2finish-logo.webp"
-            alt="Start 2 Finish"
-            className="h-16 w-[260px] object-contain sm:h-[76px]"
-          />
-        </div>
-      </section>
 
       <PaidMediaCreativeReel
         title={<>Creatives that<span className="accent-mark"> create demand</span></>}
@@ -142,7 +131,7 @@ export default function PaidMedia() {
                 <tbody>
                   {STRATEGY_COMPARISON.map((row) => (
                     <tr key={row.metric} className="border-b border-ink/10 last:border-0">
-                      <th scope="row" className="py-4 pr-5 text-sm font-normal text-deep/65 sm:py-5 sm:text-base">{row.metric}</th>
+                      <th scope="row" className="py-4 pr-5 text-sm font-semibold text-deep/65 sm:py-5 sm:text-base">{row.metric}</th>
                       <td className="py-4 pr-5 text-sm text-ink sm:py-5 sm:text-base">{row.leadGen}</td>
                       <td className="py-4 pr-5 text-sm text-ink sm:py-5 sm:text-base">{row.abm}</td>
                       <td className="py-4 text-sm text-ink sm:py-5 sm:text-base">{row.paidAdvertising}</td>
@@ -157,50 +146,6 @@ export default function PaidMedia() {
               <div className="flex flex-wrap gap-3">
                 <Button to="/contact" variant="dark">Free Strategy Call</Button>
                 <Button to="/contact" variant="outline-dark">Get in touch</Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-aqua py-24 sm:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <div className="grid overflow-hidden rounded-[32px] bg-white lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="relative min-h-[420px] overflow-hidden sm:min-h-[540px]" data-img-reveal="up">
-              <img
-                src={IMG.analytics}
-                alt="Marketing team reviewing campaign performance"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-deep/25 mix-blend-multiply" aria-hidden="true" />
-            </div>
-            <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-16">
-              <Eyebrow>Built for better decisions</Eyebrow>
-              <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.04]">
-                Every click should tell
-                <span className="accent-mark"> us something.</span>
-              </h2>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-deep/70">
-                We focus on the signals that connect marketing activity to real business movement—without losing sight of creative and audience experience.
-              </p>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2" data-stagger>
-                {[
-                  "Clear measurement plans",
-                  "Audience and creative tests",
-                  "Budget pacing",
-                  "Plain-language reporting",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 font-medium text-ink">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mint text-deep">
-                      <Check size={15} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-9">
-                <Button to="/contact" variant="dark">Start a conversation</Button>
               </div>
             </div>
           </div>

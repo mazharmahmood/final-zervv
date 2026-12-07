@@ -25,7 +25,7 @@ const SERVICE_PILLARS = [
     key: "creative",
     id: "web-design-development",
     name: "Web Design & Development",
-    how: ["UI/UX design", "Forms", "Landing pages & Sales funnel", "E-Commerce Store"],
+    how: ["UI/UX design", "Landing pages & Sales funnel", "E-Commerce Store"],
     platforms: [
       { name: "WordPress" },
       { name: "Go High Level" },
@@ -37,7 +37,7 @@ const SERVICE_PILLARS = [
     key: "graphic",
     id: "graphic-designing",
     name: "Graphic Designing",
-    how: ["Branding", "Social Media Design", "Packaging Concepts", "Brochures", "Advertising Creatives", "Logo Design"],
+    how: ["Branding", "Social Media Design", "Packaging Concepts", "Brochures", "Logo Design"],
     platforms: [
       { name: "Canva" },
       { name: "Adobe Photoshop" },
