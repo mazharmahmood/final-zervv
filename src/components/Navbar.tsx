@@ -2,20 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Minus, Plus, X } from "lucide-react";
 import { Link, useNav } from "@/lib/router";
 import { lockScroll } from "@/lib/scroll";
-import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug, platformSlug, type CategoryKey } from "@/data/site";
+import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug, platformPageSlug, type CategoryKey } from "@/data/site";
 import { CATEGORY_ICONS, INDUSTRY_ICONS, SERVICE_ICONS } from "./icons";
 import { Logo, LOGO } from "./Logo";
 import { Button } from "./ui";
 import { cn } from "@/utils/cn";
 
-type MenuKey = "services" | "industries" | "expertise" | "company";
+type MenuKey = "services" | "industries" | "company";
 type NavItem = { label: string; to: string; menu?: MenuKey };
 
 const NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services", menu: "services" },
   { label: "Industries", to: "/industries", menu: "industries" },
-  { label: "Expertise", to: "/services", menu: "expertise" },
   { label: "Our Work", to: "/work" },
   { label: "Company", to: "/about", menu: "company" },
   { label: "Contact", to: "/contact" },
@@ -80,8 +79,7 @@ export function Navbar() {
     closeTimer.current = window.setTimeout(() => setOpen(null), 160);
   };
 
-  const isActive = (item: NavItem) =>
-    item.to === "/" ? route.path === "/" : route.path.startsWith(item.to) && (item.menu !== "expertise");
+  const isActive = (item: NavItem) => item.to === "/" ? route.path === "/" : route.path.startsWith(item.to);
 
   const solid = scrolled || open !== null;
 
@@ -157,7 +155,6 @@ export function Navbar() {
         <div className="absolute inset-x-0 top-full hidden px-5 pt-2 lg:block lg:px-10" onMouseEnter={() => enter(open)}>
           <ServicesMenu open={open === "services"} />
           <IndustriesMenu open={open === "industries"} />
-          <ExpertiseMenu open={open === "expertise"} />
           <CompanyMenu open={open === "company"} />
         </div>
       </header>
@@ -245,7 +242,7 @@ function ServicesMenu({ open }: { open: boolean }) {
             {active.platforms.map((p, i) => (
               <li key={p} className="animate-[fadeSlide_0.5s_cubic-bezier(0.16,1,0.3,1)_both]" style={{ animationDelay: `${i * 50 + 80}ms` }}>
                 <Link
-                  to={`/platforms/${platformSlug(p)}`}
+                  to={`/platforms/${platformPageSlug(active.key, p)}`}
                   className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-[0.95rem] text-deep/80 transition-colors hover:bg-mint/60 hover:text-ink"
                 >
                   {p}
@@ -319,34 +316,6 @@ function IndustriesMenu({ open }: { open: boolean }) {
             <p className="mt-1 text-sm text-aqua/80">{ind.tagline}</p>
           </div>
         </Link>
-      </div>
-    </Panel>
-  );
-}
-
-function ExpertiseMenu({ open }: { open: boolean }) {
-  return (
-    <Panel open={open}>
-      <div className="grid grid-cols-4 gap-3 p-3">
-        {CATEGORIES.map((c, i) => {
-          const Icon = CATEGORY_ICONS[c.key];
-          return (
-            <Link
-              key={c.key}
-              to={`/services/${categoryPageSlug(c.key)}`}
-              className={cn(
-                "group relative flex min-h-[190px] flex-col overflow-hidden rounded-[22px] p-6 transition-colors duration-500 hover:bg-deep",
-                ["bg-mint", "bg-aqua", "bg-lavender", "bg-mint"][i],
-              )}
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-deep transition-colors duration-500 group-hover:bg-volt group-hover:text-ink">
-                <Icon size={21} />
-              </span>
-              <p className="mt-auto font-display text-xl leading-tight text-ink transition-colors group-hover:text-white">{c.name}</p>
-              <ArrowUpRight className="absolute right-5 top-5 text-deep/30 transition-all duration-500 group-hover:rotate-45 group-hover:text-volt" size={22} />
-            </Link>
-          );
-        })}
       </div>
     </Panel>
   );

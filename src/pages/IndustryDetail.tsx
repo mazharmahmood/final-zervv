@@ -107,7 +107,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             <div>
               <Eyebrow>Services for {industry.name}</Eyebrow>
               <h2 id="industry-services-heading" className="mt-4 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
-                The right expertise for your next stage.
+                The right services for your next stage.
               </h2>
             </div>
             <div className="flex gap-2">

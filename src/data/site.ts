@@ -85,6 +85,23 @@ export type Category = {
   platforms: string[];
   howTo: { name: string; slug: string }[];
   image: string;
+  why?: string;
+  whyEyebrow?: string;
+  whyHeading?: string;
+  approachHeading?: string;
+  offerings?: { title: string; description: string }[];
+  toolsEyebrow?: string;
+  toolsHeading?: string;
+  toolsIntro?: string;
+  toolOptions?: {
+    name: string;
+    tagline: string;
+    description: string;
+    whyHeading: string;
+    why: string;
+    deliverables: { title: string; description: string }[];
+  }[];
+  toolsNote?: string;
 };
 
 export const CATEGORIES: Category[] = [
@@ -103,43 +120,172 @@ export const CATEGORIES: Category[] = [
   },
   {
     key: "creative",
-    name: "Web Designs & Development",
+    name: "Web Design & Development",
     short: "Web",
-    description: "Brands, websites and content crafted to look premium and convert visitors into customers.",
-    platforms: ["Custom Code", "Go High Level", "Webflow / Lovable"],
+    description: "ZERVV designs and builds fast, conversion-focused websites, funnels and online stores that turn visitors into leads and customers. We pick the right platform for your goals, not the one that's easiest for us.",
+    platforms: ["Custom Code", "GoHighLevel", "Lovable / Webflow / AI Websites", "WordPress"],
     howTo: [
       { name: "UI/UX Design", slug: "ui-ux-design" },
-      { name: "Landing Pages & Sales Funnel", slug: "landing-pages-sales-funnels" },
-      { name: "E-commerce Store", slug: "ecommerce-store" },
+      { name: "Landing Pages & Sales Funnels", slug: "landing-pages-sales-funnels" },
+      { name: "E-commerce Stores", slug: "ecommerce-store" },
     ],
     image: IMG.webDesign,
+    whyEyebrow: "Website strategy",
+    whyHeading: "Why your website matters",
+    why: "Your website is often the first conversation a customer has with your brand, and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.",
+    approachHeading: "How we get there",
+    offerings: [
+      { title: "UI/UX Design", description: "User-centred layouts and interfaces that look sharp and are easy to use on every device." },
+      { title: "Landing Pages & Sales Funnels", description: "Focused pages and step-by-step funnels built to capture leads and drive sales from your campaigns." },
+      { title: "E-commerce Stores", description: "Online stores designed to showcase products, simplify checkout and increase order value." },
+    ],
+    toolsEyebrow: "Platforms & technology",
+    toolsHeading: "Where we build them",
+    toolsIntro: "Every business needs a different setup, so we work across the platforms that fit your budget, team and growth plans. We also use GoHighLevel for all-in-one funnels, CRM and marketing automation:",
+    toolOptions: [
+      {
+        name: "Custom Code",
+        tagline: "Websites built from scratch, without limits",
+        description: "When templates and page builders hold you back, ZERVV develops fully custom websites and web apps coded around your exact requirements.",
+        whyHeading: "When custom code is the right choice",
+        why: "Custom development suits businesses that need unique features, complex integrations, top-tier speed or room to scale. You aren't tied to a platform's limits, monthly plugin fees or a design that looks like everyone else's. You own the code and can grow it as your business grows.",
+        deliverables: [
+          { title: "Modern Tech Stack", description: "Sites and web apps built with technologies like React, Next.js and Node.js, designed for speed, security and SEO." },
+          { title: "Custom Features & Integrations", description: "Booking systems, client portals, dashboards, payment flows and API connections with your CRM and other tools." },
+          { title: "Performance & Support", description: "Clean, documented code, fast load times, secure hosting setup and ongoing maintenance when you need it." },
+        ],
+      },
+      {
+        name: "Lovable / Webflow / AI Websites",
+        tagline: "Modern websites, launched faster",
+        description: "ZERVV uses Webflow, Lovable and other AI-powered tools to design and launch polished, high-performing websites in a fraction of the usual time.",
+        whyHeading: "Why choose these platforms",
+        why: "No-code and AI website builders have changed what's possible. Webflow gives designers pixel-level control with clean, fast code and an easy editor for your team. Lovable and other AI builders turn ideas into working sites and app prototypes in days. These tools are ideal for startups, product launches and businesses that want to move quickly without giving up quality.",
+        deliverables: [
+          { title: "Webflow Websites", description: "Custom-designed, responsive sites with smooth animations, CMS collections and an editor your team can update without a developer." },
+          { title: "AI-Powered Builds with Lovable", description: "Rapid websites, MVPs and web app prototypes that we refine with professional design, copy and functionality." },
+          { title: "Launch-Ready Setup", description: "SEO basics, analytics, forms, integrations and hosting set up so your site performs from day one." },
+        ],
+      },
+      {
+        name: "WordPress",
+        tagline: "Flexible websites you can manage yourself",
+        description: "ZERVV builds custom WordPress websites that are easy to update, built for SEO and ready to grow with your content and business.",
+        whyHeading: "Why WordPress",
+        why: "WordPress powers a large share of the web for good reason. It's flexible, SEO-friendly and backed by thousands of plugins and integrations. It's a strong fit for businesses that publish regular content, such as blogs, news, service pages or resources, and want full control without relying on a developer for every change.",
+        deliverables: [
+          { title: "Custom WordPress Design", description: "Unique, responsive themes built with Elementor or custom code, tailored to your brand rather than a generic template." },
+          { title: "SEO & Performance", description: "Fast load times, clean structure, on-page SEO setup and security hardening to help you rank and stay protected." },
+          { title: "Easy Management & Care", description: "A simple editing setup, training for your team and ongoing maintenance, backups and updates." },
+        ],
+      },
+    ],
+    toolsNote: "Not sure which is right? Book a free consultation and we'll recommend the best fit.",
   },
   {
     key: "graphic",
-    name: "Graphic Designing",
+    name: "Graphic Design",
     short: "Graphic Design",
-    description: "Distinctive brand and campaign visuals that make every message look consistent and premium.",
-    platforms: ["Canva", "Adobe Photoshop", "Illustratur", "Infinity", "Figma"],
+    description: "ZERVV creates visuals that look great and work hard: logos, brand identities, social posts, packaging, print and ads that attract attention and drive action.",
+    platforms: ["Adobe Photoshop", "Adobe Illustrator", "Affinity", "Figma", "Canva"],
     howTo: [
       { name: "Branding", slug: "graphic-design-branding" },
       { name: "Social Media Design", slug: "social-media-design" },
       { name: "Packaging Concepts", slug: "packaging-concepts" },
       { name: "Brochures", slug: "brochures" },
+      { name: "Advertising Creatives", slug: "advertising-creatives" },
       { name: "Logo Design", slug: "logo-design" },
     ],
     image: IMG.branding,
+    why: "People judge a brand in seconds, and most of that judgement is visual. Inconsistent colours, low-quality graphics or a dated logo make even a great business look untrustworthy. Strong, consistent design builds recognition, signals quality and helps every ad, post and product stand out in a crowded feed or on a busy shelf.",
+    offerings: [
+      { title: "Branding", description: "Complete visual identities that make your business recognisable everywhere." },
+      { title: "Logo Design", description: "Memorable, versatile logos that capture who you are." },
+      { title: "Social Media Design", description: "Scroll-stopping posts, carousels and story graphics that grow engagement." },
+      { title: "Advertising Creatives", description: "High-performing ad visuals built to win clicks and conversions." },
+      { title: "Packaging Concepts", description: "Packaging that stands out on the shelf and in the unboxing video." },
+      { title: "Brochures", description: "Print and digital brochures that explain your offer and leave a lasting impression." },
+    ],
+    toolsEyebrow: "Design tools",
+    toolsHeading: "Where we create them",
+    toolsIntro: "We use industry-standard tools to deliver professional, print-ready and platform-ready files.",
+    toolOptions: [
+      {
+        name: "Canva",
+        tagline: "Professional Canva design your team can edit",
+        description: "ZERVV creates polished, on-brand designs and templates in Canva, so you get professional quality plus the freedom to make quick updates yourself.",
+        whyHeading: "Why Canva",
+        why: "Canva is ideal for businesses that publish content often and want their team to handle small edits without a designer. The risk is that DIY designs drift off-brand and start to look generic. We solve that by building a professional system inside Canva that keeps everything consistent.",
+        deliverables: [
+          { title: "Brand Kit Setup", description: "Your logos, colours and fonts loaded into Canva so every design starts on brand." },
+          { title: "Custom Template Libraries", description: "Editable templates for social posts, stories, presentations, flyers and more, designed from scratch rather than reused." },
+          { title: "Ready-to-Post Designs", description: "Finished graphics and content batches when you'd rather we handle it end to end." },
+        ],
+      },
+      {
+        name: "Adobe Photoshop",
+        tagline: "Pixel-perfect images and visuals",
+        description: "ZERVV uses Adobe Photoshop to create and perfect the images that make your brand, products and campaigns look their best.",
+        whyHeading: "Why Photoshop",
+        why: "Photoshop is the industry standard for photo editing and image-based design. It allows precise control over every detail, from retouching a product shot to building a complex ad composite. When your visuals need to look premium, Photoshop is where we work.",
+        deliverables: [
+          { title: "Photo Retouching & Editing", description: "Colour correction, skin and product retouching, background removal and clean-up." },
+          { title: "Product Images for E-commerce", description: "Consistent, marketplace-ready product photos for Amazon, Shopify and other stores." },
+          { title: "Composites & Ad Visuals", description: "Creative photo manipulations, banners and campaign visuals that stand out." },
+          { title: "Mockups", description: "Realistic mockups for packaging, merchandise, print and screens." },
+        ],
+      },
+      {
+        name: "Adobe Illustrator",
+        tagline: "Sharp vector design at any size",
+        description: "ZERVV uses Adobe Illustrator to create logos, icons, illustrations and print designs that stay crisp from a business card to a billboard.",
+        whyHeading: "Why Illustrator",
+        why: "Illustrator creates vector graphics, which can be scaled to any size without losing quality. That makes it the right tool for logos, brand assets, packaging and anything that will be printed. It's also the format printers and sign-makers expect.",
+        deliverables: [
+          { title: "Logos & Brand Assets", description: "Scalable logo files, icons and brand elements in every format you need." },
+          { title: "Custom Illustrations", description: "Original illustrations, infographics and characters for web, social and print." },
+          { title: "Print & Packaging Artwork", description: "Brochures, labels, dielines, signage and print-ready files with correct colour modes and bleed." },
+        ],
+      },
+      {
+        name: "Affinity",
+        tagline: "Professional design with Affinity",
+        description: "ZERVV uses the Affinity suite to produce high-quality brand, print and digital designs with the same precision as the Adobe tools.",
+        whyHeading: "Why Affinity",
+        why: "Affinity covers vector design, photo editing and page layout in one professional suite. It's fast, precise and opens and exports industry-standard formats such as PSD, PDF and SVG. That gives us flexibility to work smoothly with your existing files and your printer's requirements.",
+        deliverables: [
+          { title: "Vector & Brand Design", description: "Logos, icons, illustrations and brand assets built for any size." },
+          { title: "Photo Editing", description: "Retouching, colour correction and image compositing for web and print." },
+          { title: "Layout & Publishing", description: "Brochures, catalogues, magazines and multi-page documents prepared to print standards." },
+        ],
+      },
+      {
+        name: "Figma",
+        tagline: "Collaborative design, built for screens",
+        description: "ZERVV uses Figma to design websites, apps, social content and digital brand systems you can review, comment on and approve in real time.",
+        whyHeading: "Why Figma",
+        why: "Figma runs in the browser, so you can see work in progress, leave comments directly on the design and approve changes without back-and-forth emails. It's the industry standard for digital and UI design, and its shared components keep large design projects consistent.",
+        deliverables: [
+          { title: "Website & App Designs", description: "Page layouts, UI screens and clickable prototypes ready for development." },
+          { title: "Design Systems", description: "Reusable components, colour and type styles that keep every screen and asset on brand." },
+          { title: "Digital Marketing Assets", description: "Social media graphics, ad sets and presentation designs, organised in one shared file." },
+          { title: "Smooth Developer Handoff", description: "Organised files with specs and exportable assets so your developers can build exactly what was designed." },
+        ],
+      },
+    ],
+    toolsNote: "Where it helps, we hand over editable Canva templates so your team can create on-brand content on its own.",
   },
   {
     key: "automation",
-    name: "Marketing Automation",
-    short: "Automation",
-    description: "Connected systems that nurture leads, recover revenue and scale without extra headcount.",
-    platforms: ["Zapier", "Go High Level", "HubSpot", "Klaviyo / Instantly", "HubSpot"],
+    name: "AI & Automation",
+    short: "AI & Automation",
+    description: "ZERVV helps businesses use AI and automation to capture more leads, respond instantly and cut hours of repetitive work, so your team can focus on what actually grows the business.",
+    platforms: ["Zapier", "GoHighLevel", "HubSpot", "Klaviyo / Instantly"],
     howTo: [
-      { name: "Email & SMS Marketing", slug: "email-sms-marketing" },
-      { name: "CRM Integration", slug: "crm-integration" },
-      { name: "E-commerce Marketing", slug: "ecommerce-marketing" },
-      { name: "Business Process Marketing", slug: "business-process-marketing" },
+      { name: "Marketing that learns and scales", slug: "ai-marketing" },
+      { name: "AI Automation", slug: "marketing-automation" },
+      { name: "AI Agents", slug: "ai-agents" },
+      { name: "Industry-specific AI", slug: "industry-specific-ai" },
     ],
     image: IMG.dataLaptop,
   },
@@ -165,7 +311,13 @@ export type Service = {
   description: string;
   deliverables: string[];
   image: string;
-  expertise?: boolean;
+  showInCategory?: boolean;
+  pageContent?: {
+    whyItMatters?: string;
+    deliverablesHeading?: string;
+    deliverables: { title: string; description: string }[];
+    process?: { title: string; description: string }[];
+  };
 };
 
 export const SERVICES: Service[] = [
@@ -183,7 +335,7 @@ export const SERVICES: Service[] = [
     slug: "digital-marketing",
     name: "Digital Marketing",
     category: "performance",
-    expertise: false,
+    showInCategory: false,
     tagline: "Integrated strategies that turn attention into revenue.",
     description: "We build a connected marketing system across search, social and content — aligned to your goals and measured against real business outcomes.",
     deliverables: ["Growth strategy & channel planning", "SEO & content marketing", "Multi-channel campaign management", "Conversion tracking & analytics", "Monthly performance reporting"],
@@ -211,7 +363,7 @@ export const SERVICES: Service[] = [
     slug: "social-media-management",
     name: "Social Media Management",
     category: "performance",
-    expertise: false,
+    showInCategory: false,
     tagline: "A consistent, on-brand presence that builds community.",
     description: "Strategy, content and community management that keep your brand visible, relevant and engaging on the platforms your audience uses most.",
     deliverables: ["Content strategy & calendar", "Post design & copywriting", "Community management", "Platform growth tactics", "Monthly insights report"],
@@ -222,25 +374,43 @@ export const SERVICES: Service[] = [
     slug: "ui-ux-design",
     name: "UI/UX Design",
     category: "creative",
-    tagline: "Clear, intuitive experiences built around user needs.",
-    description: "User-centered interfaces and journeys that make every interaction simple, accessible and aligned with conversion goals.",
-    deliverables: ["UX discovery & research", "Wireframes & prototypes", "Interface design systems", "Usability testing", "Developer-ready specifications"],
+    tagline: "Design that people enjoy using",
+    description: "ZERVV creates clean, intuitive interfaces for websites and apps, so visitors find what they need quickly and take action without friction.",
+    deliverables: ["User research and wireframes", "Visual design and prototypes", "Conversion-focused layouts"],
     image: IMG.webDesign,
+    pageContent: {
+      whyItMatters: "Good design isn't just about looks. When navigation is confusing or buttons are hard to find, visitors leave, no matter how good your offer is. Strong UX removes those obstacles, builds trust and makes every marketing dollar work harder.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "User Research & Wireframes", description: "We map how your customers think and move through your site before a single pixel is designed." },
+        { title: "Visual Design & Prototypes", description: "On-brand, mobile-first designs in Figma with clickable prototypes you can test and approve." },
+        { title: "Conversion-Focused Layouts", description: "Clear hierarchy, persuasive calls to action and accessible design that turns visits into enquiries and sales." },
+      ],
+    },
   },
   {
     slug: "ecommerce-store",
     name: "E-commerce Store",
     category: "creative",
-    tagline: "Fast, memorable stores designed to sell.",
-    description: "Custom e-commerce experiences that connect a premium storefront with a smooth, scalable buying journey.",
-    deliverables: ["Store UX and design", "Product catalog setup", "Payment and shipping setup", "Conversion optimization", "Analytics and tracking"],
+    tagline: "Online stores that sell around the clock",
+    description: "ZERVV designs and builds e-commerce stores that showcase your products beautifully, load fast and make buying effortless.",
+    deliverables: ["Store design and setup", "Smooth checkout and payments", "Growth-ready features"],
     image: IMG.ecommerce,
+    pageContent: {
+      whyItMatters: "Shoppers abandon carts over small things: slow pages, unclear shipping costs or a clunky checkout. Every extra step costs you sales. A well-built store removes that friction, builds confidence and encourages customers to add more to their basket and come back again.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Store Design & Setup", description: "Custom store design on Shopify, WooCommerce or a custom build, with product pages, collections and branding that match your business." },
+        { title: "Smooth Checkout & Payments", description: "Simple checkout flows, payment gateways, shipping rules and mobile optimisation to reduce abandoned carts." },
+        { title: "Growth-Ready Features", description: "Upsells, reviews, abandoned-cart emails, analytics and integrations with your ads and inventory tools." },
+      ],
+    },
   },
   {
     slug: "web-development",
     name: "Web Development",
     category: "creative",
-    expertise: false,
+    showInCategory: false,
     tagline: "Fast, scalable websites engineered to convert.",
     description: "Custom, responsive websites built for speed, SEO and conversion — easy for your team to manage and ready to grow with your business.",
     deliverables: ["UX strategy & wireframes", "Custom design & development", "CMS setup (WordPress, Shopify, Webflow)", "Speed & technical SEO", "Analytics & tracking setup"],
@@ -250,25 +420,49 @@ export const SERVICES: Service[] = [
     slug: "landing-pages-sales-funnels",
     name: "Landing Pages & Sales Funnels",
     category: "creative",
-    tagline: "Focused journeys that move visitors to action.",
-    description: "Conversion-first landing pages and multi-step funnels designed around a single goal — capture, nurture and close.",
-    deliverables: ["Funnel strategy & mapping", "High-converting page design", "Copywriting & offer framing", "A/B testing", "Checkout & form optimization"],
+    tagline: "Pages built to convert, not just to look good",
+    description: "ZERVV builds high-converting landing pages and sales funnels that turn your ad clicks and social traffic into leads, bookings and sales.",
+    deliverables: ["Campaign landing pages", "Complete sales funnels", "Testing and tracking"],
     image: IMG.laptopSite,
+    pageContent: {
+      whyItMatters: "Sending paid traffic to a homepage wastes budget, because visitors get distracted and leave. A dedicated landing page keeps them focused on one offer and one action. A well-structured funnel then nurtures that interest step by step until they're ready to buy.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Campaign Landing Pages", description: "Focused pages with persuasive copy, strong visuals and clear calls to action, matched to your ads." },
+        { title: "Complete Sales Funnels", description: "Opt-in pages, sales pages, upsells, order forms and thank-you pages connected into one smooth journey." },
+        { title: "Testing & Tracking", description: "A/B tests, pixel and analytics setup, and CRM integration so you know exactly what converts and what to improve." },
+      ],
+    },
   },
   {
     slug: "graphic-design-branding",
     name: "Branding",
     category: "graphic",
-    tagline: "Scroll-stopping visuals, from brand kits to social content.",
-    description: "Distinctive identities and design systems that make your brand instantly recognizable and consistently premium across every touchpoint.",
-    deliverables: ["Logo & visual identity", "Brand guidelines & kits", "Social media creatives", "Ad & campaign design", "Print & product design"],
+    tagline: "A brand identity people remember",
+    description: "ZERVV builds complete brand identities that give your business a clear, consistent look and voice across every touchpoint.",
+    deliverables: [
+      "Brand Strategy: We define your audience, positioning, personality and the message that sets you apart.",
+      "Visual Identity: Logo suite, colour palette, typography, icons and image style that work together.",
+      "Brand Guidelines: A clear brand book showing exactly how to use your identity, so every designer and team member stays on brand.",
+      "Brand Collateral: Business cards, letterheads, email signatures, social media kits and templates ready to use.",
+    ],
     image: IMG.branding,
+    pageContent: {
+      whyItMatters: "A brand is more than a logo. It's the colours, fonts, imagery and tone that customers recognise instantly. When these are consistent across your website, social media, packaging and ads, people trust you faster and remember you longer. Without a clear identity, every new design starts from scratch and your message gets diluted.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Brand Strategy", description: "We define your audience, positioning, personality and the message that sets you apart." },
+        { title: "Visual Identity", description: "Logo suite, colour palette, typography, icons and image style that work together." },
+        { title: "Brand Guidelines", description: "A clear brand book showing exactly how to use your identity, so every designer and team member stays on brand." },
+        { title: "Brand Collateral", description: "Business cards, letterheads, email signatures, social media kits and templates ready to use." },
+      ],
+    },
   },
   {
     slug: "content-creation",
     name: "Content Creation",
     category: "graphic",
-    expertise: false,
+    showInCategory: false,
     tagline: "Stories, copy and visuals that make campaigns perform.",
     description: "Content that educates, entertains and converts — produced to fit your voice, your audience and every channel you publish on.",
     deliverables: ["Content strategy", "Website & blog copy", "Short-form video & reels", "Email & ad copywriting", "Content repurposing"],
@@ -278,83 +472,204 @@ export const SERVICES: Service[] = [
     slug: "social-media-design",
     name: "Social Media Design",
     category: "graphic",
-    tagline: "On-brand creative built for every feed.",
-    description: "Consistent, platform-ready visual content that captures attention and strengthens your brand across social channels.",
+    tagline: "Posts that stop the scroll",
+    description: "ZERVV designs eye-catching, on-brand social media graphics that grow engagement, followers and enquiries across Instagram, Facebook, LinkedIn and TikTok.",
     deliverables: ["Social content templates", "Post and story design", "Campaign creative", "Format and size optimization", "Brand consistency"],
     image: IMG.social,
+    pageContent: {
+      whyItMatters: "Social feeds move fast, and you have about a second to earn attention. Generic or inconsistent graphics get scrolled past, while a recognisable visual style builds familiarity with every post. Good social design also makes complex messages easy to understand at a glance.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Feed Posts & Carousels", description: "Single posts and swipeable carousels that educate, promote and drive saves and shares." },
+        { title: "Stories & Highlights", description: "Story graphics, highlight covers and interactive templates designed for vertical viewing." },
+        { title: "Profile Branding", description: "Cover images, profile visuals and a cohesive grid layout that makes your page look professional." },
+        { title: "Content Templates", description: "Editable templates so you can post consistently, even between campaigns." },
+      ],
+    },
   },
   {
     slug: "packaging-concepts",
     name: "Packaging Concepts",
     category: "graphic",
-    tagline: "Packaging that makes products stand out.",
-    description: "Strategic packaging concepts that communicate product value clearly and remain distinctive at shelf and screen.",
+    tagline: "Packaging that sells before it's opened",
+    description: "ZERVV designs packaging concepts that grab attention on the shelf, look great on camera and tell your product's story at a glance.",
     deliverables: ["Packaging strategy", "Concept exploration", "Label and dieline design", "Mockups and previews", "Print-ready artwork"],
     image: IMG.branding,
+    pageContent: {
+      whyItMatters: "Packaging is often the final thing a customer sees before deciding to buy. On a crowded shelf or a product listing, strong packaging communicates quality, value and personality in seconds. In the age of unboxing videos and social sharing, it's also a marketing channel of its own.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Concept Development", description: "Several creative directions based on your brand, audience and competitors." },
+        { title: "Label & Box Design", description: "Labels, boxes, pouches, bottles and bags designed with all required product information." },
+        { title: "3D Mockups", description: "Realistic product mockups for approvals, presentations, e-commerce listings and pre-launch marketing." },
+        { title: "Print-Ready Files", description: "Dielines and production-ready files prepared to your printer's specifications." },
+      ],
+    },
   },
   {
     slug: "brochures",
     name: "Brochures",
     category: "graphic",
-    tagline: "Professional print and digital brochures.",
-    description: "Structured, persuasive brochures that present your offer clearly across sales meetings, events and digital downloads.",
+    tagline: "Brochures that explain, persuade and get kept",
+    description: "ZERVV designs print and digital brochures that present your services or products clearly and leave a professional impression long after the meeting.",
     deliverables: ["Content structure", "Editorial and visual layout", "Print and digital formats", "Brand application", "Production-ready files"],
     image: IMG.branding,
+    pageContent: {
+      whyItMatters: "A brochure works when you're not in the room. Whether it's handed out at an event, left with a client or sent as a PDF, it has to explain your offer, build credibility and prompt the next step. Cluttered layouts and walls of text get ignored; clear structure and strong visuals get read.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Brochure Formats", description: "Bi-fold, tri-fold, multi-page booklets, company profiles, catalogues and sales sheets." },
+        { title: "Layout & Visual Storytelling", description: "Clean layouts that guide the reader from your story to your offer to a clear call to action." },
+        { title: "Print & Digital Versions", description: "High-resolution print-ready files with bleed, plus lightweight interactive PDFs for email and web." },
+      ],
+    },
+  },
+  {
+    slug: "advertising-creatives",
+    name: "Advertising Creatives",
+    category: "graphic",
+    tagline: "Ad visuals built to convert",
+    description: "ZERVV designs ad creatives for Meta, Google, TikTok, LinkedIn and display networks that win attention and turn impressions into clicks and sales.",
+    deliverables: ["Platform-ready ad formats", "Creative variations for testing", "Campaign visual sets", "Performance-driven refreshes"],
+    image: IMG.branding,
+    pageContent: {
+      whyItMatters: "On most ad platforms, the creative is the biggest driver of results. Targeting finds the audience, but the visual decides whether they stop and act. Ads also fatigue quickly, so brands need fresh, tested variations to keep costs down and performance up.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Platform-Ready Ads", description: "Static, carousel and animated ads sized correctly for every placement, from feeds and stories to Google display banners." },
+        { title: "Creative Variations for Testing", description: "Multiple headline, visual and layout versions so you can A/B test and scale the winners." },
+        { title: "Campaign Visual Sets", description: "Consistent creative sets for product launches, seasonal sales and promotions across all channels." },
+        { title: "Performance-Driven Refreshes", description: "Regular new creatives based on what your ad data shows is working." },
+      ],
+    },
   },
   {
     slug: "logo-design",
     name: "Logo Design",
     category: "graphic",
-    tagline: "A memorable mark built for every application.",
-    description: "Distinctive logo systems that express your positioning and stay recognizable across digital, print and product use.",
+    tagline: "A logo that captures who you are",
+    description: "ZERVV designs original, memorable logos that work everywhere, from a website favicon to a storefront sign.",
     deliverables: ["Discovery and positioning", "Concept development", "Logo refinement", "Primary and secondary marks", "Brand usage guidelines"],
     image: IMG.branding,
+    pageContent: {
+      whyItMatters: "Your logo is the face of your brand and often the first thing people remember. A strong logo is simple, distinctive and flexible enough to look sharp in colour, black and white, and at any size. A weak or generic one makes your business blend in.",
+      deliverablesHeading: "What you get",
+      deliverables: [
+        { title: "Logo files", description: "Primary logo, secondary versions and icon/submark." },
+        { title: "Colour variations", description: "Colour, black and white variations." },
+        { title: "File formats", description: "Vector files (AI, EPS, SVG, PDF) plus PNG and JPG." },
+        { title: "Ownership & guidance", description: "Full ownership and a simple logo usage guide." },
+      ],
+      process: [
+        { title: "Discovery", description: "We learn about your business, audience, competitors and the impression you want to make." },
+        { title: "Concepts", description: "We sketch and design multiple original logo directions for you to review." },
+        { title: "Refinement", description: "We refine your chosen concept based on your feedback until it's right." },
+        { title: "Final Delivery", description: "You receive the full logo package in every format you need." },
+      ],
+    },
   },
-  // MARKETING AUTOMATION
+  // AI & AUTOMATION
   {
-    slug: "email-sms-marketing",
-    name: "Email & SMS Marketing",
+    slug: "ai-marketing",
+    name: "Marketing that learns and scales",
     category: "automation",
-    tagline: "Owned-channel campaigns that drive repeat revenue.",
-    description: "Segmented campaigns and automated flows that speak to the right customer at the right moment — straight to their inbox or phone.",
-    deliverables: ["List growth & segmentation", "Welcome, cart & win-back flows", "Campaign design & copy", "SMS strategy & compliance", "Deliverability optimization"],
-    image: IMG.founder,
-  },
-  {
-    slug: "crm-integration",
-    name: "CRM Integration",
-    category: "automation",
-    tagline: "Connected data, cleaner pipelines, smarter follow-ups.",
-    description: "We set up and connect your CRM to your website, ads and tools so every lead is captured, tracked and followed up automatically.",
-    deliverables: ["CRM selection & setup", "Pipeline & stage design", "Tool & form integrations", "Data migration & cleanup", "Team training & documentation"],
-    image: IMG.devs,
+    tagline: "ZERVV uses AI to help you produce more content, personalise every message and get better results from your ad spend, without growing your team.",
+    description: "ZERVV uses AI to help you produce more content, personalise every message and get better results from your ad spend, without growing your team.",
+    deliverables: [
+      "AI-Assisted Content Creation",
+      "Personalised Campaigns",
+      "Smarter Ad Optimisation",
+      "Insights & Reporting",
+    ],
+    image: IMG.analytics,
+    pageContent: {
+      whyItMatters: "Marketing teams are expected to post more, test more and personalise more than ever, often with the same resources. AI changes that equation. Used well, it speeds up content production, finds patterns in your data and tailors messages to each customer, while human strategy and creativity keep your brand voice intact.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "AI-Assisted Content Creation", description: "Faster production of social posts, blog articles, ad copy, video scripts and visuals, reviewed and refined by our team." },
+        { title: "Personalised Campaigns", description: "Email, SMS and ad messages tailored to each audience segment based on behaviour and interests." },
+        { title: "Smarter Ad Optimisation", description: "AI-driven bidding, audience targeting and creative testing to lower acquisition costs." },
+        { title: "Insights & Reporting", description: "Automated dashboards and AI-generated summaries that show what's working and what to do next." },
+      ],
+    },
   },
   {
     slug: "marketing-automation",
-    name: "Marketing Automation",
+    name: "AI Automation",
     category: "automation",
-    tagline: "Workflows that nurture leads around the clock.",
-    description: "Smart, trigger-based workflows that qualify, nurture and route leads — so your team spends time on conversations, not admin.",
-    deliverables: ["Automation strategy & mapping", "Lead nurturing sequences", "Lead scoring & routing", "Zapier / Make workflows", "Reporting dashboards"],
-    image: IMG.saas,
+    tagline: "Connect tools and automate repeatable work with people in control.",
+    description: "ZERVV maps recurring tasks across marketing and operations, then builds connected workflows with AI only where it helps. Approvals, exception paths and human handoffs stay clear.",
+    deliverables: ["Workflow audit and priorities", "Workflow design", "App and CRM integrations", "AI-assisted steps and approvals", "Monitoring and handover"],
+    image: IMG.dataLaptop,
+    pageContent: {
+      whyItMatters: "Manual copy-and-paste work and disconnected tools create delays and gaps. Thoughtful automation removes repetitive steps, improves consistency and gives teams more time for decisions and customer relationships.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Workflow audit and priorities", description: "Map repeatable tasks, handoffs and bottlenecks, then identify practical opportunities to automate." },
+        { title: "Workflow design", description: "Define triggers, actions, approvals and exception paths before implementation begins." },
+        { title: "App and CRM integrations", description: "Connect the tools your team uses so information moves reliably between systems." },
+        { title: "AI-assisted steps and approvals", description: "Add AI to suitable tasks with clear review points and human control where needed." },
+        { title: "Monitoring and handover", description: "Document the workflow, assign ownership and establish checks for errors and ongoing maintenance." },
+      ],
+      process: [
+        { title: "Map the work", description: "Understand the current process, systems, owners and points where work slows down." },
+        { title: "Design the workflow", description: "Specify triggers, data movement, approvals and routes for exceptions." },
+        { title: "Build and test", description: "Configure integrations and automation, then test normal and edge-case scenarios." },
+        { title: "Launch and improve", description: "Release with clear ownership, monitor performance and refine the workflow over time." },
+      ],
+    },
   },
   {
-    slug: "ecommerce-marketing",
-    name: "E-commerce Marketing",
+    slug: "ai-agents",
+    name: "AI Agents",
     category: "automation",
-    tagline: "Full-funnel growth for online stores.",
-    description: "Full-funnel solutions for DTC brands — from product ads to checkout optimization and retention that drives lifetime value.",
-    deliverables: ["Product feed & shopping ads", "Store conversion optimization", "Retention & loyalty flows", "Marketplace support", "Revenue analytics"],
-    image: IMG.ecommerce,
+    tagline: "Purpose-built AI agents for bounded customer and team tasks.",
+    description: "ZERVV designs agents that answer from approved knowledge, complete defined steps and route unusual or sensitive requests to a person. Scope and permissions are agreed before deployment.",
+    deliverables: ["Use case and success criteria", "Knowledge sources and permissions", "Agent task and conversation design", "Integrations and human escalation", "Testing and monitoring"],
+    image: IMG.saas,
+    pageContent: {
+      whyItMatters: "An AI agent should be useful and predictable—not a system with unchecked access. Clear tasks, trusted sources, limited permissions and human escalation help teams adopt agents responsibly.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Use case and success criteria", description: "Choose a focused task, define its boundaries and agree how a useful outcome will be evaluated." },
+        { title: "Knowledge sources and permissions", description: "Connect approved information and specify what the agent can access or change." },
+        { title: "Agent task and conversation design", description: "Shape how the agent gathers context, responds and completes its defined workflow." },
+        { title: "Integrations and human escalation", description: "Connect required tools and provide clear handoffs for uncertain, sensitive or out-of-scope requests." },
+        { title: "Testing and monitoring", description: "Check real-world scenarios, document limitations and establish a plan to review performance." },
+      ],
+      process: [
+        { title: "Define the role", description: "Agree on the task, intended users, success criteria and boundaries for the agent." },
+        { title: "Ground the agent", description: "Connect approved knowledge and tools with only the permissions needed for its role." },
+        { title: "Test the boundaries", description: "Evaluate common, ambiguous and out-of-scope requests, including when a person should take over." },
+        { title: "Deploy with oversight", description: "Launch with monitoring, clear ownership and a process for reviewing and improving behavior." },
+      ],
+    },
   },
   {
-    slug: "business-process-marketing",
-    name: "Business Process Marketing",
+    slug: "industry-specific-ai",
+    name: "Industry-specific AI",
     category: "automation",
-    tagline: "Marketing processes that run with less manual work.",
-    description: "Structured lead, campaign and follow-up processes that connect people, tools and clear ownership across the funnel.",
-    deliverables: ["Process mapping", "Campaign workflow design", "Lead routing", "Team handoff automation", "Performance reporting"],
-    image: IMG.saas,
+    tagline: "AI solutions shaped around your industry's work, language and requirements.",
+    description: "ZERVV identifies workflows where AI can reduce friction in your sector, then designs a focused solution around the processes, tools, terminology and operating constraints your team already uses.",
+    deliverables: ["Industry and workflow discovery", "Use case and risk review", "Workflow and data design", "Focused AI pilot", "Governance and evaluation"],
+    image: IMG.professional,
+    pageContent: {
+      whyItMatters: "Generic AI tools can overlook the terminology, data realities and operating requirements of a specific field. Industry-focused design starts with actual work, uses approved information and keeps accountability with the people responsible.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Industry and workflow discovery", description: "Understand your team's terminology, current processes, tools and operating requirements." },
+        { title: "Use case and risk review", description: "Prioritize a practical use case and identify data, oversight and adoption considerations." },
+        { title: "Workflow and data design", description: "Plan how the solution fits existing work and which approved information it can use." },
+        { title: "Focused AI pilot", description: "Build and test a small-scale solution against agreed tasks before considering wider rollout." },
+        { title: "Governance and evaluation", description: "Set ownership, review steps and measures for quality, usefulness and ongoing improvement." },
+      ],
+      process: [
+        { title: "Understand the industry", description: "Learn the operating context, terminology, tools and requirements that shape your work." },
+        { title: "Choose a focused workflow", description: "Select a suitable task and define clear boundaries, measures and human responsibilities." },
+        { title: "Design and pilot", description: "Build a limited solution using approved information and test it with realistic scenarios." },
+        { title: "Evaluate before scaling", description: "Review quality, risks and team feedback, then refine the pilot before expanding its use." },
+      ],
+    },
   },
   // SEO & GEO
   {
@@ -425,14 +740,14 @@ export const INDUSTRIES: Industry[] = [
     heroTitle: "Digital marketing for the Real Estate industry",
     tagline: "ZERVV helps brokerages, agents and developers fill their pipeline with serious buyers, sellers and investors — not window shoppers.",
     description: "Property search now starts on a phone, not in an agency window. Buyers scroll listings on Instagram, watch walkthrough videos on TikTok and compare neighbourhoods on Google long before they call an agent. Interest-rate swings have made buyers more cautious and sales cycles longer, while portals and PropTech platforms compete for the same attention. The brokerages winning today are the ones with a recognisable digital presence, strong video content and a system for nurturing leads over months, not days.",
-    helpText: "ZERVV turns your listings and local expertise into a steady flow of qualified enquiries, booked viewings and closed deals.",
+    helpText: "ZERVV turns your listings and local market knowledge into a steady flow of qualified enquiries, booked viewings and closed deals.",
     challenges: ["Inconsistent lead flow between seasons", "Slow follow-up losing hot prospects", "Standing out in crowded local markets"],
     solutions: [
       { title: "Local Search Visibility", description: "We use location-focused SEO and geo-targeted Meta and Google ads to put your listings in front of buyers and sellers in the exact areas and property types you serve." },
       { title: "Listings That Sell on Social", description: "We produce property walkthrough reels, agent-led videos and branded listing graphics that stop the scroll and turn followers into viewing requests." },
       { title: "Lead Nurturing & Tracking", description: "We build high-converting landing pages, connect them to your CRM and set up tracking, so you know which channel brings each lead and what every enquiry costs." },
     ],
-    services: ["lead-generation", "paid-advertising", "crm-integration", "social-media-management"],
+    services: ["lead-generation", "paid-advertising", "marketing-automation", "social-media-management"],
     image: IMG.realEstate,
   },
   {
@@ -440,7 +755,7 @@ export const INDUSTRIES: Industry[] = [
     name: "Healthcare",
     heroTitle: "Digital marketing for the Healthcare industry",
     tagline: "ZERVV helps clinics, hospitals, dental practices and health brands earn patient trust online and keep appointment books full.",
-    description: "Patients now research symptoms, compare doctors and read reviews before they ever book. Telehealth, online booking and private clinics have widened choice, so loyalty is no longer automatic. At the same time, healthcare marketing carries strict rules on privacy, claims and advertising that generic agencies often get wrong. Providers that grow are the ones who publish credible, helpful content, show real expertise and make booking an appointment effortless.",
+    description: "Patients now research symptoms, compare doctors and read reviews before they ever book. Telehealth, online booking and private clinics have widened choice, so loyalty is no longer automatic. At the same time, healthcare marketing carries strict rules on privacy, claims and advertising that generic agencies often get wrong. Providers that grow are the ones who publish credible, helpful content, demonstrate their experience and make booking an appointment effortless.",
     helpText: "ZERVV builds a trusted digital presence that brings the right patients to your door while staying within healthcare advertising guidelines.",
     challenges: ["Building trust with new patients", "Managing high appointment volume", "Communicating clearly and responsibly"],
     solutions: [
@@ -464,7 +779,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Scroll-Stopping Creative", description: "We produce UGC-style videos, product reels, unboxing content and ad graphics built to sell on short-form platforms." },
       { title: "Store Conversion & Retention", description: "We improve product pages, checkout flow and email/SMS journeys to lift conversion rate and average order value, and track customer lifetime value by channel." },
     ],
-    services: ["ecommerce-marketing", "email-sms-marketing", "paid-advertising", "content-creation"],
+    services: ["ai-marketing", "marketing-automation", "paid-advertising", "content-creation"],
     image: IMG.ecommerce,
   },
   {
@@ -478,19 +793,19 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: "Demand Generation", description: "We run targeted LinkedIn, Google and Meta campaigns, backed by keyword-driven SEO content, to reach decision-makers actively searching for solutions like yours." },
     ],
-    services: ["lead-generation", "landing-pages-sales-funnels", "marketing-automation", "crm-integration"],
+    services: ["lead-generation", "landing-pages-sales-funnels", "ai-agents", "marketing-automation"],
     image: IMG.saas,
   },
   {
     slug: "professional-services",
     name: "Professional Services",
     heroTitle: "Digital marketing for the Professional Services industry",
-    tagline: "ZERVV helps law firms, accountants, architects and other expert practices win higher-value clients through visible expertise and trust.",
-    description: "Referrals still matter, but clients now check a firm online before they ever pick up the phone. They read reviews, browse LinkedIn profiles and look for proof of expertise in their exact problem. Firms that rely only on word of mouth are losing ground to competitors who publish insights and show up on search. In a trust-driven market, a polished digital presence is now part of a firm's credibility.",
+    tagline: "ZERVV helps law firms, accountants, architects and other specialist practices win higher-value clients through visible knowledge and trust.",
+    description: "Referrals still matter, but clients now check a firm online before they ever pick up the phone. They read reviews, browse LinkedIn profiles and look for evidence of experience with their specific problem. Firms that rely only on word of mouth are losing ground to competitors who publish insights and show up on search. In a trust-driven market, a polished digital presence is now part of a firm's credibility.",
     helpText: "ZERVV positions your firm as the obvious expert choice and builds a reliable flow of qualified enquiries.",
-    challenges: ["Relying on referrals alone", "Partners stuck in admin work", "Communicating expertise online"],
+    challenges: ["Relying on referrals alone", "Partners stuck in admin work", "Communicating specialist knowledge online"],
     solutions: [
-      { title: "Search Visibility for Expertise", description: "We use SEO and targeted search ads to put your firm in front of clients looking for your specific services in your region." },
+      { title: "Search Visibility for Specialist Services", description: "We use SEO and targeted search ads to put your firm in front of clients looking for your specific services in your region." },
       { title: "Thought Leadership Content", description: "We turn your knowledge into LinkedIn posts, short expert videos, articles and branded graphics that build authority with decision-makers." },
       { title: "Consultation Funnels", description: "We design clear service pages and booking flows for consultations, and track which channels bring in your most valuable client enquiries." },
     ],
@@ -526,7 +841,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Student-First Content", description: "We create campus tour reels, student testimonial videos, course explainers and social graphics that show what learning with you actually feels like." },
       { title: "Enquiry-to-Application Funnels", description: "We optimise course pages and enquiry forms, then track every lead from first click to submitted application so you know which programmes and channels perform." },
     ],
-    services: ["social-media-management", "content-creation", "email-sms-marketing", "landing-pages-sales-funnels"],
+    services: ["social-media-management", "content-creation", "ai-marketing", "landing-pages-sales-funnels"],
     image: IMG.education,
   },
   {
@@ -558,7 +873,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Local Discovery", description: "We optimise your Google Business Profile, manage reviews and run location-based ads to reach diners near you at mealtimes." },
       { title: "Direct Orders & Loyalty", description: "We promote direct ordering, offers and loyalty campaigns, and track which posts and ads drive bookings and orders." },
     ],
-    services: ["social-media-management", "content-creation", "paid-advertising", "ecommerce-marketing"],
+    services: ["social-media-management", "content-creation", "paid-advertising", "ai-marketing"],
     image: IMG.unboxing,
   },
   {
@@ -566,9 +881,9 @@ export const INDUSTRIES: Industry[] = [
     name: "HR & Recruiting",
     heroTitle: "Digital marketing for the HR & Recruiting industry",
     tagline: "ZERVV helps recruitment agencies, staffing firms and HR tech companies attract top candidates and win more hiring clients.",
-    description: "Recruiting is a two-sided market: firms must win employers and candidates at the same time. Talent has more choice than ever, remote work has widened competition, and job boards are crowded with near-identical listings. Candidates research employers on LinkedIn and social media before they apply, while hiring managers look for recruiters with proven niche expertise. Agencies that stand out build a recognisable brand and a steady pipeline on both sides.",
+    description: "Recruiting is a two-sided market: firms must win employers and candidates at the same time. Talent has more choice than ever, remote work has widened competition, and job boards are crowded with near-identical listings. Candidates research employers on LinkedIn and social media before they apply, while hiring managers look for recruiters with a proven track record in their niche. Agencies that stand out build a recognisable brand and a steady pipeline on both sides.",
     helpText: "ZERVV builds your brand with employers and candidates alike, so the right people find you first.",
-    challenges: ["Attracting candidates and hiring clients", "Standing out in crowded job listings", "Showing specialist recruiting expertise"],
+    challenges: ["Attracting candidates and hiring clients", "Standing out in crowded job listings", "Demonstrating recruiting experience"],
     solutions: [
       { title: "Client Acquisition", description: "We run LinkedIn and search campaigns and publish industry insights that position your firm as the go-to recruiter in your niche, bringing in new hiring mandates." },
       { title: "Candidate Attraction", description: "We create job ad creatives, employer-brand videos and social content that make your roles stand out and drive more qualified applications." },
@@ -581,10 +896,10 @@ export const INDUSTRIES: Industry[] = [
     slug: "consulting-firms",
     name: "Consulting Firms",
     heroTitle: "Digital marketing for Consulting Firms",
-    tagline: "ZERVV helps management, strategy and specialist consultancies turn their expertise into a predictable stream of high-value engagements.",
-    description: "Consulting is a crowded, relationship-led market where buyers hire people they already trust. Decision-makers now vet consultants through LinkedIn, published insights and case studies long before a first meeting. Independent consultants and boutique firms compete directly with larger names by showing sharper niche expertise. Long sales cycles mean firms need to stay visible to prospects for months, not just at the moment of need.",
+    tagline: "ZERVV helps management, strategy and specialist consultancies turn their knowledge into a predictable stream of high-value engagements.",
+    description: "Consulting is a crowded, relationship-led market where buyers hire people they already trust. Decision-makers now vet consultants through LinkedIn, published insights and case studies long before a first meeting. Independent consultants and boutique firms compete directly with larger names by showing deeper knowledge of their niche. Long sales cycles mean firms need to stay visible to prospects for months, not just at the moment of need.",
     helpText: "ZERVV builds the authority and visibility that make senior buyers reach out to you first.",
-    challenges: ["Standing out in a relationship-led market", "Showing expertise before the first meeting", "Nurturing prospects through long sales cycles"],
+    challenges: ["Standing out in a relationship-led market", "Building trust before the first meeting", "Nurturing prospects through long sales cycles"],
     solutions: [
       { title: "Authority Building", description: "We turn your frameworks and client wins into LinkedIn content, short video insights and case-study graphics that demonstrate results to decision-makers." },
       { title: "Targeted Outreach & Ads", description: "We run account-focused LinkedIn and search campaigns aimed at the industries, company sizes and job titles you want to work with." },
@@ -650,8 +965,8 @@ export type Project = {
    shared privately during consultations. Replace with approved case studies. */
 export const PROJECTS: Project[] = [
   { slug: "brand-identity-refresh", title: "Brand Identity Refresh", industry: "Professional Services", category: "creative", services: ["Branding", "Content Creation"], summary: "A modern identity system, brand kit and social templates for a growing firm.", image: IMG.branding },
-  { slug: "property-lead-engine", title: "Property Lead Engine", industry: "Real Estate", category: "performance", services: ["Lead Generation", "Performance Marketing", "CRM Integration"], summary: "A full-funnel lead system connecting listing ads, landing pages and instant CRM follow-up.", image: IMG.villa },
-  { slug: "dtc-store-growth", title: "DTC Store Growth System", industry: "E-commerce & Retail", category: "automation", services: ["E-commerce Marketing", "Email & SMS"], summary: "Shopping ads, cart recovery and retention flows built as one revenue engine.", image: IMG.unboxing },
+  { slug: "property-lead-engine", title: "Property Lead Engine", industry: "Real Estate", category: "performance", services: ["Lead Generation", "Performance Marketing", "AI Automation"], summary: "A full-funnel lead system connecting listing ads, landing pages and instant CRM follow-up.", image: IMG.villa },
+  { slug: "dtc-store-growth", title: "DTC Store Growth System", industry: "E-commerce & Retail", category: "automation", services: ["Marketing that learns and scales", "AI Automation"], summary: "Shopping ads, cart recovery and retention flows built as one revenue engine.", image: IMG.unboxing },
   { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
   { slug: "clinic-patient-journey", title: "Clinic Patient Journey", industry: "Healthcare", category: "support", services: ["Customer Support", "Admin Support"], summary: "Dedicated support specialists and booking workflows that keep the front desk calm.", image: IMG.clinic },
   { slug: "course-launch-campaign", title: "Course Launch Campaign", industry: "Education", category: "performance", services: ["Social Media", "Performance Marketing"], summary: "Launch content, paid social and email sequences to drive course enrolments.", image: IMG.kid },
@@ -680,13 +995,16 @@ export const categoryPageSlug = (key: CategoryKey) =>
   key === "support" ? "business-support" : CATEGORY_PAGE_SLUGS[key];
 export const categoryByPageSlug = (slug: string) =>
   CATEGORIES.find((category) => categoryPageSlug(category.key) === slug);
-export const servicesIn = (key: CategoryKey) => SERVICES.filter((s) => s.category === key && s.expertise !== false);
+export const servicesIn = (key: CategoryKey) => SERVICES.filter((s) => s.category === key && s.showInCategory !== false);
 export const platformSlug = (platform: string) =>
   platform.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const platformPageSlug = (category: CategoryKey, platform: string) =>
+  category === "automation" && platform === "GoHighLevel" ? "automation-go-high-level" : platformSlug(platform);
 export const platformBySlug = (slug: string) => {
-  const category = CATEGORIES.find((c) => c.platforms.some((platform) => platformSlug(platform) === slug));
+  const category = CATEGORIES.find((c) => c.platforms.some((platform) => platformPageSlug(c.key, platform) === slug));
   if (!category) return undefined;
-  const name = category.platforms.find((platform) => platformSlug(platform) === slug)!;
+  const name = category.platforms.find((platform) => platformPageSlug(category.key, platform) === slug);
+  if (!name) return undefined;
   return { slug, name, category, services: servicesIn(category.key) };
 };
 
@@ -743,7 +1061,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "CRM automation", text: "Connected forms to the CRM with instant SMS and email follow-up and agent assignment rules." },
     ],
     deliverables: ["Lead magnet & offer strategy", "Meta & Google ad campaigns", "Campaign landing pages", "CRM pipeline setup", "Automated SMS & email follow-up", "Weekly reporting dashboard"],
-    serviceSlugs: ["lead-generation", "paid-advertising", "crm-integration", "landing-pages-sales-funnels"],
+    serviceSlugs: ["lead-generation", "paid-advertising", "marketing-automation", "landing-pages-sales-funnels"],
     gallery: [IMG.realEstate, IMG.professional],
   },
   "dtc-store-growth": {
@@ -757,7 +1075,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Retention", text: "Added post-purchase, replenishment and win-back sequences to encourage repeat orders." },
     ],
     deliverables: ["Store & checkout audit", "Product feed optimization", "Shopping & retargeting ads", "Email & SMS recovery flows", "Post-purchase & win-back sequences", "Revenue reporting"],
-    serviceSlugs: ["ecommerce-marketing", "email-sms-marketing", "paid-advertising", "marketing-automation"],
+    serviceSlugs: ["ai-marketing", "marketing-automation", "paid-advertising"],
     gallery: [IMG.ecommerce, IMG.founder],
   },
   "saas-website-rebuild": {
@@ -785,7 +1103,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Quality & reporting", text: "Introduced response-time tracking and regular quality reviews with clinic management." },
     ],
     deliverables: ["Patient journey map", "Dedicated support specialists", "Admin & scheduling support", "Booking & reminder workflows", "Support scripts & SOPs", "Monthly service reports"],
-    serviceSlugs: ["customer-support", "administrative-support", "business-operations-support", "crm-integration"],
+    serviceSlugs: ["customer-support", "administrative-support", "business-operations-support", "marketing-automation"],
     gallery: [IMG.healthcare, IMG.support],
   },
   "brand-identity-refresh": {
@@ -813,7 +1131,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Email sequences", text: "Built nurture, launch and cart-close email sequences for the waitlist." },
     ],
     deliverables: ["Launch plan & timeline", "Short-form video & social content", "Paid social campaigns", "Waitlist landing page", "Launch email sequences", "Post-launch review"],
-    serviceSlugs: ["social-media-management", "paid-advertising", "content-creation", "email-sms-marketing"],
+    serviceSlugs: ["social-media-management", "paid-advertising", "content-creation", "ai-marketing"],
     gallery: [IMG.education, IMG.creator],
   },
 };

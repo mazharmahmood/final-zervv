@@ -32,7 +32,7 @@ export default function Industries() {
     <>
       <PageHero
         eyebrow="Industries"
-        title={"Expertise across\n*industries.*"}
+        title={"Solutions across\n*industries.*"}
         text="Tailored marketing and support solutions that drive results for businesses of all sizes — whatever market you compete in."
         crumbs={[{ label: "Home", to: "/" }, { label: "Industries" }]}
       />

@@ -69,6 +69,15 @@ function renderPage(route: Route): ReactNode {
   }
 }
 
+function fontThemeFor(path: string) {
+  if (path === "/") return "home";
+  if (path === "/about" || path === "/contact") return "company";
+  if (path === "/services" || path.startsWith("/services/") || path === "/paid-media") return "services";
+  if (path === "/industries" || path.startsWith("/industries/")) return "industries";
+  if (path === "/work" || path.startsWith("/work/")) return "portfolio";
+  return "platforms";
+}
+
 /** Mounts a page and wires its GSAP animations once the preloader has finished. */
 function PageShell({ ready, children }: { ready: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -185,19 +194,21 @@ export default function App() {
 
   return (
     <NavContext.Provider value={ctx}>
-      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded-full focus:bg-volt focus:px-5 focus:py-3 focus:text-ink">
-        Skip to content
-      </a>
-      {!ready && <Preloader onDone={() => setReady(true)} />}
-      <PageTransition ref={transition} />
-      <Cursor />
-      <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <PageShell key={route.path} ready={ready}>
-          {renderPage(route)}
-        </PageShell>
-      </main>
-      <Footer />
+      <div data-font-theme={fontThemeFor(route.path)}>
+        <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded-full focus:bg-volt focus:px-5 focus:py-3 focus:text-ink">
+          Skip to content
+        </a>
+        {!ready && <Preloader onDone={() => setReady(true)} />}
+        <PageTransition ref={transition} />
+        <Cursor />
+        <Navbar />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <PageShell key={route.path} ready={ready}>
+            {renderPage(route)}
+          </PageShell>
+        </main>
+        <Footer />
+      </div>
     </NavContext.Provider>
   );
 }

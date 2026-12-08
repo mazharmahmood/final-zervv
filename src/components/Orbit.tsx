@@ -23,7 +23,7 @@ const RINGS: Ring[] = [
     reverse: true,
     offset: -60,
     dashed: true,
-    items: ["Email & SMS", "Marketing Automation", "CRM Integration", "Customer Support"],
+    items: ["Marketing that learns and scales", "AI Automation", "AI Agents", "Industry-Specific AI"],
   },
 ];
 

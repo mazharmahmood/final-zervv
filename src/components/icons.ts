@@ -1,8 +1,8 @@
 import {
-  Megaphone, Magnet, Target, Share2, Code2, Filter, Palette, Clapperboard, Mail, Database, Workflow,
+  Megaphone, Magnet, Target, Share2, Code2, Filter, Palette, Clapperboard, Database,
   ShoppingBag, ClipboardList, Headphones, Settings2, TrendingUp, PenTool, Zap, LifeBuoy,
   Building2, HeartPulse, ShoppingCart, Cpu, Briefcase, Presentation, GraduationCap, Rocket,
-  Utensils, UsersRound, Lightbulb, Truck, type LucideIcon,
+  Utensils, UsersRound, Lightbulb, Truck, Bot, BrainCircuit, type LucideIcon,
 } from "lucide-react";
 import type { CategoryKey } from "@/data/site";
 
@@ -17,16 +17,16 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "ecommerce-store": ShoppingBag,
   "landing-pages-sales-funnels": Filter,
   "graphic-design-branding": Palette,
+  "advertising-creatives": Clapperboard,
   "content-creation": Clapperboard,
   "social-media-design": Share2,
   "packaging-concepts": Palette,
   brochures: Filter,
   "logo-design": PenTool,
-  "email-sms-marketing": Mail,
-  "crm-integration": Database,
-  "marketing-automation": Workflow,
-  "ecommerce-marketing": ShoppingBag,
-  "business-process-marketing": Workflow,
+  "ai-marketing": Megaphone,
+  "marketing-automation": Settings2,
+  "ai-agents": Bot,
+  "industry-specific-ai": BrainCircuit,
   "organic-content-strategies": TrendingUp,
   "tracking-analytics": Database,
   "administrative-support": ClipboardList,

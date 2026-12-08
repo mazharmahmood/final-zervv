@@ -1,8 +1,8 @@
-import type { CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, BarChart3, Bell, Bookmark, CalendarDays, ChartPie, Database, Diamond, Eye, Heart, Mail, MessageCircle, MoreHorizontal, Network, Play, Radar, Repeat2, Search, Send, Settings2, ShoppingCart, Sparkles, Target, ThumbsUp, UsersRound, Workflow, Wrench, Zap } from "lucide-react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, BarChart3, Bell, Bookmark, ChartPie, Database, Diamond, Eye, Heart, Mail, MessageCircle, MoreHorizontal, Network, Play, Radar, Repeat2, Search, Send, ShoppingCart, Sparkles, Target, ThumbsUp, UsersRound, Workflow, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
-import { categoryPageSlug, type platformBySlug } from "@/data/site";
+import { categoryPageSlug, platformSlug, type platformBySlug } from "@/data/site";
 import { CTASection, PageHero } from "@/components/Sections";
 import { ServiceCard } from "@/components/Cards";
 import { Button, SectionHeading } from "@/components/ui";
@@ -10,6 +10,7 @@ import { PaidMediaCreativeReel, type CreativeStory } from "@/components/PaidMedi
 import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
 import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
+import { Logo } from "@/components/Logo";
 
 type Platform = NonNullable<ReturnType<typeof platformBySlug>>;
 
@@ -987,45 +988,375 @@ function TikTokAdsSections() {
   );
 }
 
-const GHL_BENEFITS = [
-  { icon: Database, title: "Centralize data", description: "Keep contacts, activity and conversations in one organized place." },
-  { icon: Zap, title: "Automate tasks", description: "Build reliable replies, follow-ups and reminders around your process." },
-  { icon: Eye, title: "Never miss a lead", description: "See where every opportunity sits and what needs attention next." },
-  { icon: MessageCircle, title: "Engage customers", description: "Coordinate email, SMS and conversations from one system." },
+type AutomationPlatformCard = { icon: LucideIcon; title: string; description: string };
+
+type AutomationPlatformPage = {
+  eyebrow: string;
+  title: string;
+  accent: string;
+  description: string;
+  highlights: string[];
+  previewLabel: string;
+  previewTrigger: string;
+  previewSteps: { title: string; description: string }[];
+  introEyebrow: string;
+  introHeading: string;
+  intro: string;
+  benefitsHeading: string;
+  benefits: AutomationPlatformCard[];
+  setupHeading: string;
+  setupSteps: AutomationPlatformCard[];
+  workflowEyebrow: string;
+  workflowHeading: string;
+  workflows: AutomationPlatformCard[];
+  partnershipEyebrow: string;
+  partnershipHeading: string;
+  partnership: AutomationPlatformCard[];
+};
+
+const HUBSPOT_FEATURES = [
+  "Lead scoring", "Sequences", "Workflows", "Reports",
+  "Forms", "Pipelines", "Tasks", "Email",
+  "Chatbots", "AI content", "Integrations", "Dashboards",
 ];
 
-const GHL_SETUP_STEPS = [
-  { icon: Search, title: "Plan", description: "Map your customer journey, team needs and existing tools." },
-  { icon: Workflow, title: "Set up CRM", description: "Configure pipelines, custom fields and ownership rules." },
-  { icon: Zap, title: "Automate", description: "Connect practical workflows to your lead and sales process." },
-  { icon: BarChart3, title: "Optimize", description: "Review activity and refine the system as your team grows." },
-];
+const AUTOMATION_PLATFORM_PAGES: Record<string, AutomationPlatformPage> = {
+  zapier: {
+    eyebrow: "Zapier · Workflow automation",
+    title: "Connect every tool",
+    accent: "with dependable automation.",
+    description: "ZERVV builds Zapier automations that link your favourite tools together, so data moves on its own and tasks happen without anyone lifting a finger.",
+    highlights: ["App integrations", "Reliable workflows", "Clear handoffs"],
+    previewLabel: "Lead capture → next best action",
+    previewTrigger: "A prospect submits a contact form",
+    previewSteps: [
+      { title: "Capture enquiry", description: "Website form submitted" },
+      { title: "Create contact", description: "Add or update the CRM record" },
+      { title: "Alert the team", description: "Notify the right lead owner" },
+      { title: "Start follow-up", description: "Trigger the agreed next step" },
+    ],
+    introEyebrow: "Connected workflows",
+    introHeading: "Less busywork. Better-connected teams.",
+    intro: "When tools do not share information cleanly, work gets duplicated and opportunities get missed. Zapier connects the systems you rely on and moves each task forward with a workflow your team can understand.",
+    benefitsHeading: "Make every handoff more reliable.",
+    benefits: [
+      { icon: Network, title: "Connect your tools", description: "Link the apps you already use without adding unnecessary complexity." },
+      { icon: Zap, title: "Reduce repeat tasks", description: "Automate routine steps so your team can focus on higher-value work." },
+      { icon: Database, title: "Keep records in sync", description: "Move the right information between systems with fewer manual errors." },
+      { icon: Eye, title: "Know what needs attention", description: "Add clear notifications and checks around important workflow steps." },
+    ],
+    setupHeading: "From process map to dependable automation.",
+    setupSteps: [
+      { icon: Search, title: "Map the workflow", description: "Identify the trigger, key actions and intended outcome." },
+      { icon: Network, title: "Connect your apps", description: "Choose the right tools and fields for each handoff." },
+      { icon: Workflow, title: "Build and test", description: "Check real-world edge cases before the workflow goes live." },
+      { icon: BarChart3, title: "Monitor and refine", description: "Document the setup and improve it as your process changes." },
+    ],
+    workflowEyebrow: "Useful automations",
+    workflowHeading: "Keep routine work moving in the background.",
+    workflows: [
+      { icon: Target, title: "Lead routing", description: "Send new enquiries to the right owner and CRM pipeline." },
+      { icon: UsersRound, title: "Client onboarding", description: "Coordinate welcome steps, tasks and internal handoffs." },
+      { icon: Bell, title: "Team notifications", description: "Alert people when a lead or customer needs a response." },
+      { icon: BarChart3, title: "Reporting sync", description: "Bring campaign and sales data into your reporting workflow." },
+    ],
+    partnershipEyebrow: "Your Zapier partner",
+    partnershipHeading: "Automation that fits how you work.",
+    partnership: [
+      { icon: Search, title: "Process first", description: "We map the real task before choosing what to automate." },
+      { icon: Workflow, title: "Built for clarity", description: "Workflows are organized and easy for your team to follow." },
+      { icon: Wrench, title: "Tested handoffs", description: "Each connection is checked against the process it supports." },
+      { icon: UsersRound, title: "Support included", description: "Your team gets documentation and help as needs evolve." },
+    ],
+  },
+  hubspot: {
+    eyebrow: "HubSpot · CRM and marketing",
+    title: "Build a smarter customer journey",
+    accent: "around one CRM.",
+    description: "ZERVV configures HubSpot around your sales and marketing process, bringing customer data, campaigns and pipeline visibility together.",
+    highlights: ["Connected customer data", "Sales and marketing", "Clear pipeline visibility"],
+    previewLabel: "New enquiry → qualified opportunity",
+    previewTrigger: "A prospect requests more information",
+    previewSteps: [
+      { title: "Capture the enquiry", description: "Create a complete contact record" },
+      { title: "Assign an owner", description: "Route it to the right team member" },
+      { title: "Plan the follow-up", description: "Set a relevant next action" },
+      { title: "Track progress", description: "See activity through the pipeline" },
+    ],
+    introEyebrow: "One connected CRM",
+    introHeading: "A clearer view of every relationship.",
+    intro: "Scattered contact records and disconnected campaigns make it difficult to see what is working. A well-structured HubSpot workspace gives your team a shared view of the customer journey, from first enquiry through ongoing engagement.",
+    benefitsHeading: "Bring sales and marketing into sync.",
+    benefits: [
+      { icon: Database, title: "Organize customer data", description: "Create a useful CRM structure that reflects your contacts and business." },
+      { icon: Workflow, title: "Automate routine follow-up", description: "Use thoughtful workflows to support timely, relevant communication." },
+      { icon: Eye, title: "See pipeline progress", description: "Make ownership, deal stages and next steps easy to understand." },
+      { icon: BarChart3, title: "Measure meaningful activity", description: "Connect campaign and sales reporting to the outcomes you care about." },
+    ],
+    setupHeading: "A CRM your team can actually use.",
+    setupSteps: [
+      { icon: Search, title: "Audit your process", description: "Understand your lifecycle, team roles and current data." },
+      { icon: Database, title: "Configure HubSpot", description: "Set up properties, pipelines and permissions to match your needs." },
+      { icon: Network, title: "Connect your tools", description: "Bring the right marketing and sales systems into the workflow." },
+      { icon: UsersRound, title: "Train and improve", description: "Help the team adopt the setup and refine it with real feedback." },
+    ],
+    workflowEyebrow: "Connected customer journeys",
+    workflowHeading: "Give every new opportunity a clear next step.",
+    workflows: [
+      { icon: Target, title: "Lead assignment", description: "Route new contacts according to territory, interest or fit." },
+      { icon: Mail, title: "Lifecycle nurture", description: "Share useful follow-up based on each contact’s stage." },
+      { icon: Workflow, title: "Deal updates", description: "Keep pipeline activity and internal tasks aligned." },
+      { icon: UsersRound, title: "Service handoff", description: "Give customer-facing teams the context they need." },
+    ],
+    partnershipEyebrow: "Your HubSpot partner",
+    partnershipHeading: "A CRM setup that supports real growth.",
+    partnership: [
+      { icon: Database, title: "Clean foundations", description: "A thoughtful structure for data, stages and ownership." },
+      { icon: Network, title: "Connected systems", description: "The right integrations for your sales and marketing stack." },
+      { icon: UsersRound, title: "Team alignment", description: "Shared definitions and clear processes across departments." },
+      { icon: Wrench, title: "Ongoing optimization", description: "Practical improvements as your business and data mature." },
+    ],
+  },
+};
 
-const GHL_AUTOMATIONS = [
-  { icon: Zap, title: "Lead response", description: "Send a timely first reply." },
-  { icon: CalendarDays, title: "Reminders", description: "Confirm bookings and appointments." },
-  { icon: Mail, title: "Nurturing", description: "Guide prospects with useful follow-ups." },
-  { icon: Repeat2, title: "Follow-up", description: "Keep conversations moving forward." },
-  { icon: Bell, title: "Team alerts", description: "Let the right person know what changed." },
-];
+function HubSpotRevenueDiagram() {
+  const [revenue, setRevenue] = useState(128400);
+  const routes = ["M90 78L250 215", "M250 78L250 215", "M410 78L250 215", "M250 215L250 345"];
 
-const GHL_PARTNERSHIP = [
-  { icon: UsersRound, title: "Custom CRM", description: "Built around your process." },
-  { icon: Zap, title: "Smart automation", description: "Practical, not overbuilt." },
-  { icon: Network, title: "Connected operations", description: "Connect leads to sales." },
-  { icon: Wrench, title: "Ongoing support", description: "Improve and maintain your system." },
-  { icon: Settings2, title: "One team", description: "Support from setup through growth." },
-];
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setRevenue((value) => value >= 136000 ? 128400 : value + 350);
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <svg viewBox="0 0 500 440" className="mx-auto w-full max-w-[560px]" role="img" aria-label="Marketing, sales and service feed one HubSpot CRM, generating tracked revenue">
+      <defs>
+        {routes.map((route, index) => <path id={`hubspot-route-${index}`} d={route} key={route} />)}
+      </defs>
+      {routes.map((route) => <path d={route} className="hubspot-route" key={route} />)}
+      <circle cx="250" cy="215" r="54" className="hubspot-core-ring" />
+      <circle cx="250" cy="215" r="54" className="hubspot-core" />
+      <text x="250" y="216" className="hubspot-core-title">CRM</text>
+      <text x="250" y="237" className="hubspot-core-subtitle">one source of truth</text>
+      <g>
+        <circle cx="90" cy="60" r="38" className="hubspot-node" />
+        <text x="90" y="65" className="hubspot-node-label">Marketing</text>
+        <circle cx="250" cy="60" r="38" className="hubspot-node" style={{ animationDelay: "1s" }} />
+        <text x="250" y="65" className="hubspot-node-label">Sales</text>
+        <circle cx="410" cy="60" r="38" className="hubspot-node" style={{ animationDelay: "2s" }} />
+        <text x="410" y="65" className="hubspot-node-label">Service</text>
+      </g>
+      <rect x="150" y="345" width="200" height="72" rx="18" className="hubspot-revenue-card" />
+      <text x="250" y="385" className="hubspot-revenue-value">${revenue.toLocaleString("en-US")}</text>
+      <text x="250" y="404" className="hubspot-revenue-label">revenue this quarter</text>
+      {routes.map((route, index) => (
+        <circle key={`packet-${route}`} r={index === 3 ? 6 : 5} className={index === 3 ? "hubspot-packet hubspot-packet--green" : "hubspot-packet"}>
+          <animateMotion dur={index === 3 ? "1.6s" : "2.2s"} begin={`${index * 0.6}s`} repeatCount="indefinite">
+            <mpath href={`#hubspot-route-${index}`} />
+          </animateMotion>
+        </circle>
+      ))}
+    </svg>
+  );
+}
+
+function HubSpotHero({ platform }: { platform: Platform }) {
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">HubSpot · CRM and revenue operations</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Turn HubSpot into a <span className="text-volt">revenue machine</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+            ZERVV sets up, automates and optimises HubSpot so your marketing, sales and service teams work from one source of truth.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Get started</Button>
+            <Button to="/contact" variant="ghost">Book a call</Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            <span>CRM setup</span>
+            <span>Marketing automation</span>
+            <span>Revenue reporting</span>
+          </div>
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-[620px] px-1 py-6 sm:px-4 sm:py-10">
+          <HubSpotRevenueDiagram />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HubSpotUsage() {
+  const [enabledFeatures, setEnabledFeatures] = useState(3);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setEnabledFeatures(HUBSPOT_FEATURES.length);
+      return;
+    }
+
+    let active = true;
+    let timer = 0;
+    const runCycle = () => {
+      setEnabledFeatures(3);
+      let next = 4;
+      const advance = () => {
+        if (!active) return;
+        setEnabledFeatures(next);
+        next += 1;
+        timer = window.setTimeout(next <= HUBSPOT_FEATURES.length ? advance : runCycle, next <= HUBSPOT_FEATURES.length ? 350 : 2200);
+      };
+      timer = window.setTimeout(advance, 1800);
+    };
+    runCycle();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  const percentage = Math.round((enabledFeatures / HUBSPOT_FEATURES.length) * 100);
+  const label = enabledFeatures === 3 ? "Typical setup" : enabledFeatures === HUBSPOT_FEATURES.length ? "Properly configured" : "ZERVV at work";
+
+  return (
+    <section className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Most teams use a fraction of HubSpot.</h2>
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="font-display text-[clamp(3rem,8vw,5.5rem)] font-bold leading-none text-ink">{percentage}%</p>
+            <p className="mt-2 min-h-6 font-semibold text-deep/65">{label}</p>
+            <div className="mt-5 h-3.5 overflow-hidden rounded-full bg-ink/10" role="progressbar" aria-label="HubSpot features configured" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percentage}>
+              <span className="hubspot-usage-bar block h-full rounded-full bg-volt" style={{ width: `${percentage}%` }} />
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4" aria-hidden="true">
+            {HUBSPOT_FEATURES.map((feature, index) => (
+              <span key={feature} className={`hubspot-usage-tile rounded-xl border p-3 text-center text-xs font-semibold sm:p-4 sm:text-sm ${index < enabledFeatures ? "hubspot-usage-tile--on" : "border-ink/10 bg-white text-deep/55"}`}>
+                {feature}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HubSpotSections() {
+  const integrations = [
+    { x: 38, y: 30, label: "Website" },
+    { x: 38, y: 120, label: "Forms" },
+    { x: 222, y: 30, label: "Ads" },
+    { x: 222, y: 120, label: "Tools" },
+  ];
+  const integrationPaths = ["M38 30L130 75", "M38 120L130 75", "M222 30L130 75", "M222 120L130 75"];
+
+  return (
+    <>
+      <section className="bg-white pb-16 sm:pb-20">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-4xl">
+            <p className="eyebrow text-deep/55">HubSpot · CRM and automation</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why HubSpot</h2>
+            <p className="mt-5 text-lg leading-relaxed text-deep/75">
+              HubSpot is one of the most widely used CRM platforms for growing B2B and service businesses. Many companies pay for it but use only a fraction of its features. Properly configured, it tracks every lead, automates nurturing and gives clear reporting on what drives revenue, with built-in AI tools to speed up content and sales work.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <HubSpotUsage />
+
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-aqua/60">HubSpot services</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="hubspot-migration-demo"><div><span /><span /><span /><span /></div><b>→</b><div><span /><span /><span /><span /></div></div>
+              </div>
+              <h3 className="mt-6 text-xl">CRM Setup &amp; Migration</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Clean data import, custom properties, deal pipelines and user permissions.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="hubspot-automation-demo"><span>Lead score <b /></span><div><i>Lead</i><i>MQL</i><i>SQL</i><i>Won</i></div></div>
+              </div>
+              <h3 className="mt-6 text-xl">Marketing &amp; Sales Automation</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Lead scoring, nurture emails, task assignment and deal-stage workflows.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <svg viewBox="0 0 260 150" className="h-full w-full">
+                  <defs>{integrationPaths.map((path, index) => <path id={`hubspot-integration-${index}`} d={path} key={path} />)}</defs>
+                  {integrationPaths.map((path) => <path d={path} key={path} className="hubspot-integration-line" />)}
+                  <circle cx="130" cy="75" r="30" className="hubspot-integration-core" />
+                  <text x="130" y="79" className="hubspot-integration-label">AI</text>
+                  {integrations.map(({ x, y, label }, index) => (
+                    <g key={label}>
+                      <circle cx={x} cy={y} r="22" className="hubspot-integration-node" />
+                      <text x={x} y={y + 3} className="hubspot-integration-label">{label}</text>
+                      <circle r="4" className="hubspot-integration-packet">
+                        <animateMotion dur="1.8s" begin={`${index * 0.45}s`} repeatCount="indefinite"><mpath href={`#hubspot-integration-${index}`} /></animateMotion>
+                      </circle>
+                    </g>
+                  ))}
+                </svg>
+              </div>
+              <h3 className="mt-6 text-xl">AI &amp; Integrations</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">HubSpot&apos;s AI features plus connections with your website, forms, ads and other tools.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="hubspot-dashboard-demo">
+                  <div><b>$248k</b><span>pipeline value</span><b>34%</b><span>conversion</span></div>
+                  <div className="hubspot-bars">
+                    {["35%", "50%", "42%", "68%", "80%", "95%"].map((height) => (
+                      <i key={height} style={{ "--bar-height": height } as CSSProperties} />
+                    ))}
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5 72 L24 58 L42 64 L60 38 L78 25 L96 8" /></svg>
+                  </div>
+                </div>
+              </div>
+              <h3 className="mt-6 text-xl">Dashboards &amp; Reporting</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Custom reports that show pipeline value, conversion rates and campaign ROI.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
 function GoHighLevelPipeline() {
   const stages = [
-    { title: "New", name: "Jordan Smith", detail: "Website enquiry", count: "08" },
-    { title: "Contacted", name: "Jordan Smith", detail: "Follow-up sent", count: "04" },
-    { title: "Booked", name: "Jordan Smith", detail: "Consultation set", count: "03" },
+    { title: "Capture", name: "New enquiry", detail: "Website lead", count: "08" },
+    { title: "Nurture", name: "Follow-up", detail: "AI conversation", count: "04" },
+    { title: "Convert", name: "Appointment", detail: "Booked call", count: "03" },
   ];
 
   return (
-    <div className="ghl-pipeline-board relative rounded-[24px] border border-white/10 bg-[#09272c] p-3 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.8)] sm:rounded-[28px] sm:p-5" role="img" aria-label="CRM pipeline showing a lead progressing from new to contacted and booked">
+    <div className="ghl-pipeline-board relative rounded-[24px] border border-white/10 bg-[#09272c] p-3 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.8)] sm:rounded-[28px] sm:p-5" role="img" aria-label="GoHighLevel leads progressing through capture, nurture and convert stages to a booked appointment">
       <div className="ghl-pipeline-path" aria-hidden="true"><span /></div>
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {stages.map((stage, index) => (
@@ -1045,7 +1376,7 @@ function GoHighLevelPipeline() {
               <span className="mt-2 block h-1 w-4/5 rounded-full bg-aqua/20" />
               <span className="mt-1.5 block h-1 w-1/2 rounded-full bg-aqua/10" />
               <span className="mt-2 inline-flex rounded-full bg-volt/15 px-1.5 py-0.5 text-[0.42rem] font-medium text-volt sm:text-[0.5rem]">
-                {index === 2 ? "Appointment" : index === 1 ? "Follow-up" : "New lead"}
+                {index === 2 ? "Appointment" : index === 1 ? "Nurture" : "Lead captured"}
               </span>
             </div>
             {index === 0 && (
@@ -1059,7 +1390,7 @@ function GoHighLevelPipeline() {
       </div>
       <div className="ghl-pipeline-toast absolute -bottom-4 right-3 inline-flex items-center gap-2 rounded-full bg-volt px-3 py-2 text-[0.62rem] font-semibold text-ink shadow-lg sm:right-6 sm:px-4 sm:text-sm">
         <span className="h-2 w-2 rounded-full bg-ink/60" aria-hidden="true" />
-        New lead received
+        Appointment booked
       </div>
     </div>
   );
@@ -1079,21 +1410,21 @@ function GoHighLevelHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">GoHighLevel CRM · Connected growth</p>
+          <p className="eyebrow text-aqua/70">GoHighLevel · All-in-one growth engine</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
-            Turn your CRM into a <span className="text-volt">growth engine.</span>
+            One platform to capture, nurture and <span className="text-volt">convert leads</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
-            GoHighLevel systems that bring marketing, sales and communication together.
+            ZERVV sets up GoHighLevel as your all-in-one growth engine, combining CRM, automation, AI conversations and booking in one place.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get started</Button>
-            <Button to="/contact" variant="ghost">Book a strategy call</Button>
+            <Button to="/contact" variant="ghost">Book a call</Button>
           </div>
           <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>CRM setup</span>
-            <span>Workflow automation</span>
-            <span>Lead management</span>
+            <span>Capture leads</span>
+            <span>Nurture automatically</span>
+            <span>Book appointments</span>
           </div>
         </div>
         <div className="relative z-10 mx-auto w-full max-w-[680px] px-1 py-6 sm:px-4 sm:py-10">
@@ -1105,27 +1436,29 @@ function GoHighLevelHero({ platform }: { platform: Platform }) {
 }
 
 function GoHighLevelHub() {
-  const nodes = [
-    { x: 240, y: 50, label: "Leads" },
-    { x: 90, y: 110, label: "Email" },
-    { x: 390, y: 110, label: "SMS" },
-    { x: 90, y: 290, label: "Booking" },
-    { x: 390, y: 290, label: "Pipeline" },
-    { x: 240, y: 350, label: "Reports" },
+  const tools = [
+    { name: "Email", x: "16%", y: "26%" },
+    { name: "SMS", x: "50%", y: "14%" },
+    { name: "CRM", x: "84%", y: "26%" },
+    { name: "Calendar", x: "16%", y: "74%" },
+    { name: "Forms", x: "50%", y: "86%" },
+    { name: "Chat", x: "84%", y: "74%" },
   ];
 
   return (
-    <svg viewBox="0 0 480 400" role="img" aria-label="GoHighLevel CRM connected to leads, email, SMS, booking, pipeline and reports" className="mx-auto w-full max-w-[520px]">
-      {nodes.map(({ x, y, label }) => (
-        <g key={label}>
-          <line x1="240" y1="200" x2={x} y2={y} stroke="#0c3640" strokeOpacity="0.18" strokeWidth="2" strokeDasharray="4 5" />
-          <circle cx={x} cy={y} r="37" fill="#ffffff" stroke="#0c3640" strokeOpacity="0.15" strokeWidth="2" />
-          <text x={x} y={y + 5} fill="#0c3640" fontSize="13" fontWeight="600" textAnchor="middle">{label}</text>
-        </g>
+    <div className="ghl-merge-stage" role="img" aria-label="Email, SMS, CRM, calendar, forms and chat tools combine into one GoHighLevel platform">
+      {tools.map(({ name, x, y }, index) => (
+        <span
+          key={name}
+          className="ghl-merge-tool"
+          style={{ "--start-x": x, "--start-y": y, animationDelay: `${index * 0.18}s` } as CSSProperties}
+          aria-hidden="true"
+        >
+          {name}
+        </span>
       ))}
-      <circle cx="240" cy="200" r="52" fill="#1fe607" />
-      <text x="240" y="207" fill="#09272c" fontSize="20" fontWeight="800" textAnchor="middle">CRM</text>
-    </svg>
+      <span className="ghl-merge-core" aria-hidden="true">GoHighLevel</span>
+    </div>
   );
 }
 
@@ -1134,15 +1467,610 @@ function GoHighLevelSections() {
     <>
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-deep/55">One connected platform</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Bring your customer journey together.</h2>
-          </div>
-          <div className="mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-            <GoHighLevelHub />
-            <p className="max-w-xl text-2xl font-medium leading-relaxed text-deep sm:text-3xl">
-              CRM setup, automation, lead management, booking and messaging, connected.
+          <div className="max-w-4xl">
+            <p className="eyebrow text-deep/55">GoHighLevel · All-in-one growth</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why GoHighLevel</h2>
+            <p className="mt-5 text-lg leading-relaxed text-deep/75">
+              GoHighLevel replaces a stack of separate tools with one system. It&apos;s especially strong for service businesses and agencies that rely on fast follow-up, appointment booking and repeat communication. Its built-in AI features can reply to leads, book calls and nurture contacts automatically.
             </p>
+          </div>
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <GoHighLevelHub />
+            <div className="flex flex-wrap gap-3">
+              {["Fast follow-up", "Appointment booking", "Repeat communication"].map((item, index) => (
+                <span key={item} className={`rounded-full border px-5 py-2.5 text-sm font-semibold text-deep ${index === 0 ? "border-volt" : index === 1 ? "border-aqua" : "border-amber-400"}`}>{item}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-aqua/60">GoHighLevel services</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
+                <div className="ghl-kanban-demo"><span>New</span><span>Contacted</span><span>Booked</span><i><b /><b /><b /></i></div>
+              </div>
+              <h3 className="mt-6 text-xl">CRM &amp; Pipeline Automation</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Lead capture, tagging and pipelines that move contacts forward automatically.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
+                <div className="ghl-chat-demo"><span>SMS</span><span>Chat</span><span>Social</span><i>Do you have anything Thursday?</i><b>Yes! 2pm or 4pm?</b><i>2pm please</i><em>Appointment booked</em></div>
+              </div>
+              <h3 className="mt-6 text-xl">AI Conversation &amp; Booking Bots</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">AI that responds to SMS, chat and social messages and books appointments into your calendar.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
+                <div className="ghl-follow-demo"><span>Missed call <b>text-back sent</b></span><span>Appointment reminder</span><span>Email + SMS nurture</span><span>Review request <b>★★★★★</b></span></div>
+              </div>
+              <h3 className="mt-6 text-xl">Follow-Up Workflows</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Email and SMS nurture sequences, reminders, missed-call text-back and review requests.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ZapierHubHero({ platform }: { platform: Platform }) {
+  const nodes = [
+    { x: 240, y: 55, label: "Gmail" },
+    { x: 383, y: 137, label: "Sheets" },
+    { x: 383, y: 303, label: "Slack" },
+    { x: 240, y: 385, label: "CRM" },
+    { x: 97, y: 303, label: "Payments" },
+    { x: 97, y: 137, label: "Forms" },
+  ];
+  const routes = [
+    "M240 55L240 220",
+    "M383 137L240 220",
+    "M383 303L240 220",
+    "M240 385L240 220",
+    "M97 303L240 220",
+    "M97 137L240 220",
+  ];
+
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">Zapier · Connected automation</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Connect your apps. <span className="text-volt">Automate everything.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+            Zapier automations that link your tools so data moves on its own.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Get started</Button>
+            <Button to="/contact" variant="ghost">Book a call</Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            <span>App integrations</span>
+            <span>Automated workflows</span>
+            <span>Reliable handoffs</span>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[620px]">
+          <div className="relative mx-auto aspect-[12/11] w-full" role="img" aria-label="Apps such as Gmail, Sheets, Slack, CRM, Payments and Forms connected through ZERVV automation">
+            <svg viewBox="0 0 480 440" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                {routes.map((route, index) => <path id={`zapier-route-${index}`} d={route} key={route} />)}
+              </defs>
+              {routes.map((route) => <path key={route} d={route} className="zapier-hub-line" />)}
+              <circle cx="240" cy="220" r="52" className="zapier-hub-ring" />
+              <circle cx="240" cy="220" r="52" className="zapier-hub-core" />
+              {nodes.map(({ x, y, label }, index) => (
+                <g key={label}>
+                  <circle cx={x} cy={y} r="36" className={`zapier-hub-node${index % 2 === 0 ? " zapier-hub-node--pulse" : ""}`} style={{ animationDelay: `${index * 0.35}s` }} />
+                  <text x={x} y={y + 5} className="zapier-hub-label">{label}</text>
+                </g>
+              ))}
+              {routes.map((route, index) => (
+                <circle key={`packet-${route}`} r="5" className="zapier-hub-packet" aria-hidden="true">
+                  <animateMotion dur={`${2.4 + (index % 3) * 0.25}s`} begin={`${index * 0.3}s`} repeatCount="indefinite" key="forward">
+                    <mpath href={`#zapier-route-${index}`} />
+                  </animateMotion>
+                </circle>
+              ))}
+            </svg>
+            <div className="pointer-events-none absolute left-1/2 top-1/2 grid h-[23.6%] w-[23.6%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full" aria-hidden="true">
+              <Logo variant="emblem" className="h-[54%] w-[54%] drop-shadow-[0_0_16px_rgba(31,230,7,0.28)]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ZAPIER_APPS = ["Gmail", "Google Sheets", "Slack", "CRMs", "Payment tools", "Form builders", "+ thousands more"];
+const ZAPIER_EXAMPLES = [
+  { message: "Hi, can I get a quote for 20 licences?", tag: "Sales", summary: "Quote request, 20 licences", color: "bg-volt" },
+  { message: "My invoice shows the wrong amount.", tag: "Billing", summary: "Invoice amount dispute", color: "bg-aqua" },
+  { message: "I can’t log in since the update.", tag: "Support", summary: "Login problem after update", color: "bg-mint" },
+];
+
+function ZapierAiPreview() {
+  const [activeExample, setActiveExample] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActiveExample((index) => (index + 1) % ZAPIER_EXAMPLES.length), 4000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const example = ZAPIER_EXAMPLES[activeExample];
+  return (
+    <div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-[0_28px_70px_-42px_rgba(9,34,40,0.3)] sm:p-7" role="img" aria-label={`AI classifies an enquiry as ${example.tag}: ${example.summary}`}>
+      <p className="zapier-copy-change min-h-14 text-base leading-relaxed text-ink sm:text-lg" key={`message-${activeExample}`}>
+        “{example.message}”
+      </p>
+      <div className="mt-5 flex items-center gap-3 text-sm font-semibold text-deep/65">
+        <span className="zapier-spinner h-[18px] w-[18px] rounded-full border-[3px] border-ink/10 border-t-deep" aria-hidden="true" />
+        AI step running
+      </div>
+      <div className="mt-5 flex min-h-10 flex-wrap items-center gap-3">
+        <span className={`zapier-copy-change rounded-full px-4 py-1.5 text-sm font-semibold text-ink ${example.color}`} key={`tag-${activeExample}`}>{example.tag}</span>
+        <span className="zapier-copy-change text-sm text-deep/65 sm:text-base" key={`summary-${activeExample}`}>{example.summary}</span>
+      </div>
+    </div>
+  );
+}
+
+function ZapierShowcase() {
+  return (
+    <>
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why Zapier</h2>
+            <p className="mt-5 text-lg leading-relaxed text-deep/75">
+              Zapier connects with thousands of apps, from Gmail, Google Sheets and Slack to CRMs, payment tools and form builders. It&apos;s ideal for businesses that use several tools that don&apos;t talk to each other. With built-in AI steps, Zapier workflows can also read, summarise and sort information automatically.
+            </p>
+          </div>
+          <h3 className="mt-10 max-w-3xl font-display text-2xl leading-tight text-ink sm:text-3xl">One Zap. Thousands of apps.</h3>
+          <div className="zapier-app-marquee mt-10" aria-label={`Apps Zapier connects: ${ZAPIER_APPS.join(", ")}`}>
+            <div className="zapier-app-track" aria-hidden="true">
+              {[...ZAPIER_APPS, ...ZAPIER_APPS].map((app, index) => (
+                <span key={`${app}-${index}`} className={`whitespace-nowrap rounded-full border border-ink/10 px-5 py-3 text-sm font-semibold sm:px-6 sm:text-base ${app.startsWith("+") ? "bg-volt text-ink" : "bg-mint/60 text-deep"}`}>{app}</span>
+              ))}
+            </div>
+          </div>
+          <div className="mt-16 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <h3 className="max-w-xl text-[clamp(1.7rem,3vw,2.7rem)] leading-tight text-ink">AI steps that read, summarise and sort.</h3>
+            <ZapierAiPreview />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="zapier-flow-demo">
+                  <span /><span /><span /><span /><i />
+                </div>
+              </div>
+              <h3 className="mt-6 text-xl">Multi-Step Zaps</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Workflows that move leads, orders and data between your apps instantly.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="zapier-ai-demo">
+                  <span /><span /><div><b>Sales</b><b>Extracted</b></div><span className="zapier-ai-demo-result" />
+                </div>
+              </div>
+              <h3 className="mt-6 text-xl">AI-Powered Workflows</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Automations that use AI to categorise enquiries, extract data and draft responses.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <div className="zapier-monitor-demo"><span /><span /><span /><span /></div>
+              </div>
+              <h3 className="mt-6 text-xl">Reliable Setup &amp; Monitoring</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Error handling, testing and documentation so your automations keep running smoothly.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function KlaviyoInstantlyHeroVisual() {
+  const outboundRoutes = ["M70 335L300 265", "M70 335L300 335", "M70 335L300 405"];
+
+  return (
+    <svg className="klaviyo-instantly-lanes mx-auto w-full max-w-[500px]" viewBox="0 0 500 440" role="img" aria-label="Klaviyo shoppers move from browsing to buying while Instantly outreach turns prospects into booked meetings">
+      <defs>
+        <path id="kli-ecommerce-route" d="M60 90H440" />
+        {outboundRoutes.map((route, index) => <path id={`kli-outbound-route-${index}`} d={route} key={route} />)}
+        <path id="kli-meeting-route" d="M300 335H415" />
+      </defs>
+      <text className="klaviyo-instantly-label" x="20" y="30">E-commerce · Klaviyo</text>
+      <path className="klaviyo-instantly-line" d="M60 90H440" />
+      {[
+        { x: 60, label: "Browse" },
+        { x: 180, label: "Email" },
+        { x: 300, label: "SMS" },
+        { x: 440, label: "Buy" },
+      ].map(({ x, label }, index) => (
+        <g key={label}>
+          <circle className="klaviyo-instantly-node klaviyo-instantly-node--glow" style={{ animationDelay: `${index * 1.1}s` }} cx={x} cy="90" r="32" />
+          <text className="klaviyo-instantly-node-label" x={x} y="94">{label}</text>
+        </g>
+      ))}
+      <circle r="6" className="klaviyo-instantly-packet">
+        <animateMotion dur="4s" repeatCount="indefinite"><mpath href="#kli-ecommerce-route" /></animateMotion>
+      </circle>
+
+      <text className="klaviyo-instantly-label" x="20" y="215">B2B outbound · Instantly</text>
+      {outboundRoutes.map((route) => <path className="klaviyo-instantly-line" d={route} key={route} />)}
+      <circle className="klaviyo-instantly-send" cx="70" cy="335" r="34" />
+      <text className="klaviyo-instantly-node-label" x="70" y="339">Send</text>
+      {[265, 335, 405].map((y) => (
+        <g key={y}>
+          <circle className="klaviyo-instantly-node" cx="300" cy={y} r="26" />
+          <text className="klaviyo-instantly-node-label" x="300" y={y + 4}>Lead</text>
+        </g>
+      ))}
+      {outboundRoutes.map((route, index) => (
+        <circle key={`outbound-packet-${route}`} r="5" className="klaviyo-instantly-outbound-packet">
+          <animateMotion dur="4s" begin={`${index * 0.25}s`} repeatCount="indefinite">
+            <mpath href={`#kli-outbound-route-${index}`} />
+          </animateMotion>
+        </circle>
+      ))}
+      <path className="klaviyo-instantly-line" d="M300 335H415" />
+      <circle r="5" className="klaviyo-instantly-reply-packet">
+        <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#kli-meeting-route" /></animateMotion>
+      </circle>
+      <rect className="klaviyo-instantly-meeting" x="345" y="320" width="140" height="30" rx="15" />
+      <text className="klaviyo-instantly-meeting-label" x="415" y="340">Meeting booked</text>
+    </svg>
+  );
+}
+
+function KlaviyoInstantlyHero({ platform }: { platform: Platform }) {
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">Klaviyo / Instantly · Email and outreach</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Automated email that drives <span className="text-volt">sales and pipeline</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+            ZERVV uses Klaviyo for e-commerce email and SMS marketing and Instantly for B2B cold outreach, so the right message reaches the right person at the right time.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Get started</Button>
+            <Button to="/contact" variant="ghost">Book a call</Button>
+          </div>
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-[620px] px-1 py-6 sm:px-4 sm:py-10">
+          <KlaviyoInstantlyHeroVisual />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function KlaviyoInstantlyReportDemo() {
+  const [metrics, setMetrics] = useState({ opens: 975, replies: 27, meetings: 8 });
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tick = 0;
+    const timer = window.setInterval(() => {
+      tick += 1;
+      setMetrics((current) => {
+        const opens = current.opens + 12 + (tick % 17);
+        if (opens >= 9000) return { opens: 975, replies: 27, meetings: 8 };
+        return {
+          opens,
+          replies: current.replies + (tick % 3 === 0 ? 1 : 0),
+          meetings: current.meetings + (tick % 8 === 0 ? 1 : 0),
+        };
+      });
+    }, 600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const reportMetrics = [
+    { key: "opens", label: "opens", color: "text-aqua" },
+    { key: "replies", label: "replies", color: "text-volt" },
+    { key: "meetings", label: "meetings", color: "text-mint" },
+  ] as const;
+
+  return (
+    <div className="klaviyo-instantly-report-demo grid min-h-40 grid-cols-3 items-center gap-2 rounded-2xl bg-[#09272c] p-4 text-center" role="img" aria-label="Illustrative email campaign metrics for opens, replies, and meetings">
+      {reportMetrics.map(({ key, label, color }) => (
+        <div key={key} className="rounded-xl bg-white/[0.05] p-3">
+          <span className={`block font-display text-xl font-extrabold tabular-nums sm:text-2xl ${color}`}>{metrics[key].toLocaleString("en-US")}</span>
+          <span className="text-xs font-semibold text-aqua/70">{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function KlaviyoInstantlySections() {
+  const flows = ["Welcome series", "Abandoned cart", "Browse abandonment", "Post-purchase", "Win-back"];
+  const setups = ["Domain", "Inboxes", "Warm-up", "Lead lists", "Sequences"];
+  const stages = ["Browser", "Cart", "Buyer", "Repeat"];
+  const [repeatBuyers, setRepeatBuyers] = useState(0);
+  const [emailsSent, setEmailsSent] = useState(12480);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRepeatBuyers(57);
+      setEmailsSent(13618);
+      return;
+    }
+
+    const repeatTimer = window.setInterval(() => {
+      setRepeatBuyers((current) => (current + 1) % 60);
+    }, 500);
+    const sentTimer = window.setInterval(() => {
+      setEmailsSent((current) => current + 8 + Math.floor(Math.random() * 25));
+    }, 500);
+
+    return () => {
+      window.clearInterval(repeatTimer);
+      window.clearInterval(sentTimer);
+    };
+  }, []);
+
+  const segmentDots = [
+    { color: "#75e9ef", x0: 5, y0: 10, x1: 7, y1: 27 },
+    { color: "#1fe607", x0: 25, y0: 72, x1: 13, y1: 34 },
+    { color: "#75e9ef", x0: 76, y0: 12, x1: 18, y1: 30 },
+    { color: "#1fe607", x0: 86, y0: 70, x1: 11, y1: 39 },
+    { color: "#75e9ef", x0: 41, y0: 18, x1: 16, y1: 25 },
+    { color: "#1fe607", x0: 8, y0: 59, x1: 45, y1: 64 },
+    { color: "#75e9ef", x0: 31, y0: 8, x1: 49, y1: 70 },
+    { color: "#1fe607", x0: 67, y0: 76, x1: 53, y1: 62 },
+    { color: "#75e9ef", x0: 92, y0: 45, x1: 47, y1: 75 },
+    { color: "#1fe607", x0: 56, y0: 35, x1: 51, y1: 67 },
+    { color: "#75e9ef", x0: 18, y0: 26, x1: 80, y1: 29 },
+    { color: "#1fe607", x0: 37, y0: 83, x1: 85, y1: 35 },
+    { color: "#75e9ef", x0: 62, y0: 14, x1: 89, y1: 27 },
+    { color: "#1fe607", x0: 82, y0: 57, x1: 84, y1: 39 },
+    { color: "#75e9ef", x0: 48, y0: 78, x1: 88, y1: 33 },
+  ];
+  type SegmentDotStyle = CSSProperties & {
+    "--x0": string;
+    "--y0": string;
+    "--x1": string;
+    "--y1": string;
+    "--dot-color": string;
+    "--dot-delay": string;
+  };
+
+  return (
+    <>
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.05]">Two tools. Two kinds of growth.</h2>
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+              <h3 className="text-2xl">Klaviyo</h3>
+              <p className="mt-4 leading-relaxed text-aqua/70">
+                Klaviyo is built for online stores. It connects to Shopify and other platforms and uses customer behaviour and AI-driven predictions to send personalised emails and SMS that turn browsers into repeat buyers.
+              </p>
+              <div className="mt-6 rounded-2xl bg-[#09272c] p-5 text-white" aria-hidden="true">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-aqua">
+                  <span className="h-2 w-2 rounded-full bg-volt motion-safe:animate-pulse" />
+                  Store connected
+                </span>
+                <div className="mt-5 grid grid-cols-4 gap-2">
+                  {stages.map((stage, index) => (
+                    <span key={stage} className="klaviyo-instantly-stage min-w-0 rounded-full px-1.5 py-2 text-center text-[0.68rem] font-semibold sm:px-3 sm:text-xs" style={{ animationDelay: `${index * 1}s` }}>{stage}</span>
+                  ))}
+                </div>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="font-display text-2xl font-extrabold text-aqua">+ {repeatBuyers}</span>
+                  <small className="text-xs font-semibold text-aqua/70">repeat buyers</small>
+                </div>
+              </div>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+              <h3 className="text-2xl">Instantly</h3>
+              <p className="mt-4 leading-relaxed text-aqua/70">
+                Instantly is built for outbound sales. It helps B2B businesses send cold email campaigns at scale while protecting deliverability, with AI that helps personalise messages and manage replies.
+              </p>
+              <div className="mt-6 rounded-2xl bg-[#09272c] p-5 text-white" aria-hidden="true">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl font-extrabold text-white">{emailsSent.toLocaleString("en-US")}</span>
+                  <small className="text-xs font-semibold text-aqua/70">emails sent</small>
+                </div>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-full w-[92%] rounded-full bg-volt" />
+                </div>
+                <p className="klaviyo-instantly-typing mt-4 whitespace-nowrap text-sm text-aqua/70">
+                  Hi <mark>{"{first_name}"}</mark>, saw your team just hired...
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink py-20 text-white sm:py-28">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+          <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.05]">What we deliver.</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="grid min-h-40 content-center gap-2 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                {flows.map((flow, index) => (
+                  <div key={flow} className="flex items-center gap-3 text-sm text-aqua/70">
+                    <span className="klaviyo-instantly-flow-check grid h-5 w-5 shrink-0 place-items-center rounded-full bg-volt/15 text-[0.65rem] font-bold text-volt" style={{ animationDelay: `${index * 1.1}s` }}>✓</span>
+                    {flow}
+                  </div>
+                ))}
+              </div>
+              <h3 className="mt-6 text-xl">Klaviyo Flows &amp; Campaigns</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Welcome series, abandoned cart, browse abandonment, post-purchase and win-back flows, plus regular branded campaigns.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="relative min-h-40 overflow-hidden rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                {segmentDots.map((dot, index) => {
+                  const style: SegmentDotStyle = {
+                    "--x0": `${dot.x0}%`,
+                    "--y0": `${dot.y0}%`,
+                    "--x1": `${dot.x1}%`,
+                    "--y1": `${dot.y1}%`,
+                    "--dot-color": dot.color,
+                    "--dot-delay": `${index * 0.04}s`,
+                  };
+                  return <i key={index} className="klaviyo-instantly-segment-dot" style={style} />;
+                })}
+                <span className="absolute left-[4%] top-0 z-10 text-[0.7rem] font-semibold text-aqua/70">VIPs</span>
+                <span className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 text-[0.7rem] font-semibold text-aqua/70">Browsers</span>
+                <span className="absolute right-[2%] top-0 z-10 text-[0.7rem] font-semibold text-aqua/70">Lapsed</span>
+              </div>
+              <h3 className="mt-6 text-xl">Segmentation &amp; Personalisation</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Audiences built on purchase history and behaviour for more relevant messages.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div className="klaviyo-instantly-setup-list grid min-h-40 content-center gap-2 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
+                <span className="klaviyo-instantly-setup-route">
+                  <span className="klaviyo-instantly-setup-traveler" />
+                </span>
+                {setups.map((step, index) => (
+                  <div key={step} className="relative flex min-h-6 items-center gap-3 text-sm text-aqua/70">
+                    <span className={`klaviyo-instantly-setup-node ${index === 0 ? "klaviyo-instantly-setup-node--idle" : ""}`} />
+                    {step}
+                    {step === "Warm-up" && (
+                      <span className="klaviyo-instantly-warmup-track" aria-hidden="true">
+                        <span className="klaviyo-instantly-warmup-fill" />
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <h3 className="mt-6 text-xl">Instantly Outreach Setup</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Domain and inbox setup, warm-up, lead lists and personalised cold email sequences.</p>
+            </article>
+            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <KlaviyoInstantlyReportDemo />
+              <h3 className="mt-6 text-xl">Reply Handling &amp; Reporting</h3>
+              <p className="mt-2 leading-relaxed text-aqua/70">Reply tracking, lead hand-off to your CRM and clear reporting on opens, replies and booked meetings.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AutomationToolHero({ platform, page }: { platform: Platform; page: AutomationPlatformPage }) {
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">{page.eyebrow}</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            {page.title} <span className="text-volt">{page.accent}</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">{page.description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Free Strategy Call</Button>
+            <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore AI &amp; Automation</Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            {page.highlights.map((highlight) => <span key={highlight}>{highlight}</span>)}
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[680px]">
+          <div className="rounded-[24px] border border-white/10 bg-[#09272c] p-4 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.8)] sm:rounded-[28px] sm:p-6">
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                </div>
+                <span className="rounded-full bg-volt/15 px-3 py-1 text-[0.6rem] font-semibold tracking-[0.12em] text-volt sm:text-xs">WORKFLOW PREVIEW</span>
+              </div>
+              <p className="mt-5 text-sm font-semibold text-aqua/75 sm:text-base">{page.previewLabel}</p>
+              <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+                <p className="text-[0.6rem] font-semibold tracking-[0.12em] text-aqua/50 sm:text-xs">TRIGGER</p>
+                <p className="mt-2 text-sm leading-relaxed text-white sm:text-base">{page.previewTrigger}</p>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {page.previewSteps.map((step, index) => (
+                  <article key={step.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                    <div className="flex items-center gap-3">
+                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${index % 2 === 0 ? "bg-volt text-ink" : "bg-aqua text-deep"}`}>
+                        {index + 1}
+                      </span>
+                      <h2 className="text-sm font-semibold text-white">{step.title}</h2>
+                    </div>
+                    <p className="mt-3 pl-11 text-xs leading-relaxed text-aqua/65 sm:text-sm">{step.description}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center gap-2 rounded-full bg-volt/10 px-4 py-2 text-xs font-medium text-volt sm:text-sm">
+                <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+                Designed around your workflow
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AutomationPlatformSections({ platform, page }: { platform: Platform; page: AutomationPlatformPage }) {
+  return (
+    <>
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-deep/55">{page.introEyebrow}</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">{page.introHeading}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-deep/70">{page.intro}</p>
           </div>
         </div>
       </section>
@@ -1150,11 +2078,11 @@ function GoHighLevelSections() {
       <section className="bg-lavender py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/55">A clearer way to work</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">More control. Less manual work.</h2>
+            <p className="eyebrow text-deep/55">{platform.name} capabilities</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">{page.benefitsHeading}</h2>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-            {GHL_BENEFITS.map(({ icon: Icon, title, description }, index) => (
+            {page.benefits.map(({ icon: Icon, title, description }, index) => (
               <article key={title} className="rounded-[24px] border border-ink/5 bg-white p-6 sm:p-7">
                 <span className={`grid h-14 w-14 place-items-center rounded-full ${index === 0 ? "bg-volt" : index === 1 ? "bg-aqua" : index === 2 ? "bg-mint" : "bg-deep text-volt"}`}>
                   <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
@@ -1171,11 +2099,11 @@ function GoHighLevelSections() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow text-deep/55">A practical implementation path</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">From setup to full automation.</h2>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">{page.setupHeading}</h2>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-            {GHL_SETUP_STEPS.map(({ icon: Icon, title, description }, index) => (
-              <article key={title} className="relative rounded-[24px] border border-ink/10 bg-white p-6 text-center sm:p-7">
+            {page.setupSteps.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="rounded-[24px] border border-ink/10 bg-white p-6 text-center sm:p-7">
                 <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${index === 0 ? "bg-volt" : index === 1 ? "bg-aqua" : index === 2 ? "bg-mint" : "bg-deep text-volt"}`}>
                   <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
                 </span>
@@ -1191,12 +2119,12 @@ function GoHighLevelSections() {
       <section className="overflow-hidden bg-ink py-20 text-white sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-aqua/60">Workflows that keep things moving</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">More time to focus on growth.</h2>
+            <p className="eyebrow text-aqua/60">{page.workflowEyebrow}</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">{page.workflowHeading}</h2>
           </div>
-          <div className="ghl-flow-grid mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
-            {GHL_AUTOMATIONS.map(({ icon: Icon, title, description }, index) => (
-              <article key={title} className="ghl-flow-card relative rounded-[22px] border border-white/10 bg-white/[0.04] p-5 text-center sm:p-6">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {page.workflows.map(({ icon: Icon, title, description }, index) => (
+              <article key={title} className="rounded-[22px] border border-white/10 bg-white/[0.04] p-5 text-center sm:p-6">
                 <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${index % 2 === 0 ? "bg-volt text-ink" : "bg-aqua text-deep"}`}>
                   <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
@@ -1211,11 +2139,11 @@ function GoHighLevelSections() {
       <section className="bg-aqua py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/60">Your GoHighLevel partner</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">A system that fits the way you work.</h2>
+            <p className="eyebrow text-deep/60">{page.partnershipEyebrow}</p>
+            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">{page.partnershipHeading}</h2>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" data-stagger>
-            {GHL_PARTNERSHIP.map(({ icon: Icon, title, description }, index) => (
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            {page.partnership.map(({ icon: Icon, title, description }, index) => (
               <article key={title} className="rounded-[22px] border border-deep/10 bg-white/75 p-6">
                 <span className={`grid h-12 w-12 place-items-center rounded-full ${index % 2 === 0 ? "bg-volt" : "bg-mint"}`}>
                   <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
@@ -1233,6 +2161,17 @@ function GoHighLevelSections() {
 
 export default function PlatformDetail({ platform }: { platform: Platform }) {
   const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
+  const automationPage = platform.category.key === "automation"
+    ? AUTOMATION_PLATFORM_PAGES[platform.slug]
+    : undefined;
+  const isKlaviyoInstantly = platform.slug === "klaviyo-instantly";
+  const isGoHighLevel = platform.slug === "automation-go-high-level" || platform.slug === "gohighlevel";
+  const webToolContent = platform.category.key === "creative"
+    ? platform.category.toolOptions?.find((option) => platformSlug(option.name) === platform.slug)
+    : undefined;
+  const designToolContent = platform.category.key === "graphic"
+    ? platform.category.toolOptions?.find((option) => platformSlug(option.name) === platform.slug)
+    : undefined;
 
   useSeo(
     `${platform.name} Services`,
@@ -1247,8 +2186,43 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <LinkedInAdsHero platform={platform} />
       ) : platform.slug === "tiktok-ads" ? (
         <TikTokAdsHero platform={platform} />
-      ) : platform.slug === "go-high-level" ? (
+      ) : isKlaviyoInstantly ? (
+        <KlaviyoInstantlyHero platform={platform} />
+      ) : isGoHighLevel ? (
         <GoHighLevelHero platform={platform} />
+      ) : platform.slug === "zapier" ? (
+        <ZapierHubHero platform={platform} />
+      ) : platform.slug === "hubspot" ? (
+        <HubSpotHero platform={platform} />
+      ) : webToolContent ? (
+        <section className="grain relative isolate overflow-hidden bg-ink text-white">
+          <div className="grid-lines absolute inset-0" aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+          <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20">
+            <div className="relative z-10 max-w-4xl">
+              <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+                <Link to="/" className="ulink hover:text-white">Home</Link>
+                <span className="text-white/30">/</span>
+                <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+                <span className="text-white/30">/</span>
+                <span className="text-volt">{platform.name}</span>
+              </nav>
+              <p className="eyebrow text-aqua/70">{platform.name} · Web development</p>
+              <h1 className="mt-6 max-w-4xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+                {webToolContent.tagline}
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+                {webToolContent.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button to="/contact" variant="volt">Free Strategy Call</Button>
+                <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore Web services</Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : automationPage ? (
+        <AutomationToolHero platform={platform} page={automationPage} />
       ) : pageCopy ? (
         <section className="grain relative isolate overflow-hidden bg-ink text-white">
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
@@ -1363,6 +2337,62 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         />
       )}
 
+      {webToolContent && (
+        <section className="bg-white py-20 sm:py-28 lg:py-32">
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <h2 className="max-w-3xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {webToolContent.whyHeading}
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">
+              {webToolContent.why}
+            </p>
+
+            <div className="mt-10 rounded-[24px] bg-mint p-6 sm:p-9">
+              <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">What we deliver</h3>
+              <ul className="mt-5 space-y-4">
+                {webToolContent.deliverables.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                    <span><strong className="font-semibold text-ink">{item.title}:</strong> {item.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {platform.slug === "zapier" && <ZapierShowcase />}
+      {platform.slug === "hubspot" && <HubSpotSections />}
+      {isKlaviyoInstantly && <KlaviyoInstantlySections />}
+
+      {designToolContent && (
+        <section className="bg-white py-20 sm:py-28 lg:py-32">
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <p className="eyebrow text-deep/55">{platform.name}</p>
+            <h2 className="mt-5 max-w-3xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {designToolContent.tagline}
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">{designToolContent.description}</p>
+
+            <div className="mt-10 rounded-[24px] bg-mint p-6 sm:p-9">
+              <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">{designToolContent.whyHeading}</h3>
+              <p className="mt-4 leading-relaxed text-deep/75">{designToolContent.why}</p>
+
+              <h3 className="mt-9 font-display text-2xl leading-tight text-ink sm:text-3xl">What we deliver</h3>
+              <ul className="mt-4 space-y-3">
+                {designToolContent.deliverables.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                    <span><strong className="font-semibold text-ink">{item.title}:</strong> {item.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       {platform.slug === "meta-ads" && <MetaAdsTrustSection />}
       {platform.slug === "meta-ads" && (
         <PaidMediaCreativeReel
@@ -1378,8 +2408,10 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <MetaFounderSection />
       ) : platform.slug === "tiktok-ads" ? (
         <TikTokAdsSections />
-      ) : platform.slug === "go-high-level" ? (
+      ) : isGoHighLevel ? (
         <GoHighLevelSections />
+      ) : automationPage && platform.slug !== "zapier" && platform.slug !== "hubspot" ? (
+        <AutomationPlatformSections platform={platform} page={automationPage} />
       ) : pageCopy && platform.slug !== "linkedin-ads" && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
@@ -1462,7 +2494,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && (
+      {platform.category.key !== "graphic" && !webToolContent && !automationPage && !isKlaviyoInstantly && !isGoHighLevel && platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && (
         <section className="bg-white py-24 sm:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="flex flex-col gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end sm:justify-between">

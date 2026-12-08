@@ -981,21 +981,67 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </div>
           <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
-            <p className="eyebrow text-[0.62rem] text-deep/60">What's included</p>
+            <p className="eyebrow text-[0.62rem] text-deep/60">
+              {service.pageContent?.deliverablesHeading ?? "What's included"}
+            </p>
             <ul className="mt-8 space-y-1" data-stagger>
-              {service.deliverables.map((d, i) => (
-                <li key={d} className="flex items-center gap-4 border-b border-ink/10 py-4 last:border-0">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
-                    <Check size={15} strokeWidth={2.6} />
-                  </span>
-                  <span className="text-lg text-ink">{d}</span>
-                  <span className="ml-auto font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
-                </li>
-              ))}
+              {service.pageContent?.deliverables
+                ? service.pageContent.deliverables.map((item, i) => (
+                    <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-4 last:border-0">
+                      <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                        <Check size={15} strokeWidth={2.6} />
+                      </span>
+                      <span className="flex-1 text-ink">
+                        <strong className="font-semibold">{item.title}:</strong> {item.description}
+                      </span>
+                      <span className="font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                    </li>
+                  ))
+                : service.deliverables.map((d, i) => (
+                    <li key={d} className="flex items-center gap-4 border-b border-ink/10 py-4 last:border-0">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                        <Check size={15} strokeWidth={2.6} />
+                      </span>
+                      <span className="text-lg text-ink">{d}</span>
+                      <span className="ml-auto font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                    </li>
+                  ))}
             </ul>
           </div>
         </div>
       </section>
+
+      {service.pageContent?.whyItMatters && (
+        <section className="bg-mint py-16 sm:py-20" aria-labelledby={`${service.slug}-why-heading`}>
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <Eyebrow>{service.name}</Eyebrow>
+            <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              Why it matters
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">{service.pageContent.whyItMatters}</p>
+          </div>
+        </section>
+      )}
+
+      {service.pageContent?.process && (
+        <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-process-heading`}>
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <Eyebrow>Our process</Eyebrow>
+            <h2 id={`${service.slug}-process-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {service.category === "automation" ? "From opportunity to working solution." : "From first ideas to final files."}
+            </h2>
+            <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {service.pageContent.process.map((step, index) => (
+                <li key={step.title} className="rounded-[24px] bg-mint p-6">
+                  <span className="font-label text-xs text-deep/50">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-8 font-display text-2xl text-ink">{step.title}</h3>
+                  <p className="mt-3 leading-relaxed text-deep/75">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {service.slug === "ui-ux-design" && (
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="ui-ux-showcase-heading">

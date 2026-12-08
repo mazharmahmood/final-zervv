@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Bot, BrainCircuit, Megaphone, Settings2 } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { SERVICES, categoryPageSlug } from "@/data/site";
 import { Link } from "@/lib/router";
@@ -29,15 +30,14 @@ const SERVICE_PILLARS = [
     platforms: [
       { name: "WordPress" },
       { name: "Go High Level" },
-      { name: "Webflow" },
-      { name: "Loveable" },
+      { name: "Lovable / Webflow / AI Websites" },
     ],
   },
   {
     key: "graphic",
     id: "graphic-designing",
-    name: "Graphic Designing",
-    how: ["Branding", "Social Media Design", "Packaging Concepts", "Brochures", "Logo Design"],
+    name: "Graphic Design",
+    how: ["Branding", "Social Media Design", "Packaging Concepts", "Brochures", "Advertising Creatives", "Logo Design"],
     platforms: [
       { name: "Canva" },
       { name: "Adobe Photoshop" },
@@ -49,14 +49,13 @@ const SERVICE_PILLARS = [
   {
     key: "automation",
     id: "marketing-automation",
-    name: "Marketing Automation",
-    how: ["Email & SMS Marketing", "CRM Integration", "E-Commerce Marketing", "Business Process Marketing"],
+    name: "AI & Automation",
+    how: ["Marketing that learns and scales", "AI Automation", "AI Agents", "Industry-specific AI"],
     platforms: [
       { name: "Zapier" },
       { name: "Go High Level" },
       { name: "HubSpot" },
-      { name: "Klaviyo" },
-      { name: "Instantly" },
+      { name: "Klaviyo / Instantly" },
     ],
   },
   {
@@ -71,8 +70,15 @@ const SERVICE_PILLARS = [
   },
 ] as const;
 
+const AI_AUTOMATION_ITEMS = [
+  { title: "Marketing that learns and scales", description: "Produce more. Personalise every message.", icon: Megaphone },
+  { title: "AI Automation", description: "Reduce Manual Work", icon: Settings2 },
+  { title: "AI Agents", description: "Handle More Enquiries", icon: Bot },
+  { title: "Industry-specific AI", description: "Automate Industry Workflows", icon: BrainCircuit },
+];
+
 export default function Services() {
-  useSeo("Services — Paid Media, Web, Design, Automation & SEO", "Explore ZERVV services across paid media, web design and development, graphic design, marketing automation, and SEO and GEO.");
+  useSeo("Services — Paid Media, Web, Design, AI & Automation, SEO", "Explore ZERVV services across paid media, web design and development, graphic design, AI and automation, and SEO and GEO.");
   return (
     <>
       <PageHero
@@ -112,14 +118,33 @@ export default function Services() {
                 <div className="grid gap-10 sm:grid-cols-2">
                   <div>
                     <h3 className="eyebrow text-deep/55">How We Get There</h3>
-                    <ul className="mt-5 space-y-3">
-                      {pillar.how.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-deep/80">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    {pillar.key === "automation" ? (
+                      <div className="mt-5 rounded-[18px] border border-white/10 bg-deep p-4 text-white">
+                        <h4 className="border-b border-white/20 pb-3 font-display text-lg">AI &amp; Automation</h4>
+                        <ul className="divide-y divide-white/10">
+                          {AI_AUTOMATION_ITEMS.map(({ title, description, icon: Icon }) => (
+                            <li key={title} className="flex items-center gap-3 py-3 last:pb-1">
+                              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-volt/10 text-volt">
+                                <Icon size={20} strokeWidth={1.8} />
+                              </span>
+                              <span>
+                                <span className="block font-semibold leading-tight">{title}</span>
+                                <span className="mt-1 block text-sm leading-tight text-aqua/75">{description}</span>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <ul className="mt-5 space-y-3">
+                        {pillar.how.map((item) => (
+                          <li key={item} className="flex items-start gap-3 text-deep/80">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   <div>
                     <h3 className="eyebrow text-deep/55">Where We Reach Them</h3>
