@@ -5,7 +5,20 @@ import { IndustryCard } from "@/components/Cards";
 import { SectionHeading } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
-const SPANS = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3", "lg:col-span-6"];
+const SPANS = [
+  "lg:col-span-4",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-6",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-3",
+];
 
 const STEPS = [
   { n: "01", title: "Understand your market", text: "We learn your customers, competitors and buying cycle before recommending anything." },
@@ -14,7 +27,7 @@ const STEPS = [
 ];
 
 export default function Industries() {
-  useSeo("Industries We Serve", "ZERVV delivers tailored growth strategies for real estate, healthcare, e-commerce, SaaS, professional services, agencies, education and startups.");
+  useSeo("Industries We Serve", "ZERVV delivers tailored growth strategies for real estate, healthcare, e-commerce, SaaS, professional services, agencies, education, startups, food and beverage, recruiting, consulting and logistics.");
   return (
     <>
       <PageHero

@@ -39,7 +39,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
           <div className="mt-5 grid gap-8 border-b border-white/15 pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <h1 className="max-w-4xl text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-[3.25rem]">
-                Digital growth for the {industry.name} industry
+                {industry.heroTitle ?? `Digital growth for the ${industry.name} industry`}
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-aqua/80 sm:text-xl">{industry.tagline}</p>
             </div>
@@ -80,15 +80,22 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
               How we can help you
             </h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">
-              We shape marketing and support around the realities of {industry.name.toLowerCase()}—connecting the right services to your goals and the challenges your team needs to solve.
+              {industry.helpText ?? `We shape marketing and support around the realities of ${industry.name.toLowerCase()}—connecting the right services to your goals and the challenges your team needs to solve.`}
             </p>
             <ul className="mt-5 space-y-3">
-              {industry.challenges.map((challenge) => (
-                <li key={challenge} className="flex items-start gap-3 leading-relaxed text-deep/80">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
-                  {challenge}
-                </li>
-              ))}
+              {industry.solutions
+                ? industry.solutions.map((solution) => (
+                    <li key={solution.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                      <span><strong className="font-semibold text-ink">{solution.title}:</strong> {solution.description}</span>
+                    </li>
+                  ))
+                : industry.challenges.map((challenge) => (
+                    <li key={challenge} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                      {challenge}
+                    </li>
+                  ))}
             </ul>
           </section>
         </div>

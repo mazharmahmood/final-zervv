@@ -1,7 +1,8 @@
 import {
   Megaphone, Magnet, Target, Share2, Code2, Filter, Palette, Clapperboard, Mail, Database, Workflow,
   ShoppingBag, ClipboardList, Headphones, Settings2, TrendingUp, PenTool, Zap, LifeBuoy,
-  Building2, HeartPulse, ShoppingCart, Cpu, Briefcase, Presentation, GraduationCap, Rocket, type LucideIcon,
+  Building2, HeartPulse, ShoppingCart, Cpu, Briefcase, Presentation, GraduationCap, Rocket,
+  Utensils, UsersRound, Lightbulb, Truck, type LucideIcon,
 } from "lucide-react";
 import type { CategoryKey } from "@/data/site";
 
@@ -51,4 +52,8 @@ export const INDUSTRY_ICONS: Record<string, LucideIcon> = {
   "marketing-agencies": Presentation,
   education: GraduationCap,
   "startups-small-businesses": Rocket,
+  "food-beverage": Utensils,
+  "hr-recruiting": UsersRound,
+  "consulting-firms": Lightbulb,
+  logistics: Truck,
 };

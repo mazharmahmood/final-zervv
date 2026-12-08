@@ -81,7 +81,7 @@ function PageShell({ ready, children }: { ready: boolean; children: ReactNode })
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseHash());
-  const [ready, setReady] = useState(() => parseHash().path === "/");
+  const [ready, setReady] = useState(false);
   const routeRef = useRef(route);
   routeRef.current = route;
   const transition = useRef<TransitionHandle>(null);
