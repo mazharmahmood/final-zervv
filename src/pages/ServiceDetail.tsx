@@ -967,7 +967,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       {/* Overview */}
       <section className="bg-white py-24 sm:py-32">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1.3fr_1fr] lg:px-10">
+        <div className={`mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:px-10 ${service.slug === "industry-specific-ai" ? "" : "lg:grid-cols-[1.3fr_1fr]"}`}>
           <div>
             <Eyebrow>Overview</Eyebrow>
             <p className="mt-8 font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
@@ -980,7 +980,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
               <p className="max-w-xs text-deep/70">Delivered by a dedicated specialist, fully managed by ZERVV.</p>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
+          {service.slug !== "industry-specific-ai" && <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
             <p className="eyebrow text-[0.62rem] text-deep/60">
               {service.pageContent?.deliverablesHeading ?? "What's included"}
             </p>
@@ -1007,7 +1007,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
                     </li>
                   ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -1019,6 +1019,59 @@ export default function ServiceDetail({ service }: { service: Service }) {
               Why it matters
             </h2>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">{service.pageContent.whyItMatters}</p>
+          </div>
+        </section>
+      )}
+
+      {service.pageContent?.industryExamples && (
+        <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-examples-heading`}>
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <h2 id={`${service.slug}-examples-heading`} className="text-3xl leading-tight text-ink sm:text-4xl">
+              Examples by industry
+            </h2>
+            <div className="mt-6 overflow-x-auto rounded-lg border border-ink/25">
+              <table className="w-full min-w-[650px] border-collapse text-left">
+                <thead className="bg-white">
+                  <tr className="border-b border-ink/25">
+                    <th scope="col" className="border-r border-ink/25 px-4 py-3 text-base font-semibold text-ink">Industry</th>
+                    <th scope="col" className="px-4 py-3 text-base font-semibold text-ink">What AI can do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {service.pageContent.industryExamples.map((example) => (
+                    <tr key={example.industry} className="border-b border-ink/25 last:border-0">
+                      <th scope="row" className="border-r border-ink/25 px-4 py-3 align-top font-medium text-ink">{example.industry}</th>
+                      <td className="px-4 py-3 leading-relaxed text-deep/75">{example.solution}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.pageContent?.howWeDeliver && (
+        <section className="bg-white pb-16 sm:pb-20" aria-labelledby={`${service.slug}-delivery-heading`}>
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <h2 id={`${service.slug}-delivery-heading`} className="text-2xl font-semibold leading-tight text-ink sm:text-3xl">
+              How we deliver it
+            </h2>
+            <p className="mt-4 max-w-4xl text-base leading-relaxed text-deep/75 sm:text-lg">
+              {service.pageContent.howWeDeliver}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {service.pageContent?.howWeMeasure && (
+        <section className="bg-deep py-16 text-white sm:py-20" aria-labelledby={`${service.slug}-measurement-heading`}>
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <Eyebrow light>{service.pageContent.measurementHeading ?? "How we measure success"}</Eyebrow>
+            <h2 id={`${service.slug}-measurement-heading`} className="mt-4 font-display text-3xl leading-tight sm:text-4xl">
+              {service.pageContent.measurementHeading ?? "How we measure success"}
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-aqua/75">{service.pageContent.howWeMeasure}</p>
           </div>
         </section>
       )}
@@ -1385,7 +1438,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {!showChannelSetup && (
+      {!showChannelSetup && cat.key !== "automation" && !["organic-content-strategies", "campaign-localization"].includes(service.slug) && (
         <>
           {/* Ideal for */}
           <section className="bg-aqua py-24 sm:py-28">

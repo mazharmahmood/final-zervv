@@ -5,7 +5,10 @@ import { categoryByKey, IMG } from "@/data/site";
 import { ServiceHero } from "@/components/ServiceHero";
 import { Button, Eyebrow } from "@/components/ui";
 import { Link } from "@/lib/router";
-import { PaidMediaCreativeReel } from "@/components/PaidMediaCreativeReel";
+import {
+  PaidMediaCreativeReel,
+  type CreativeShowcaseItem,
+} from "@/components/PaidMediaCreativeReel";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 
 const CATEGORY = categoryByKey("performance");
@@ -19,6 +22,52 @@ const STRATEGY_COMPARISON = [
   { metric: "Sales cycles", leadGen: "1 - 3 Months", abm: "3-6 months", paidAdvertising: "Days to 1 Month" },
   { metric: "Deal Size", leadGen: "Low to Mid", abm: "High, named accounts", paidAdvertising: "Low to High" },
   { metric: "You optimize for", leadGen: "Lead volume & CPL", abm: "Account engagement & win rate", paidAdvertising: "No. of leads/ ads clicks and CPC" },
+];
+
+const PAID_MEDIA_SHOWCASE_ITEMS: CreativeShowcaseItem[] = [
+  {
+    type: "video",
+    src: "/meta-ads/meta-campaign-video.mp4",
+    label: "9:16 · Reel",
+    alt: "Paid media campaign Reel video",
+    shape: "reel",
+  },
+  {
+    type: "image",
+    src: "/paid-media/start2finish-ownership.webp",
+    label: "1:1 · Static",
+    alt: "Start 2 Finish childcare business ownership campaign",
+    stackGroup: "left-stack",
+  },
+  {
+    type: "image",
+    src: "/paid-media/start2finish-startup-class.webp",
+    label: "Display · 250x250",
+    alt: "Start 2 Finish childcare startup class campaign",
+    stackGroup: "left-stack",
+  },
+  {
+    type: "image",
+    src: "/paid-media/proplan-engineering-campaign.webp",
+    label: "1:1 · Static",
+    alt: "ProPlan Engineering campaign for planning, design and project coordination",
+    shape: "feature",
+  },
+  {
+    type: "image",
+    src: "/paid-media/lume-skin-glow-serum.webp",
+    label: "4:5 · Static",
+    alt: "LuméSkin Glow Boost Serum campaign creative",
+    stackGroup: "right-stack",
+    shape: "stackNarrow",
+  },
+  {
+    type: "image",
+    src: "/paid-media/prime-realty-campaign.webp",
+    label: "1:1 · Static",
+    alt: "PrimeRealty campaign promoting qualified property buyers and real estate leads",
+    stackGroup: "right-stack",
+  },
 ];
 
 export default function PaidMedia() {
@@ -40,8 +89,10 @@ export default function PaidMedia() {
       />
 
       <PaidMediaCreativeReel
-        title={<>Creatives that<span className="accent-mark"> create demand</span></>}
-        description="From powerful ideas to engaging videos, we create content that gets your brand noticed and remembered."
+        title="Creatives that create demand"
+        description="From thought-leader ads to vertical video: the work that earns attention before buyers are in-market."
+        showcaseItems={PAID_MEDIA_SHOWCASE_ITEMS}
+        layout="agency"
       />
 
       <section className="overflow-hidden border-y border-ink/10 bg-volt py-5">
@@ -76,18 +127,17 @@ export default function PaidMedia() {
               <Link
                 key={slug}
                 to={`/services/${slug}`}
-                className="group relative isolate flex min-h-[340px] flex-col overflow-hidden rounded-[18px] bg-white p-7 text-ink ring-1 ring-ink/5 transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep sm:p-8"
+                className="group relative isolate flex min-h-[340px] flex-col overflow-hidden rounded-[18px] bg-ink p-7 text-white ring-1 ring-ink/5 transition-[transform,box-shadow,background-color] duration-500 hover:-translate-y-2 hover:bg-white hover:text-ink hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep sm:p-8"
                 aria-label={`Explore approach: ${name}`}
               >
-                <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-deep transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
-                <span className="absolute right-8 top-8 font-label text-xs text-deep/40 transition-colors duration-500 group-hover:text-aqua/50 group-focus-visible:text-aqua/50">
+                <span className="absolute right-8 top-8 font-label text-xs text-aqua/50 transition-colors duration-500 group-hover:text-deep/40 group-focus-visible:text-deep/40">
                   0{index + 1}
                 </span>
-                <span className="grid h-20 w-20 place-items-center text-ink transition-all duration-500 group-hover:rotate-[-8deg] group-hover:text-volt group-focus-visible:rotate-[-8deg] group-focus-visible:text-volt">
+                <span className="grid h-20 w-20 place-items-center text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:text-ink group-focus-visible:rotate-[-8deg] group-focus-visible:text-ink">
                   <Icon size={64} strokeWidth={1.5} />
                 </span>
                 <div className="mt-auto pt-12">
-                  <h3 className="text-2xl leading-tight transition-colors duration-500 group-hover:text-white group-focus-visible:text-white">
+                  <h3 className="text-2xl leading-tight text-white transition-colors duration-500 group-hover:text-ink group-focus-visible:text-ink">
                     {name}
                   </h3>
                   <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] max-lg:grid-rows-[1fr]">

@@ -16,6 +16,7 @@ import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import ServiceCategory from "@/pages/ServiceCategory";
 import PaidMedia from "@/pages/PaidMedia";
+import SeoGeo from "@/pages/SeoGeo";
 import PlatformDetail from "@/pages/PlatformDetail";
 import SocialMediaCaseStudyPage from "@/pages/SocialMediaCaseStudy";
 import Industries from "@/pages/Industries";
@@ -37,6 +38,7 @@ function renderPage(route: Route): ReactNode {
     case "services": {
       if (!b) return <Services />;
       if (b === "paid-media" && !c) return <PaidMedia />;
+      if (b === "seo-geo" && !c) return <SeoGeo />;
       const category = !c ? categoryByPageSlug(b) : undefined;
       if (category) return <ServiceCategory category={category} />;
       if (c) {

@@ -1,5 +1,5 @@
 import {
-  Megaphone, Magnet, Target, Share2, Code2, Filter, Palette, Clapperboard, Database,
+  Megaphone, Magnet, Target, Share2, Code2, Filter, Palette, Clapperboard, Globe2,
   ShoppingBag, ClipboardList, Headphones, Settings2, TrendingUp, PenTool, Zap, LifeBuoy,
   Building2, HeartPulse, ShoppingCart, Cpu, Briefcase, Presentation, GraduationCap, Rocket,
   Utensils, UsersRound, Lightbulb, Truck, Bot, BrainCircuit, type LucideIcon,
@@ -28,7 +28,7 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "ai-agents": Bot,
   "industry-specific-ai": BrainCircuit,
   "organic-content-strategies": TrendingUp,
-  "tracking-analytics": Database,
+  "campaign-localization": Globe2,
   "administrative-support": ClipboardList,
   "customer-support": Headphones,
   "business-operations-support": Settings2,

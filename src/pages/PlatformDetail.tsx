@@ -764,6 +764,258 @@ const TIKTOK_STRENGTHS = [
   { icon: Target, title: "One accountable team", description: "Strategy, creative, campaign management and reporting work together." },
 ];
 
+const CHATGPT_PROMPT_SEGMENTS = [
+  { text: "We’re a ", signal: -1 },
+  { text: "40-location", signal: 0 },
+  { text: " dental group in ", signal: -1 },
+  { text: "Dubai", signal: 1 },
+  { text: ", our ", signal: -1 },
+  { text: "rankings dropped", signal: 2 },
+  { text: " after a site migration, budget around ", signal: -1 },
+  { text: "$5k a month", signal: 3 },
+  { text: ". Who should we hire?", signal: -1 },
+] as const;
+
+const CHATGPT_PROMPT_PILLS = [
+  "Size · 40 locations",
+  "Market · Dubai",
+  "Problem · Rankings dropped",
+  "Budget · $5k/month",
+] as const;
+
+function ChatGPTPromptSection() {
+  const [keywordLength, setKeywordLength] = useState(0);
+  const [promptLength, setPromptLength] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const keyword = "seo agency";
+    const promptTotal = CHATGPT_PROMPT_SEGMENTS.reduce((total, segment) => total + segment.text.length, 0);
+
+    if (reducedMotion) {
+      setKeywordLength(keyword.length);
+      setPromptLength(promptTotal);
+      setShowResult(true);
+      return;
+    }
+
+    let keywordIndex = 0;
+    let promptIndex = 0;
+    let keywordTimer: number | undefined;
+    let promptTimer: number | undefined;
+    let holdTimer: number | undefined;
+    let promptDelayTimer: number | undefined;
+
+    const reset = () => {
+      setKeywordLength(0);
+      setPromptLength(0);
+      setShowResult(false);
+    };
+
+    const run = () => {
+      reset();
+      keywordIndex = 0;
+      promptIndex = 0;
+
+      keywordTimer = window.setInterval(() => {
+        keywordIndex += 1;
+        setKeywordLength(keywordIndex);
+        if (keywordIndex >= keyword.length) {
+          window.clearInterval(keywordTimer);
+          promptDelayTimer = window.setTimeout(() => {
+            promptTimer = window.setInterval(() => {
+              promptIndex += 1;
+              setPromptLength(promptIndex);
+              if (promptIndex >= promptTotal) {
+                window.clearInterval(promptTimer);
+                setShowResult(true);
+                holdTimer = window.setTimeout(run, 4500);
+              }
+            }, 45);
+          }, 700);
+        }
+      }, 110);
+    };
+
+    run();
+    return () => {
+      window.clearInterval(keywordTimer);
+      window.clearInterval(promptTimer);
+      window.clearTimeout(promptDelayTimer);
+      window.clearTimeout(holdTimer);
+    };
+  }, []);
+
+  let promptRemaining = promptLength;
+  let activeSignals = 0;
+  let promptText = "";
+  const renderedSegments = CHATGPT_PROMPT_SEGMENTS.map((segment, index) => {
+    const visibleText = segment.text.slice(0, Math.max(0, promptRemaining));
+    promptText += visibleText;
+    promptRemaining = Math.max(0, promptRemaining - segment.text.length);
+    const complete = visibleText.length === segment.text.length;
+    if (segment.signal >= 0 && complete) activeSignals += 1;
+    return (
+      <span
+        key={`${segment.text}-${index}`}
+        className={segment.signal >= 0 ? `chatgpt-signal ${complete ? "chatgpt-signal-on" : ""}` : undefined}
+      >
+        {visibleText}
+      </span>
+    );
+  });
+
+  const keywordText = "seo agency".slice(0, keywordLength);
+  const keywordWordCount = keywordText.trim() ? keywordText.trim().split(/\s+/).length : 0;
+  const promptWordCount = promptText.trim() ? promptText.trim().split(/\s+/).length : 0;
+
+  return (
+    <section className="chatgpt-prompt-section" aria-labelledby="chatgpt-prompt-heading">
+      <div className="chatgpt-prompt-inner">
+        <div className="chatgpt-prompt-head">
+          <h2 id="chatgpt-prompt-heading">Keywords tell us <span>what</span>. Prompts tell us <span>who</span>.</h2>
+          <p>AI buyers share their size, market, problem and budget. ZERVV builds content that answers all four.</p>
+        </div>
+        <div className="chatgpt-prompt-grid">
+          <article className="chatgpt-prompt-panel chatgpt-prompt-panel-dark">
+            <p className="chatgpt-prompt-label">Search keyword</p>
+            <div className="chatgpt-prompt-box chatgpt-keyword-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+              <span>{keywordLength ? "seo agency".slice(0, keywordLength) : ""}</span>
+            </div>
+            <p className="chatgpt-prompt-count">{keywordWordCount} words · 0 signals</p>
+            <div className="chatgpt-prompt-pills">
+              {["Business size ?", "Market ?", "Problem ?", "Budget ?"].map((pill) => (
+                <span className="chatgpt-prompt-pill chatgpt-prompt-pill-empty" key={pill}>{pill}</span>
+              ))}
+            </div>
+          </article>
+
+          <article className="chatgpt-prompt-panel chatgpt-prompt-panel-light">
+            <p className="chatgpt-prompt-label">AI prompt</p>
+            <div className="chatgpt-prompt-box chatgpt-ai-box">
+              {renderedSegments}
+              {!showResult && promptLength < CHATGPT_PROMPT_SEGMENTS.reduce((sum, segment) => sum + segment.text.length, 0) && (
+                <span className="chatgpt-caret" aria-hidden="true" />
+              )}
+            </div>
+            <p className="chatgpt-prompt-count">{promptWordCount} words · {activeSignals} signals</p>
+            <div className="chatgpt-prompt-pills">
+              {CHATGPT_PROMPT_PILLS.map((pill, index) => (
+                <span
+                  key={pill}
+                  className={`chatgpt-prompt-pill ${index < activeSignals ? "chatgpt-prompt-pill-on" : ""}`}
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </article>
+        </div>
+        <p className={`chatgpt-prompt-result ${showResult ? "chatgpt-prompt-result-on" : ""}`}>
+          Keyword: <strong>0 signals</strong> <span aria-hidden="true">|</span> Prompt: <strong>4 signals</strong> — far more intent to answer.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function ChatGPTAdsHero({ platform }: { platform: Platform }) {
+  const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
+
+  return (
+    <section className="grain relative isolate overflow-hidden bg-ink text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-32 left-[38%] h-[360px] w-[360px] rounded-full bg-aqua/10 blur-[140px]" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[min(780px,calc(100svh-76px))] max-w-[1440px] items-center gap-12 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:px-10 lg:pb-20">
+        <div className="relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+            <Link to="/" className="ulink hover:text-white">Home</Link>
+            <span className="text-white/30">/</span>
+            <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">
+              {platform.category.short}
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">{platform.name}</span>
+          </nav>
+          <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
+          <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+            Hire a ChatGPT Ads
+            <span className="mt-1 block text-volt">Powerhouse.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">{pageCopy.description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to="/contact" variant="volt">Free Strategy Call</Button>
+            <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">
+              Explore Paid Media
+            </Button>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
+            <span>Search strategy</span>
+            <span>Conversion tracking</span>
+            <span>Continuous optimization</span>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[700px]" aria-hidden="true">
+          <div className="chatgpt-hero-window">
+            <div className="chatgpt-hero-top">
+              <span />
+              <span />
+              <span />
+              <em>ChatGPT Ads</em>
+            </div>
+            <div className="chatgpt-hero-query">
+              <span>performance marketing agency</span>
+            </div>
+            <div className="chatgpt-hero-answer">
+              <div />
+              <div />
+              <div />
+            </div>
+            <div className="chatgpt-hero-ad">
+              <div className="chatgpt-hero-adtag">
+                <b>Sponsored</b>
+                <span>ZERVV · zervv.com › Paid Media</span>
+              </div>
+              <h2>A clear strategy for AI-led discovery</h2>
+              <p>Connect audience needs, useful messaging and campaign measurement.</p>
+              <ul>
+                <li>Audience and intent planning</li>
+                <li>Useful, relevant messaging</li>
+                <li>Clear campaign measurement</li>
+                <li>Built around your business goals</li>
+              </ul>
+            </div>
+            <div className="chatgpt-hero-kpis">
+              <div>
+                <small>Reach</small>
+                <strong>+38%</strong>
+                <svg viewBox="0 0 100 22"><path d="M2 18 L25 14 L50 15 L75 8 L98 3" /></svg>
+              </div>
+              <div>
+                <small>Conversions</small>
+                <strong>+24%</strong>
+                <svg viewBox="0 0 100 22"><path d="M2 19 L25 16 L50 12 L75 9 L98 4" /></svg>
+              </div>
+              <div>
+                <small>Cost per lead</small>
+                <strong>-19%</strong>
+                <svg viewBox="0 0 100 22"><path d="M2 4 L25 8 L50 10 L75 15 L98 19" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function TikTokAdsHero({ platform }: { platform: Platform }) {
   const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
 
@@ -2182,6 +2434,8 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
     <>
       {platform.slug === "meta-ads" ? (
         <MetaAdsHero platform={platform} />
+      ) : platform.slug === "chatgpt-ads" ? (
+        <ChatGPTAdsHero platform={platform} />
       ) : platform.slug === "linkedin-ads" ? (
         <LinkedInAdsHero platform={platform} />
       ) : platform.slug === "tiktok-ads" ? (
@@ -2494,7 +2748,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.category.key !== "graphic" && !webToolContent && !automationPage && !isKlaviyoInstantly && !isGoHighLevel && platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && (
+      {platform.category.key !== "graphic" && !webToolContent && !automationPage && !isKlaviyoInstantly && !isGoHighLevel && platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && platform.slug !== "tiktok-ads" && platform.slug !== "chatgpt-ads" && (
         <section className="bg-white py-24 sm:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="flex flex-col gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -2532,6 +2786,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         />
       )}
 
+      {platform.slug === "chatgpt-ads" && <ChatGPTPromptSection />}
       {platform.slug === "meta-ads" ? <PaidMediaConsultationCTA /> : <CTASection />}
     </>
   );

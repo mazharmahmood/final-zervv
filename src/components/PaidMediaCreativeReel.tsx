@@ -11,7 +11,17 @@ export type CreativeStory = {
     | { type: "video"; src: string; poster?: string };
 };
 
-const CREATIVE_STORIES: CreativeStory[] = [
+export type CreativeShowcaseItem = {
+  type: "image" | "video";
+  src: string;
+  label: string;
+  alt: string;
+  stackGroup?: string;
+  poster?: string;
+  shape?: "square" | "tall" | "reel" | "feature" | "stackNarrow";
+};
+
+export const PAID_MEDIA_CREATIVE_STORIES: CreativeStory[] = [
   {
     title: "Childcare business ownership",
     alt: "Start 2 Finish childcare business ownership campaign creative",
@@ -32,12 +42,270 @@ const CREATIVE_STORIES: CreativeStory[] = [
     alt: "AdvisorShare Medicare campaign creative explaining plan questions",
     media: { type: "image", src: "/paid-media/medicare-advisor-share.png" },
   },
-  {
-    title: "Medicare enrollment options",
-    alt: "AdvisorShare campaign creative outlining Medicare plan options",
-    media: { type: "image", src: "/paid-media/medicare-enrollment-options.png" },
-  },
 ];
+
+type ShowcaseGroup = {
+  id: string;
+  items: CreativeShowcaseItem[];
+};
+
+function groupShowcaseItems(items: readonly CreativeShowcaseItem[]): ShowcaseGroup[] {
+  return items.reduce<ShowcaseGroup[]>((groups, item, index) => {
+    const previous = groups[groups.length - 1];
+    if (item.stackGroup && previous?.id === item.stackGroup) {
+      previous.items.push(item);
+    } else {
+      groups.push({ id: item.stackGroup ?? `item-${index}`, items: [item] });
+    }
+    return groups;
+  }, []);
+}
+
+function ShowcaseMedia({
+  item,
+  duplicate,
+  playing,
+}: {
+  item: CreativeShowcaseItem;
+  duplicate: boolean;
+  playing: boolean;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (item.type !== "video") return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    const showVideo = () => {
+      if (video.getAttribute("src") === null) {
+        video.src = item.src;
+        video.load();
+      }
+      if (playing) {
+        void video.play().catch((error: unknown) => {
+          console.error("Could not play paid media showcase video.", error);
+        });
+      } else {
+        video.pause();
+      }
+    };
+
+    const viewport = video.closest(".creative-showcase-viewport");
+    if (!("IntersectionObserver" in window)) {
+      showVideo();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) showVideo();
+      else video.pause();
+    }, { root: viewport, rootMargin: "160px" });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [item.src, item.type, playing]);
+
+  if (item.type === "video") {
+    return (
+      <video
+        ref={videoRef}
+        poster={item.poster}
+        data-src={item.src}
+        className="creative-showcase-art"
+        muted
+        loop
+        playsInline
+        autoPlay={playing}
+        preload="metadata"
+        aria-label={duplicate ? undefined : item.alt}
+        aria-hidden={duplicate || undefined}
+      />
+    );
+  }
+
+  return (
+    <div
+      className="creative-showcase-image"
+      role={duplicate ? undefined : "img"}
+      aria-label={duplicate ? undefined : item.alt}
+      aria-hidden={duplicate || undefined}
+    >
+      <img className="creative-showcase-backdrop" src={item.src} alt="" aria-hidden="true" loading="lazy" />
+      <img className="creative-showcase-art" src={item.src} alt="" aria-hidden="true" loading="lazy" />
+    </div>
+  );
+}
+
+function AgencyCreativeShowcase({
+  title,
+  description,
+  items,
+}: {
+  title: ReactNode;
+  description: string;
+  items: readonly CreativeShowcaseItem[];
+}) {
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstSetRef = useRef<HTMLDivElement>(null);
+  const firstCardRef = useRef<HTMLElement>(null);
+  const positionRef = useRef(0);
+  const loopWidthRef = useRef(0);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+  const nudgeRef = useRef<{ from: number; to: number; started: number } | null>(null);
+  const groups = groupShowcaseItems(items);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const firstSet = firstSetRef.current;
+    if (!track || !firstSet) return;
+
+    const measure = () => {
+      const previousWidth = loopWidthRef.current;
+      loopWidthRef.current = firstSet.scrollWidth;
+      if (previousWidth === 0 && loopWidthRef.current > 0) {
+        positionRef.current = loopWidthRef.current;
+        track.style.setProperty("--creative-offset", `${-positionRef.current}px`);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(firstSet);
+    return () => observer.disconnect();
+  }, [items]);
+
+  useEffect(() => {
+    if (!playing) return;
+
+    let frame = 0;
+    let previousTime = 0;
+    const animate = (time: number) => {
+      const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+      previousTime = time;
+      const loopWidth = loopWidthRef.current;
+
+      if (nudgeRef.current) {
+        const nudge = nudgeRef.current;
+        const progress = Math.min((time - nudge.started) / 420, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        positionRef.current = nudge.from + (nudge.to - nudge.from) * eased;
+        if (progress === 1) nudgeRef.current = null;
+      } else if (!hoveredRef.current && !focusedRef.current) {
+        positionRef.current += elapsed * 0.036;
+      }
+
+      if (loopWidth > 0) {
+        if (positionRef.current >= loopWidth * 2) positionRef.current -= loopWidth;
+        if (positionRef.current < 0) positionRef.current += loopWidth;
+      }
+      trackRef.current?.style.setProperty("--creative-offset", `${-positionRef.current}px`);
+      frame = requestAnimationFrame(animate);
+    };
+
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
+
+  const nudge = (direction: "left" | "right") => {
+    const loopWidth = loopWidthRef.current;
+    const cardWidth = firstCardRef.current?.getBoundingClientRect().width ?? 240;
+    const distance = cardWidth + 14;
+    let from = positionRef.current;
+    let target = from + (direction === "right" ? distance : -distance);
+    if (loopWidth > 0 && target < 0) {
+      from += loopWidth;
+      target += loopWidth;
+    } else if (loopWidth > 0 && target >= loopWidth * 2) {
+      from -= loopWidth;
+      target -= loopWidth;
+    }
+
+    if (prefersReducedMotion()) {
+      positionRef.current = target;
+      trackRef.current?.style.setProperty("--creative-offset", `${-target}px`);
+      return;
+    }
+
+    setPlaying(true);
+    positionRef.current = from;
+    trackRef.current?.style.setProperty("--creative-offset", `${-from}px`);
+    nudgeRef.current = { from, to: target, started: performance.now() };
+  };
+
+  const renderGroups = (duplicate: boolean) => groups.map((group, index) => (
+    <div
+      key={`${duplicate ? "copy" : "original"}-${group.id}-${index}`}
+      className={`creative-showcase-group ${group.items.length > 1 ? "creative-showcase-stack" : ""}${group.items[0]?.shape === "stackNarrow" ? " creative-showcase-stack--narrow" : ""}${group.items[0]?.shape === "reel" ? " creative-showcase-group--reel" : ""}${group.items[0]?.shape === "feature" ? " creative-showcase-group--feature" : ""}`}
+    >
+      {group.items.map((item, itemIndex) => (
+        <article
+          key={`${item.src}-${itemIndex}`}
+          ref={!duplicate && index === 0 && itemIndex === 0 ? firstCardRef : undefined}
+          className={`creative-showcase-card creative-showcase-card--${item.type}${item.shape ? ` creative-showcase-card--${item.shape}` : ""}`}
+        >
+          <ShowcaseMedia item={item} duplicate={duplicate} playing={playing} />
+          <span className="creative-showcase-label" aria-hidden="true">{item.label}</span>
+        </article>
+      ))}
+    </div>
+  ));
+
+  return (
+    <section className="creative-showcase-section">
+      <div className="creative-showcase-header mx-auto max-w-[1440px] px-5 pb-9 pt-16 sm:px-8 sm:pb-11 sm:pt-24 lg:px-10">
+        <div className="creative-showcase-heading">
+          <div className="creative-showcase-copy">
+            <h2 className="creative-showcase-title">{title}</h2>
+            <p className="creative-showcase-description">{description}</p>
+            <div className="creative-showcase-ctas">
+              <Button to="/contact" variant="dark">Free Strategy Call</Button>
+              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+            </div>
+          </div>
+          <div className="creative-showcase-controls" aria-label="Creative showcase controls">
+            <button type="button" aria-label="Scroll creatives left" onClick={() => nudge("left")}>
+              <ArrowLeft size={20} strokeWidth={1.6} />
+            </button>
+            <button type="button" aria-label={playing ? "Pause creatives" : "Play creatives"} onClick={() => setPlaying((current) => !current)}>
+              {playing ? <Pause size={18} strokeWidth={1.6} /> : <Play size={18} strokeWidth={1.6} />}
+            </button>
+            <button type="button" aria-label="Scroll creatives right" onClick={() => nudge("right")}>
+              <ArrowRight size={20} strokeWidth={1.6} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        ref={viewportRef}
+        className="creative-showcase-viewport"
+        role="region"
+        aria-label="Paid media campaign creative examples"
+        tabIndex={0}
+        onMouseEnter={() => { hoveredRef.current = true; }}
+        onMouseLeave={() => { hoveredRef.current = false; }}
+        onFocus={() => { focusedRef.current = true; }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) focusedRef.current = false;
+        }}
+      >
+        <div ref={trackRef} className="creative-showcase-track">
+          <div className="creative-showcase-set" aria-hidden="true">
+            {renderGroups(true)}
+          </div>
+          <div ref={firstSetRef} className="creative-showcase-set">
+            {renderGroups(false)}
+          </div>
+          <div className="creative-showcase-set" aria-hidden="true">
+            {renderGroups(true)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ReelMedia({ story, duplicate }: { story: CreativeStory; duplicate: boolean }) {
   if (story.media.type === "video") {
@@ -70,9 +338,15 @@ type Props = {
   title: ReactNode;
   description: string;
   stories?: readonly CreativeStory[];
+  showcaseItems?: readonly CreativeShowcaseItem[];
+  layout?: "standard" | "agency";
 };
 
-export function PaidMediaCreativeReel({ title, description, stories = CREATIVE_STORIES }: Props) {
+function StandardCreativeReel({
+  title,
+  description,
+  stories = PAID_MEDIA_CREATIVE_STORIES,
+}: Props) {
   const [playing, setPlaying] = useState(true);
   const [direction, setDirection] = useState<"left" | "right">("right");
   const reelRef = useRef<HTMLDivElement>(null);
@@ -172,26 +446,11 @@ export function PaidMediaCreativeReel({ title, description, stories = CREATIVE_S
                 className="creative-reel-set"
                 aria-hidden={copy === 1}
               >
-                <article className="creative-reel-feature group">
-                  <ReelMedia story={stories[0]} duplicate={copy === 1} />
-                </article>
-                <div className="creative-reel-stack">
-                  {[stories[1], stories[2]].map((story) => (
-                    <article key={story.title} className="creative-reel-stack-card group">
-                      <ReelMedia story={story} duplicate={copy === 1} />
-                    </article>
-                  ))}
-                </div>
-                <article className="creative-reel-feature group">
-                  <ReelMedia story={stories[3]} duplicate={copy === 1} />
-                </article>
-                <div className="creative-reel-stack">
-                  {stories.slice(4).map((story) => (
-                    <article key={story.title} className="creative-reel-stack-card group">
-                      <ReelMedia story={story} duplicate={copy === 1} />
-                    </article>
-                  ))}
-                </div>
+                {stories.map((story) => (
+                  <article key={story.title} className="creative-reel-feature group">
+                    <ReelMedia story={story} duplicate={copy === 1} />
+                  </article>
+                ))}
               </div>
             ))}
           </div>
@@ -199,4 +458,17 @@ export function PaidMediaCreativeReel({ title, description, stories = CREATIVE_S
       </div>
     </section>
   );
+}
+
+export function PaidMediaCreativeReel(props: Props) {
+  if (props.layout === "agency") {
+    return (
+      <AgencyCreativeShowcase
+        title={props.title}
+        description={props.description}
+        items={props.showcaseItems ?? []}
+      />
+    );
+  }
+  return <StandardCreativeReel {...props} />;
 }

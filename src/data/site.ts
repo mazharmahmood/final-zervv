@@ -297,7 +297,7 @@ export const CATEGORIES: Category[] = [
     platforms: ["Google Ads", "ChatGPT Ads"],
     howTo: [
       { name: "Organic Content Strategies", slug: "organic-content-strategies" },
-      { name: "Tracking & Analytics", slug: "tracking-analytics" },
+      { name: "Campaign Localization", slug: "campaign-localization" },
     ],
     image: IMG.analytics,
   },
@@ -317,6 +317,10 @@ export type Service = {
     deliverablesHeading?: string;
     deliverables: { title: string; description: string }[];
     process?: { title: string; description: string }[];
+    howWeMeasure?: string;
+    measurementHeading?: string;
+    industryExamples?: { industry: string; solution: string }[];
+    howWeDeliver?: string;
   };
 };
 
@@ -623,25 +627,18 @@ export const SERVICES: Service[] = [
     slug: "ai-agents",
     name: "AI Agents",
     category: "automation",
-    tagline: "Purpose-built AI agents for bounded customer and team tasks.",
-    description: "ZERVV designs agents that answer from approved knowledge, complete defined steps and route unusual or sensitive requests to a person. Scope and permissions are agreed before deployment.",
-    deliverables: ["Use case and success criteria", "Knowledge sources and permissions", "Agent task and conversation design", "Integrations and human escalation", "Testing and monitoring"],
+    tagline: "A smart assistant that never clocks out",
+    description: "ZERVV builds AI agents that talk to your customers, answer questions, qualify leads and book appointments 24/7 across your website, WhatsApp, social media and phone.",
+    deliverables: ["Website & Chat Agents", "Lead Qualification & Booking", "Voice AI Agents", "Multi-Channel Messaging"],
     image: IMG.saas,
     pageContent: {
-      whyItMatters: "An AI agent should be useful and predictable—not a system with unchecked access. Clear tasks, trusted sources, limited permissions and human escalation help teams adopt agents responsibly.",
+      whyItMatters: "Leads go cold fast. If an enquiry waits hours for a reply, it often goes to a competitor. AI agents respond in seconds, any time of day, and handle routine conversations so your team can focus on high-value calls and closing deals.",
       deliverablesHeading: "What we deliver",
       deliverables: [
-        { title: "Use case and success criteria", description: "Choose a focused task, define its boundaries and agree how a useful outcome will be evaluated." },
-        { title: "Knowledge sources and permissions", description: "Connect approved information and specify what the agent can access or change." },
-        { title: "Agent task and conversation design", description: "Shape how the agent gathers context, responds and completes its defined workflow." },
-        { title: "Integrations and human escalation", description: "Connect required tools and provide clear handoffs for uncertain, sensitive or out-of-scope requests." },
-        { title: "Testing and monitoring", description: "Check real-world scenarios, document limitations and establish a plan to review performance." },
-      ],
-      process: [
-        { title: "Define the role", description: "Agree on the task, intended users, success criteria and boundaries for the agent." },
-        { title: "Ground the agent", description: "Connect approved knowledge and tools with only the permissions needed for its role." },
-        { title: "Test the boundaries", description: "Evaluate common, ambiguous and out-of-scope requests, including when a person should take over." },
-        { title: "Deploy with oversight", description: "Launch with monitoring, clear ownership and a process for reviewing and improving behavior." },
+        { title: "Website & Chat Agents", description: "AI chat assistants trained on your services, prices and FAQs that answer visitors accurately." },
+        { title: "Lead Qualification & Booking", description: "Agents that ask the right questions, score leads and book qualified prospects directly into your calendar." },
+        { title: "Voice AI Agents", description: "AI receptionists that answer calls, handle common requests and route callers to the right person." },
+        { title: "Multi-Channel Messaging", description: "Agents connected to WhatsApp, Instagram, Facebook Messenger and SMS, all synced to your CRM." },
       ],
     },
   },
@@ -649,26 +646,25 @@ export const SERVICES: Service[] = [
     slug: "industry-specific-ai",
     name: "Industry-specific AI",
     category: "automation",
-    tagline: "AI solutions shaped around your industry's work, language and requirements.",
-    description: "ZERVV identifies workflows where AI can reduce friction in your sector, then designs a focused solution around the processes, tools, terminology and operating constraints your team already uses.",
-    deliverables: ["Industry and workflow discovery", "Use case and risk review", "Workflow and data design", "Focused AI pilot", "Governance and evaluation"],
+    tagline: "AI built around how your industry works",
+    description: "ZERVV designs AI solutions tailored to the daily workflows, customers and challenges of your specific industry, not generic tools you have to bend to fit.",
+    deliverables: ["Real Estate", "Healthcare", "E-commerce", "Education", "HR & Recruiting", "Professional Services & Consulting", "Logistics", "Food & Beverage"],
     image: IMG.professional,
     pageContent: {
-      whyItMatters: "Generic AI tools can overlook the terminology, data realities and operating requirements of a specific field. Industry-focused design starts with actual work, uses approved information and keeps accountability with the people responsible.",
-      deliverablesHeading: "What we deliver",
-      deliverables: [
-        { title: "Industry and workflow discovery", description: "Understand your team's terminology, current processes, tools and operating requirements." },
-        { title: "Use case and risk review", description: "Prioritize a practical use case and identify data, oversight and adoption considerations." },
-        { title: "Workflow and data design", description: "Plan how the solution fits existing work and which approved information it can use." },
-        { title: "Focused AI pilot", description: "Build and test a small-scale solution against agreed tasks before considering wider rollout." },
-        { title: "Governance and evaluation", description: "Set ownership, review steps and measures for quality, usefulness and ongoing improvement." },
+      whyItMatters: "A real estate agency, a dental clinic and an online store all have very different customer journeys. Off-the-shelf AI often misses those details. Industry-specific AI understands your terminology, processes and customer questions, which means more accurate answers and faster results from day one.",
+      deliverablesHeading: "Examples by industry",
+      deliverables: [],
+      industryExamples: [
+        { industry: "Real Estate", solution: "Qualify buyers, answer listing questions and book viewings automatically" },
+        { industry: "Healthcare", solution: "Handle appointment booking, reminders and common patient questions" },
+        { industry: "E-commerce", solution: "Recommend products, recover abandoned carts and answer order queries" },
+        { industry: "Education", solution: "Answer admission questions and nurture student enquiries to application" },
+        { industry: "HR & Recruiting", solution: "Screen applicants, schedule interviews and update candidates" },
+        { industry: "Professional Services & Consulting", solution: "Qualify enquiries, summarise calls and draft proposals" },
+        { industry: "Logistics", solution: "Provide shipment updates, process quote requests and route enquiries" },
+        { industry: "Food & Beverage", solution: "Take reservations, answer menu questions and manage reviews" },
       ],
-      process: [
-        { title: "Understand the industry", description: "Learn the operating context, terminology, tools and requirements that shape your work." },
-        { title: "Choose a focused workflow", description: "Select a suitable task and define clear boundaries, measures and human responsibilities." },
-        { title: "Design and pilot", description: "Build a limited solution using approved information and test it with realistic scenarios." },
-        { title: "Evaluate before scaling", description: "Review quality, risks and team feedback, then refine the pilot before expanding its use." },
-      ],
+      howWeDeliver: "We start with a short discovery session to understand your workflows, then design, train and test an AI solution on your own data. After launch, we monitor performance and refine it as your business grows",
     },
   },
   // SEO & GEO
@@ -676,19 +672,42 @@ export const SERVICES: Service[] = [
     slug: "organic-content-strategies",
     name: "Organic Content Strategies",
     category: "seo",
-    tagline: "Content plans designed to earn visibility.",
-    description: "Search-informed content strategies that build topical authority and help customers find useful answers throughout the buying journey.",
-    deliverables: ["Keyword and topic research", "Search and GEO strategy", "Content cluster planning", "Editorial calendar", "Content optimization"],
+    tagline: "Content that ranks, gets cited and brings in customers",
+    description: "ZERVV plans and creates content that answers your customers' real questions, earning traffic from Google, recommendations from AI tools and trust from the people reading it.",
+    deliverables: ["Keyword & Question Research", "Content Strategy & Calendar", "SEO & AI-Ready Writing", "Repurposing Across Channels"],
     image: IMG.analytics,
+    pageContent: {
+      whyItMatters: "Publishing random blog posts doesn't grow a business. Content works when it targets what buyers actually search for and ask AI, at every stage from first research to final decision. Done consistently, organic content keeps bringing in leads month after month, without paying for every click.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Keyword & Question Research", description: "We find the searches and AI prompts your buyers use, and the gaps your competitors haven't covered." },
+        { title: "Content Strategy & Calendar", description: "Topic clusters, pillar pages and a publishing plan mapped to your services and sales funnel." },
+        { title: "SEO & AI-Ready Writing", description: "Clear, expert articles, service pages, FAQs and comparison guides structured so Google ranks them and AI tools can quote them." },
+        { title: "Repurposing Across Channels", description: "Each piece turned into social posts, short videos and email content to extend its reach." },
+      ],
+      howWeMeasure: "We track rankings, organic traffic, AI citations and, most importantly, the leads and enquiries each piece of content generates, then double down on what works.",
+    },
   },
   {
-    slug: "tracking-analytics",
-    name: "Tracking & Analytics",
+    slug: "campaign-localization",
+    name: "Campaign Localization",
     category: "seo",
-    tagline: "Reliable measurement behind every marketing decision.",
-    description: "Transparent measurement foundations that connect content and campaign activity to qualified actions and business outcomes.",
-    deliverables: ["Analytics implementation", "Conversion event setup", "Dashboard configuration", "Attribution planning", "Regular reporting"],
-    image: IMG.dataLaptop,
+    tagline: "Speak your customers' language, in every market",
+    description: "ZERVV adapts your websites, content and campaigns for each country, region and language you sell in, so every audience feels the message was made for them.",
+    deliverables: ["Local Keyword & Market Research", "Website & Content Localization", "Localized Ad & Social Campaigns", "Local Search Presence"],
+    image: IMG.analytics,
+    pageContent: {
+      whyItMatters: "Direct translation is not enough. Search habits, keywords, cultural references and buying behaviour change from market to market. A campaign that performs in one country can fall flat in another. Localized campaigns rank better in local search, appear in AI answers in that language and convert at a higher rate.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Local Keyword & Market Research", description: "We research how people in each market actually search and what they ask AI, in their own language." },
+        { title: "Website & Content Localization", description: "Translated and culturally adapted pages, with correct hreflang setup and local SEO for each region." },
+        { title: "Localized Ad & Social Campaigns", description: "Ad copy, creatives and social content adapted to local language, tone, holidays and trends." },
+        { title: "Local Search Presence", description: "Google Business Profiles, local directories and reviews for each location you serve." },
+      ],
+      measurementHeading: "Built for growing brands",
+      howWeMeasure: "Whether you're expanding into a new city or a new continent, we help you enter each market with a consistent brand and a message that feels local.",
+    },
   },
   // BUSINESS SUPPORT
   {

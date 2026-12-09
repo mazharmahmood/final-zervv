@@ -62,7 +62,7 @@ const SERVICE_PILLARS = [
     key: "seo",
     id: "seo-geo",
     name: "SEO & GEO",
-    how: ["Organic Content Strategies", "Tracking & Analytics"],
+    how: ["Organic Content Strategies", "Campaign Localization"],
     platforms: [
       { name: "Google Ads" },
       { name: "Chatbot Ads" },
