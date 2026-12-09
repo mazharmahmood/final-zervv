@@ -37,7 +37,7 @@ const SERVICE_PILLARS = [
     key: "graphic",
     id: "graphic-designing",
     name: "Graphic Design",
-    how: ["Branding", "Social Media Design", "Packaging Concepts", "Brochures", "Advertising Creatives", "Logo Design"],
+    how: ["Branding", "Social Media Design", "Brochures", "Advertising Creatives", "Logo Design"],
     platforms: [
       { name: "Canva" },
       { name: "Adobe Photoshop" },
@@ -50,7 +50,7 @@ const SERVICE_PILLARS = [
     key: "automation",
     id: "marketing-automation",
     name: "AI & Automation",
-    how: ["Marketing that learns and scales", "AI Automation", "AI Agents", "Industry-specific AI"],
+    how: ["AI Marketing", "AI Automation", "AI Agents", "Industry-specific AI"],
     platforms: [
       { name: "Zapier" },
       { name: "Go High Level" },
@@ -71,7 +71,7 @@ const SERVICE_PILLARS = [
 ] as const;
 
 const AI_AUTOMATION_ITEMS = [
-  { title: "Marketing that learns and scales", description: "Produce more. Personalise every message.", icon: Megaphone },
+  { title: "AI Marketing", description: "Produce more. Personalise every message.", icon: Megaphone },
   { title: "AI Automation", description: "Reduce Manual Work", icon: Settings2 },
   { title: "AI Agents", description: "Handle More Enquiries", icon: Bot },
   { title: "Industry-specific AI", description: "Automate Industry Workflows", icon: BrainCircuit },

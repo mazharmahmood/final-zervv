@@ -14,6 +14,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
+import LandingFunnels from "@/pages/LandingFunnels";
 import ServiceCategory from "@/pages/ServiceCategory";
 import PaidMedia from "@/pages/PaidMedia";
 import SeoGeo from "@/pages/SeoGeo";
@@ -25,6 +26,7 @@ import Work from "@/pages/Work";
 import ProjectDetail from "@/pages/ProjectDetail";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
+import Skills from "@/pages/Skills";
 
 function renderPage(route: Route): ReactNode {
   const [a, b, c] = route.segments;
@@ -47,7 +49,9 @@ function renderPage(route: Route): ReactNode {
         return project ? <SocialMediaCaseStudyPage project={project} /> : <NotFound />;
       }
       const s = serviceBySlug(b);
-      return s ? <ServiceDetail service={s} /> : <NotFound />;
+      if (!s) return <NotFound />;
+      if (s.slug === "landing-pages-sales-funnels") return <LandingFunnels />;
+      return <ServiceDetail service={s} />;
     }
     case "industries": {
       if (!b) return <Industries />;
@@ -66,6 +70,8 @@ function renderPage(route: Route): ReactNode {
     }
     case "contact":
       return <Contact />;
+    case "skills":
+      return <Skills />;
     default:
       return <NotFound />;
   }

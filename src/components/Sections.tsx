@@ -13,10 +13,11 @@ type HeroProps = {
   text?: string;
   crumbs?: { label: string; to?: string }[];
   image?: string;
+  visual?: ReactNode;
   children?: ReactNode;
 };
 
-export function PageHero({ eyebrow, title, text, crumbs, image, children }: HeroProps) {
+export function PageHero({ eyebrow, title, text, crumbs, image, visual, children }: HeroProps) {
   return (
     <section className="grain relative overflow-hidden bg-deep pb-20 pt-36 text-white sm:pb-28 sm:pt-44">
       <div className="grid-lines absolute inset-0" />
@@ -34,7 +35,7 @@ export function PageHero({ eyebrow, title, text, crumbs, image, children }: Hero
             ))}
           </nav>
         )}
-        <div className={cn("grid items-end gap-12", image && "lg:grid-cols-[1.25fr_1fr]")}>
+        <div className={cn("grid items-end gap-12", (image || visual) && "lg:grid-cols-[1.25fr_1fr]")}>
           <div>
             <div data-hero-fade data-delay="0.1">
               <Eyebrow light>{eyebrow}</Eyebrow>
@@ -49,7 +50,11 @@ export function PageHero({ eyebrow, title, text, crumbs, image, children }: Hero
             )}
             {children && <div className="mt-10" data-hero-fade data-delay="0.85">{children}</div>}
           </div>
-          {image && <BrandImage src={image} alt="" eager className="aspect-[4/3] rounded-[28px]" reveal="up" />}
+          {visual ? (
+            <div className="w-full" data-img-reveal="up">{visual}</div>
+          ) : image ? (
+            <BrandImage src={image} alt="" eager className="aspect-[4/3] rounded-[28px]" reveal="up" />
+          ) : null}
         </div>
       </div>
     </section>

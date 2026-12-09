@@ -1536,28 +1536,28 @@ function HubSpotSections() {
 
       <HubSpotUsage />
 
-      <section className="bg-ink py-20 text-white sm:py-28">
+      <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-aqua/60">HubSpot services</p>
+            <p className="eyebrow text-deep/60">HubSpot services</p>
             <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="hubspot-migration-demo"><div><span /><span /><span /><span /></div><b>→</b><div><span /><span /><span /><span /></div></div>
               </div>
-              <h3 className="mt-6 text-xl">CRM Setup &amp; Migration</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Clean data import, custom properties, deal pipelines and user permissions.</p>
+              <h3 className="mt-6 text-xl text-ink">CRM Setup &amp; Migration</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Clean data import, custom properties, deal pipelines and user permissions.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="hubspot-automation-demo"><span>Lead score <b /></span><div><i>Lead</i><i>MQL</i><i>SQL</i><i>Won</i></div></div>
               </div>
-              <h3 className="mt-6 text-xl">Marketing &amp; Sales Automation</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Lead scoring, nurture emails, task assignment and deal-stage workflows.</p>
+              <h3 className="mt-6 text-xl text-ink">Marketing &amp; Sales Automation</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Lead scoring, nurture emails, task assignment and deal-stage workflows.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <svg viewBox="0 0 260 150" className="h-full w-full">
                   <defs>{integrationPaths.map((path, index) => <path id={`hubspot-integration-${index}`} d={path} key={path} />)}</defs>
@@ -1575,10 +1575,10 @@ function HubSpotSections() {
                   ))}
                 </svg>
               </div>
-              <h3 className="mt-6 text-xl">AI &amp; Integrations</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">HubSpot&apos;s AI features plus connections with your website, forms, ads and other tools.</p>
+              <h3 className="mt-6 text-xl text-ink">AI &amp; Integrations</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">HubSpot&apos;s AI features plus connections with your website, forms, ads and other tools.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="hubspot-demo-panel h-44 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="hubspot-dashboard-demo">
                   <div><b>$248k</b><span>pipeline value</span><b>34%</b><span>conversion</span></div>
@@ -1590,8 +1590,8 @@ function HubSpotSections() {
                   </div>
                 </div>
               </div>
-              <h3 className="mt-6 text-xl">Dashboards &amp; Reporting</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Custom reports that show pipeline value, conversion rates and campaign ROI.</p>
+              <h3 className="mt-6 text-xl text-ink">Dashboards &amp; Reporting</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Custom reports that show pipeline value, conversion rates and campaign ROI.</p>
             </article>
           </div>
         </div>
@@ -1737,33 +1737,33 @@ function GoHighLevelSections() {
         </div>
       </section>
 
-      <section className="bg-ink py-20 text-white sm:py-28">
+      <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-aqua/60">GoHighLevel services</p>
+            <p className="eyebrow text-deep/60">GoHighLevel services</p>
             <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
                 <div className="ghl-kanban-demo"><span>New</span><span>Contacted</span><span>Booked</span><i><b /><b /><b /></i></div>
               </div>
-              <h3 className="mt-6 text-xl">CRM &amp; Pipeline Automation</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Lead capture, tagging and pipelines that move contacts forward automatically.</p>
+              <h3 className="mt-6 text-xl text-ink">CRM &amp; Pipeline Automation</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Lead capture, tagging and pipelines that move contacts forward automatically.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
                 <div className="ghl-chat-demo"><span>SMS</span><span>Chat</span><span>Social</span><i>Do you have anything Thursday?</i><b>Yes! 2pm or 4pm?</b><i>2pm please</i><em>Appointment booked</em></div>
               </div>
-              <h3 className="mt-6 text-xl">AI Conversation &amp; Booking Bots</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">AI that responds to SMS, chat and social messages and books appointments into your calendar.</p>
+              <h3 className="mt-6 text-xl text-ink">AI Conversation &amp; Booking Bots</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">AI that responds to SMS, chat and social messages and books appointments into your calendar.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="ghl-demo-panel h-44 rounded-2xl bg-[#09272c] p-4" aria-hidden="true">
                 <div className="ghl-follow-demo"><span>Missed call <b>text-back sent</b></span><span>Appointment reminder</span><span>Email + SMS nurture</span><span>Review request <b>★★★★★</b></span></div>
               </div>
-              <h3 className="mt-6 text-xl">Follow-Up Workflows</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Email and SMS nurture sequences, reminders, missed-call text-back and review requests.</p>
+              <h3 className="mt-6 text-xl text-ink">Follow-Up Workflows</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Email and SMS nurture sequences, reminders, missed-call text-back and review requests.</p>
             </article>
           </div>
         </div>
@@ -1914,34 +1914,34 @@ function ZapierShowcase() {
         </div>
       </section>
 
-      <section className="bg-ink py-20 text-white sm:py-28">
+      <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="zapier-flow-demo">
                   <span /><span /><span /><span /><i />
                 </div>
               </div>
-              <h3 className="mt-6 text-xl">Multi-Step Zaps</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Workflows that move leads, orders and data between your apps instantly.</p>
+              <h3 className="mt-6 text-xl text-ink">Multi-Step Zaps</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Workflows that move leads, orders and data between your apps instantly.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="zapier-ai-demo">
                   <span /><span /><div><b>Sales</b><b>Extracted</b></div><span className="zapier-ai-demo-result" />
                 </div>
               </div>
-              <h3 className="mt-6 text-xl">AI-Powered Workflows</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Automations that use AI to categorise enquiries, extract data and draft responses.</p>
+              <h3 className="mt-6 text-xl text-ink">AI-Powered Workflows</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Automations that use AI to categorise enquiries, extract data and draft responses.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="zapier-demo-panel h-40 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <div className="zapier-monitor-demo"><span /><span /><span /><span /></div>
               </div>
-              <h3 className="mt-6 text-xl">Reliable Setup &amp; Monitoring</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Error handling, testing and documentation so your automations keep running smoothly.</p>
+              <h3 className="mt-6 text-xl text-ink">Reliable Setup &amp; Monitoring</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Error handling, testing and documentation so your automations keep running smoothly.</p>
             </article>
           </div>
         </div>
@@ -2179,11 +2179,11 @@ function KlaviyoInstantlySections() {
         </div>
       </section>
 
-      <section className="bg-ink py-20 text-white sm:py-28">
+      <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
           <h2 className="max-w-3xl text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.05]">What we deliver.</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="grid min-h-40 content-center gap-2 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 {flows.map((flow, index) => (
                   <div key={flow} className="flex items-center gap-3 text-sm text-aqua/70">
@@ -2192,10 +2192,10 @@ function KlaviyoInstantlySections() {
                   </div>
                 ))}
               </div>
-              <h3 className="mt-6 text-xl">Klaviyo Flows &amp; Campaigns</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Welcome series, abandoned cart, browse abandonment, post-purchase and win-back flows, plus regular branded campaigns.</p>
+              <h3 className="mt-6 text-xl text-ink">Klaviyo Flows &amp; Campaigns</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Welcome series, abandoned cart, browse abandonment, post-purchase and win-back flows, plus regular branded campaigns.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="relative min-h-40 overflow-hidden rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 {segmentDots.map((dot, index) => {
                   const style: SegmentDotStyle = {
@@ -2212,10 +2212,10 @@ function KlaviyoInstantlySections() {
                 <span className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 text-[0.7rem] font-semibold text-aqua/70">Browsers</span>
                 <span className="absolute right-[2%] top-0 z-10 text-[0.7rem] font-semibold text-aqua/70">Lapsed</span>
               </div>
-              <h3 className="mt-6 text-xl">Segmentation &amp; Personalisation</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Audiences built on purchase history and behaviour for more relevant messages.</p>
+              <h3 className="mt-6 text-xl text-ink">Segmentation &amp; Personalisation</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Audiences built on purchase history and behaviour for more relevant messages.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <div className="klaviyo-instantly-setup-list grid min-h-40 content-center gap-2 rounded-2xl bg-[#09272c] p-5" aria-hidden="true">
                 <span className="klaviyo-instantly-setup-route">
                   <span className="klaviyo-instantly-setup-traveler" />
@@ -2232,13 +2232,13 @@ function KlaviyoInstantlySections() {
                   </div>
                 ))}
               </div>
-              <h3 className="mt-6 text-xl">Instantly Outreach Setup</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Domain and inbox setup, warm-up, lead lists and personalised cold email sequences.</p>
+              <h3 className="mt-6 text-xl text-ink">Instantly Outreach Setup</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Domain and inbox setup, warm-up, lead lists and personalised cold email sequences.</p>
             </article>
-            <article className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
               <KlaviyoInstantlyReportDemo />
-              <h3 className="mt-6 text-xl">Reply Handling &amp; Reporting</h3>
-              <p className="mt-2 leading-relaxed text-aqua/70">Reply tracking, lead hand-off to your CRM and clear reporting on opens, replies and booked meetings.</p>
+              <h3 className="mt-6 text-xl text-ink">Reply Handling &amp; Reporting</h3>
+              <p className="mt-2 leading-relaxed text-deep/75">Reply tracking, lead hand-off to your CRM and clear reporting on opens, replies and booked meetings.</p>
             </article>
           </div>
         </div>

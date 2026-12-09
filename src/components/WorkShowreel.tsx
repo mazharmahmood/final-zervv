@@ -128,31 +128,47 @@ export function WorkShowreel() {
     let move: ((e: PointerEvent) => void) | null = null;
     let leave: (() => void) | null = null;
     const target = orbit.current;
-    if (target && emblemTilt.current && window.matchMedia("(pointer: fine)").matches) {
+    const pointerArea = stage.current;
+    const lens = target?.querySelector<HTMLElement>(".reel-lens");
+    if (target && pointerArea && lens && emblemTilt.current && window.matchMedia("(pointer: fine)").matches) {
+      const xTo = gsap.quickTo(target, "x", { duration: 0.7, ease: "power3" });
+      const yTo = gsap.quickTo(target, "y", { duration: 0.7, ease: "power3" });
+      const lensRx = gsap.quickTo(lens, "rotationX", { duration: 0.7, ease: "power3" });
+      const lensRy = gsap.quickTo(lens, "rotationY", { duration: 0.7, ease: "power3" });
       const rx = gsap.quickTo(emblemTilt.current, "rotationX", { duration: 0.6, ease: "power3" });
       const ry = gsap.quickTo(emblemTilt.current, "rotationY", { duration: 0.6, ease: "power3" });
       move = (e: PointerEvent) => {
-        const r = target.getBoundingClientRect();
+        const r = pointerArea.getBoundingClientRect();
         if (!r.width || !r.height) return;
         const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
         const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-        ry((px - 0.5) * 16);
-        rx((0.5 - py) * 16);
+        const tiltX = (0.5 - py) * 40;
+        const tiltY = (px - 0.5) * 40;
+        xTo((px - 0.5) * 48);
+        yTo((py - 0.5) * 48);
+        lensRy(tiltY);
+        lensRx(tiltX);
+        ry(-tiltY * 0.2);
+        rx(-tiltX * 0.2);
       };
       leave = () => {
+        xTo(0);
+        yTo(0);
+        lensRx(0);
+        lensRy(0);
         rx(0);
         ry(0);
       };
-      target.addEventListener("pointermove", move);
-      target.addEventListener("pointerleave", leave);
+      pointerArea.addEventListener("pointermove", move);
+      pointerArea.addEventListener("pointerleave", leave);
     }
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
     return () => {
       window.removeEventListener("load", refresh);
-      if (target && move) target.removeEventListener("pointermove", move);
-      if (target && leave) target.removeEventListener("pointerleave", leave);
+      if (pointerArea && move) pointerArea.removeEventListener("pointermove", move);
+      if (pointerArea && leave) pointerArea.removeEventListener("pointerleave", leave);
       ctx.revert();
     };
   }, []);

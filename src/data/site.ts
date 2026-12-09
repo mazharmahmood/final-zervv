@@ -191,7 +191,6 @@ export const CATEGORIES: Category[] = [
     howTo: [
       { name: "Branding", slug: "graphic-design-branding" },
       { name: "Social Media Design", slug: "social-media-design" },
-      { name: "Packaging Concepts", slug: "packaging-concepts" },
       { name: "Brochures", slug: "brochures" },
       { name: "Advertising Creatives", slug: "advertising-creatives" },
       { name: "Logo Design", slug: "logo-design" },
@@ -203,7 +202,6 @@ export const CATEGORIES: Category[] = [
       { title: "Logo Design", description: "Memorable, versatile logos that capture who you are." },
       { title: "Social Media Design", description: "Scroll-stopping posts, carousels and story graphics that grow engagement." },
       { title: "Advertising Creatives", description: "High-performing ad visuals built to win clicks and conversions." },
-      { title: "Packaging Concepts", description: "Packaging that stands out on the shelf and in the unboxing video." },
       { title: "Brochures", description: "Print and digital brochures that explain your offer and leave a lasting impression." },
     ],
     toolsEyebrow: "Design tools",
@@ -282,7 +280,7 @@ export const CATEGORIES: Category[] = [
     description: "ZERVV helps businesses use AI and automation to capture more leads, respond instantly and cut hours of repetitive work, so your team can focus on what actually grows the business.",
     platforms: ["Zapier", "GoHighLevel", "HubSpot", "Klaviyo / Instantly"],
     howTo: [
-      { name: "Marketing that learns and scales", slug: "ai-marketing" },
+      { name: "AI Marketing", slug: "ai-marketing" },
       { name: "AI Automation", slug: "marketing-automation" },
       { name: "AI Agents", slug: "ai-agents" },
       { name: "Industry-specific AI", slug: "industry-specific-ai" },
@@ -492,25 +490,6 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    slug: "packaging-concepts",
-    name: "Packaging Concepts",
-    category: "graphic",
-    tagline: "Packaging that sells before it's opened",
-    description: "ZERVV designs packaging concepts that grab attention on the shelf, look great on camera and tell your product's story at a glance.",
-    deliverables: ["Packaging strategy", "Concept exploration", "Label and dieline design", "Mockups and previews", "Print-ready artwork"],
-    image: IMG.branding,
-    pageContent: {
-      whyItMatters: "Packaging is often the final thing a customer sees before deciding to buy. On a crowded shelf or a product listing, strong packaging communicates quality, value and personality in seconds. In the age of unboxing videos and social sharing, it's also a marketing channel of its own.",
-      deliverablesHeading: "What we deliver",
-      deliverables: [
-        { title: "Concept Development", description: "Several creative directions based on your brand, audience and competitors." },
-        { title: "Label & Box Design", description: "Labels, boxes, pouches, bottles and bags designed with all required product information." },
-        { title: "3D Mockups", description: "Realistic product mockups for approvals, presentations, e-commerce listings and pre-launch marketing." },
-        { title: "Print-Ready Files", description: "Dielines and production-ready files prepared to your printer's specifications." },
-      ],
-    },
-  },
-  {
     slug: "brochures",
     name: "Brochures",
     category: "graphic",
@@ -575,7 +554,7 @@ export const SERVICES: Service[] = [
   // AI & AUTOMATION
   {
     slug: "ai-marketing",
-    name: "Marketing that learns and scales",
+    name: "AI Marketing",
     category: "automation",
     tagline: "ZERVV uses AI to help you produce more content, personalise every message and get better results from your ad spend, without growing your team.",
     description: "ZERVV uses AI to help you produce more content, personalise every message and get better results from your ad spend, without growing your team.",
@@ -985,7 +964,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   { slug: "brand-identity-refresh", title: "Brand Identity Refresh", industry: "Professional Services", category: "creative", services: ["Branding", "Content Creation"], summary: "A modern identity system, brand kit and social templates for a growing firm.", image: IMG.branding },
   { slug: "property-lead-engine", title: "Property Lead Engine", industry: "Real Estate", category: "performance", services: ["Lead Generation", "Performance Marketing", "AI Automation"], summary: "A full-funnel lead system connecting listing ads, landing pages and instant CRM follow-up.", image: IMG.villa },
-  { slug: "dtc-store-growth", title: "DTC Store Growth System", industry: "E-commerce & Retail", category: "automation", services: ["Marketing that learns and scales", "AI Automation"], summary: "Shopping ads, cart recovery and retention flows built as one revenue engine.", image: IMG.unboxing },
+  { slug: "dtc-store-growth", title: "DTC Store Growth System", industry: "E-commerce & Retail", category: "automation", services: ["AI Marketing", "AI Automation"], summary: "Shopping ads, cart recovery and retention flows built as one revenue engine.", image: IMG.unboxing },
   { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
   { slug: "clinic-patient-journey", title: "Clinic Patient Journey", industry: "Healthcare", category: "support", services: ["Customer Support", "Admin Support"], summary: "Dedicated support specialists and booking workflows that keep the front desk calm.", image: IMG.clinic },
   { slug: "course-launch-campaign", title: "Course Launch Campaign", industry: "Education", category: "performance", services: ["Social Media", "Performance Marketing"], summary: "Launch content, paid social and email sequences to drive course enrolments.", image: IMG.kid },

@@ -12,6 +12,8 @@ import { ServiceCard } from "@/components/Cards";
 import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
 import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
+import { AIMarketingHeroAnimation } from "@/components/AIMarketingHeroAnimation";
+import { AIAutomationHeroAnimation } from "@/components/AIAutomationHeroAnimation";
 import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
 
 type PaidMediaServiceSlug = "lead-generation" | "paid-advertising" | "account-based-marketing";
@@ -941,7 +943,14 @@ export default function ServiceDetail({ service }: { service: Service }) {
           title={service.name}
           text={service.tagline}
           crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
-          image={service.image}
+          image={["ai-marketing", "marketing-automation"].includes(service.slug) ? undefined : service.image}
+          visual={
+            service.slug === "ai-marketing"
+              ? <AIMarketingHeroAnimation />
+              : service.slug === "marketing-automation"
+                ? <AIAutomationHeroAnimation />
+                : undefined
+          }
         >
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get a Proposal</Button>
@@ -966,53 +975,119 @@ export default function ServiceDetail({ service }: { service: Service }) {
       )}
 
       {/* Overview */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className={`mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:px-10 ${service.slug === "industry-specific-ai" ? "" : "lg:grid-cols-[1.3fr_1fr]"}`}>
-          <div>
-            <Eyebrow>Overview</Eyebrow>
-            <p className="mt-8 font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
-              <SplitText mode="plain" text={service.description} />
-            </p>
-            <div className="mt-12 flex items-center gap-4" data-fade>
-              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-deep text-volt">
-                <Icon size={28} />
-              </span>
-              <p className="max-w-xs text-deep/70">Delivered by a dedicated specialist, fully managed by ZERVV.</p>
+      {isLeadGeneration || cat.key === "creative" || cat.key === "graphic" ? (
+        <>
+          <section className="bg-white py-20 text-ink sm:py-24 lg:py-28">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+              <Eyebrow>Overview</Eyebrow>
+              <p className="mt-8 max-w-5xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+                <SplitText mode="plain" text={service.description} />
+              </p>
+              <div className="mt-12 flex items-center gap-4" data-fade>
+                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-deep text-volt">
+                  <Icon size={28} />
+                </span>
+                <p className="max-w-xs text-deep/70">Delivered by a dedicated specialist, fully managed by ZERVV.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+              <p className="eyebrow text-[0.62rem] text-deep/60">
+                {service.pageContent?.deliverablesHeading ?? "What's included"}
+              </p>
+              <ul className="mt-8 grid gap-x-10 md:grid-cols-2" data-stagger>
+                {service.pageContent?.deliverables
+                  ? service.pageContent.deliverables.map((item, i) => (
+                      <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-5">
+                        <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                          <Check size={15} strokeWidth={2.6} />
+                        </span>
+                        <span className="flex-1 text-ink">
+                          <strong className="font-semibold">{item.title}:</strong> {item.description}
+                        </span>
+                        <span className="font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                      </li>
+                    ))
+                  : service.deliverables.map((d, i) => (
+                      <li key={d} className="flex items-center gap-4 border-b border-ink/10 py-5">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                          <Check size={15} strokeWidth={2.6} />
+                        </span>
+                        <span className="text-lg text-ink">{d}</span>
+                        <span className="ml-auto font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                      </li>
+                    ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="bg-white py-24 sm:py-32">
+          <div className={`mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:px-10 ${service.slug === "industry-specific-ai" ? "" : "lg:grid-cols-[1.3fr_1fr]"}`}>
+            <div>
+              <Eyebrow>Overview</Eyebrow>
+              <p className="mt-8 font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+                <SplitText mode="plain" text={service.description} />
+              </p>
+              <div className="mt-12 flex items-center gap-4" data-fade>
+                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-deep text-volt">
+                  <Icon size={28} />
+                </span>
+                <p className="max-w-xs text-deep/70">Delivered by a dedicated specialist, fully managed by ZERVV.</p>
+              </div>
+            </div>
+            {service.slug !== "industry-specific-ai" && <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
+              <p className="eyebrow text-[0.62rem] text-deep/60">
+                {service.pageContent?.deliverablesHeading ?? "What's included"}
+              </p>
+              <ul className="mt-8 space-y-1" data-stagger>
+                {service.pageContent?.deliverables
+                  ? service.pageContent.deliverables.map((item, i) => (
+                      <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-4 last:border-0">
+                        <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                          <Check size={15} strokeWidth={2.6} />
+                        </span>
+                        <span className="flex-1 text-ink">
+                          <strong className="font-semibold">{item.title}:</strong> {item.description}
+                        </span>
+                        <span className="font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                      </li>
+                    ))
+                  : service.deliverables.map((d, i) => (
+                      <li key={d} className="flex items-center gap-4 border-b border-ink/10 py-4 last:border-0">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
+                          <Check size={15} strokeWidth={2.6} />
+                        </span>
+                        <span className="text-lg text-ink">{d}</span>
+                        <span className="ml-auto font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
+                      </li>
+                    ))}
+              </ul>
+            </div>}
+          </div>
+        </section>
+      )}
+
+      {cat.key === "creative" && (
+        <section className="bg-white pb-16 text-ink sm:pb-20" aria-labelledby="website-strategy-heading">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <div className="border-t border-ink/10 pt-10 sm:pt-12">
+              <Eyebrow>Website strategy</Eyebrow>
+              <h2 id="website-strategy-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                Why your website matters
+              </h2>
+              <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
+                Your website is often the first conversation a customer has with your brand, and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.
+              </p>
             </div>
           </div>
-          {service.slug !== "industry-specific-ai" && <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
-            <p className="eyebrow text-[0.62rem] text-deep/60">
-              {service.pageContent?.deliverablesHeading ?? "What's included"}
-            </p>
-            <ul className="mt-8 space-y-1" data-stagger>
-              {service.pageContent?.deliverables
-                ? service.pageContent.deliverables.map((item, i) => (
-                    <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-4 last:border-0">
-                      <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
-                        <Check size={15} strokeWidth={2.6} />
-                      </span>
-                      <span className="flex-1 text-ink">
-                        <strong className="font-semibold">{item.title}:</strong> {item.description}
-                      </span>
-                      <span className="font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
-                    </li>
-                  ))
-                : service.deliverables.map((d, i) => (
-                    <li key={d} className="flex items-center gap-4 border-b border-ink/10 py-4 last:border-0">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-volt text-ink">
-                        <Check size={15} strokeWidth={2.6} />
-                      </span>
-                      <span className="text-lg text-ink">{d}</span>
-                      <span className="ml-auto font-label text-[0.6rem] text-deep/40">0{i + 1}</span>
-                    </li>
-                  ))}
-            </ul>
-          </div>}
-        </div>
-      </section>
+        </section>
+      )}
 
       {service.pageContent?.whyItMatters && (
-        <section className="bg-mint py-16 sm:py-20" aria-labelledby={`${service.slug}-why-heading`}>
+        <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             <Eyebrow>{service.name}</Eyebrow>
             <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
@@ -1438,7 +1513,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {!showChannelSetup && cat.key !== "automation" && !["organic-content-strategies", "campaign-localization"].includes(service.slug) && (
+      {!showChannelSetup && cat.key !== "automation" && cat.key !== "creative" && cat.key !== "graphic" && !["organic-content-strategies", "campaign-localization"].includes(service.slug) && (
         <>
           {/* Ideal for */}
           <section className="bg-aqua py-24 sm:py-28">
@@ -1480,8 +1555,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </>
       )}
 
-      <MarketingPlanCTA />
-      {!["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
+      {cat.key !== "creative" && cat.key !== "graphic" && <MarketingPlanCTA />}
+      {cat.key !== "creative" && cat.key !== "graphic" && !["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
     </div>
   );
 }

@@ -64,16 +64,30 @@ export default function ServiceCategory({ category }: { category: Category }) {
         />
       )}
 
+      {category.key === "graphic" && (
+        <section className="bg-white pb-20 pt-20 text-ink sm:pb-28 sm:pt-24" aria-labelledby="graphic-design-strategy-heading">
+          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+            <Eyebrow>{category.whyEyebrow ?? "Graphic design strategy"}</Eyebrow>
+            <h2 id="graphic-design-strategy-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {category.whyHeading ?? "Why graphic design matters"}
+            </h2>
+            <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">{category.why}</p>
+          </div>
+        </section>
+      )}
+
       {category.why && category.offerings && category.toolsNote && (
         <section className="bg-white pb-20 sm:pb-28" aria-label={`${category.name} overview and approach`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-            <section aria-labelledby={`${category.key}-perspective-heading`} className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
-              <Eyebrow>{category.whyEyebrow ?? "Industry perspective"}</Eyebrow>
-              <h2 id={`${category.key}-perspective-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
-                {category.whyHeading ?? "Why design matters"}
-              </h2>
-              <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{category.why}</p>
-            </section>
+            {category.key !== "graphic" && (
+              <section aria-labelledby={`${category.key}-perspective-heading`} className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
+                <Eyebrow>{category.whyEyebrow ?? "Industry perspective"}</Eyebrow>
+                <h2 id={`${category.key}-perspective-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                  {category.whyHeading ?? "Why design matters"}
+                </h2>
+                <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{category.why}</p>
+              </section>
+            )}
 
             <section aria-labelledby={`${category.key}-approach-heading`} className="pt-10 sm:pt-12">
               <Eyebrow>Our approach</Eyebrow>
@@ -234,7 +248,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
         </section>
       )}
 
-      <CTASection />
+      {category.key !== "creative" && category.key !== "graphic" && <CTASection />}
     </>
   );
 }

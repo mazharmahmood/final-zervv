@@ -17,7 +17,7 @@ const NAV: NavItem[] = [
   { label: "Industries", to: "/industries", menu: "industries" },
   { label: "Our Work", to: "/work" },
   { label: "Company", to: "/about", menu: "company" },
-  { label: "Contact", to: "/contact" },
+  { label: "Zervv Skills", to: "/skills" },
 ];
 
 const COMPANY = [
@@ -81,7 +81,11 @@ export function Navbar() {
 
   const isActive = (item: NavItem) => item.to === "/" ? route.path === "/" : route.path.startsWith(item.to);
 
-  const solid = scrolled || open !== null;
+  const solid =
+    scrolled ||
+    open !== null ||
+    route.path === "/services/landing-pages-sales-funnels" ||
+    route.path === "/skills";
 
   return (
     <>
@@ -363,7 +367,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     { label: "Industries", to: "/industries", sub: INDUSTRIES.map((i) => ({ label: i.name, to: `/industries/${i.slug}` })) },
     { label: "Our Work", to: "/work" },
     { label: "Company", to: "/about", sub: COMPANY.map((c) => ({ label: c.label, to: c.to })) },
-    { label: "Contact", to: "/contact" },
+    { label: "Zervv Skills", to: "/skills" },
   ];
   return (
     <div
