@@ -61,6 +61,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
           image={category.image}
           imageAlt={hero.imageAlt}
           platforms={category.key === "creative" ? ["GoHighLevel"] : category.platforms}
+          compactDescription={category.key === "creative"}
         />
       )}
 
@@ -248,7 +249,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
         </section>
       )}
 
-      {category.key !== "creative" && category.key !== "graphic" && <CTASection />}
+      {category.key !== "creative" && category.key !== "graphic" && category.key !== "automation" && <CTASection />}
     </>
   );
 }

@@ -1,5 +1,170 @@
 @import "tailwindcss";
 
+/* AI Agents service chat demo */
+.ai-agents-chat {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgb(223 242 245 / 12%);
+  border-radius: 28px;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgb(31 230 7 / 10%), transparent 48%),
+    #0b2a30;
+}
+.ai-agents-chat-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(223 242 245 / 14%);
+  padding-bottom: 12px;
+  color: rgb(223 242 245 / 65%);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.ai-agents-channel { color: #f7ffff; }
+.ai-agents-chat-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  overflow: hidden;
+  min-height: 0;
+}
+.ai-agents-message {
+  max-width: 84%;
+  border-radius: 18px 18px 18px 4px;
+  padding: 9px 13px;
+  background: rgb(223 242 245 / 10%);
+  color: #f7ffff;
+  font-size: .85rem;
+  line-height: 1.45;
+  animation: ai-agents-message-enter .45s ease both;
+}
+.ai-agents-message--customer {
+  align-self: flex-end;
+  border-radius: 18px 18px 4px 18px;
+  background: #1fe607;
+  color: #092228;
+}
+.ai-agents-message--success {
+  align-self: center;
+  border-radius: 99px;
+  background: rgb(31 230 7 / 16%);
+  color: #1fe607;
+  font-weight: 600;
+}
+@keyframes ai-agents-message-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .ai-agents-chat { min-height: 340px; border-radius: 22px; padding: 16px; }
+  .ai-agents-message { max-width: 90%; padding: 8px 11px; font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-agents-message { animation: none; }
+}
+
+/* Industry-specific AI service spotlight */
+.industry-ai-hero { display: flex; flex-direction: column; gap: 16px; }
+.industry-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.industry-ai-chip {
+  border: 1px solid rgb(223 242 245 / 16%);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: rgb(223 242 245 / 75%);
+  background: rgb(255 255 255 / 4%);
+  font: inherit;
+  font-size: .76rem;
+  line-height: 1.25;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.industry-ai-chip:hover,
+.industry-ai-chip[aria-pressed="true"] {
+  border-color: #1fe607;
+  background: #1fe607;
+  color: #092228;
+}
+.industry-ai-chip:focus-visible,
+.industry-ai-toggle:focus-visible { outline: 2px solid #1fe607; outline-offset: 3px; }
+.industry-ai-spotlight {
+  min-height: 230px;
+  overflow: hidden;
+  border: 1px solid rgb(223 242 245 / 12%);
+  border-radius: 24px;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgb(31 230 7 / 10%), transparent 48%),
+    #0b2a30;
+}
+.industry-ai-label {
+  color: rgb(223 242 245 / 60%);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.industry-ai-solution {
+  margin-top: 8px;
+  color: #f7ffff;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  animation: industry-ai-rise .5s both;
+}
+.industry-ai-description {
+  margin-top: 12px;
+  color: rgb(223 242 245 / 75%);
+  line-height: 1.55;
+  animation: industry-ai-rise .5s .08s both;
+}
+.industry-ai-progress {
+  height: 4px;
+  overflow: hidden;
+  margin-top: 22px;
+  border-radius: 99px;
+  background: rgb(223 242 245 / 16%);
+}
+.industry-ai-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: #1fe607;
+  animation: industry-ai-progress 4s linear both;
+}
+.industry-ai-toggle {
+  align-self: flex-start;
+  border: 1px solid rgb(223 242 245 / 18%);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: rgb(223 242 245 / 75%);
+  background: rgb(255 255 255 / 4%);
+  font: inherit;
+  font-size: .8rem;
+  transition: border-color .25s ease, color .25s ease;
+}
+.industry-ai-toggle:hover { border-color: #1fe607; color: #1fe607; }
+@keyframes industry-ai-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes industry-ai-progress { to { transform: scaleX(1); } }
+@media (max-width: 640px) {
+  .industry-ai-hero { gap: 12px; }
+  .industry-ai-chip { padding: 7px 10px; font-size: .7rem; }
+  .industry-ai-spotlight { min-height: 210px; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industry-ai-solution,
+  .industry-ai-description { animation: none; }
+  .industry-ai-progress-fill { display: none; }
+  .industry-ai-chip,
+  .industry-ai-toggle { transition: none; }
+}
+
 /* AI Marketing service hero workflow */
 .ai-marketing-stage {
   position: relative;
@@ -1954,6 +2119,40 @@ h1, h2, h3, h4, .font-display {
 .marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-speed, 40s) linear infinite; }
 .marquee-reverse { animation-direction: reverse; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
+.footer-review-viewport { width: min(100%, 1100px); margin-inline: auto; overflow: hidden; }
+.footer-review-track {
+  display: flex;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-review-set {
+  display: flex;
+  width: 25%;
+  flex: 0 0 25%;
+  align-items: stretch;
+  gap: 1rem;
+}
+.footer-review-card {
+  display: flex;
+  width: calc((min(100vw, 1100px) - 1rem) / 2);
+  flex: none;
+  flex-direction: column;
+  border: 1px solid rgb(223 242 245 / 12%);
+  border-radius: 16px;
+  padding: 0.75rem 0.875rem;
+  background: rgb(255 255 255 / 4%);
+}
+.footer-review-copy {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (max-width: 639px) {
+  .footer-review-status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-review-track { transition: none; }
+}
 .creative-reel-track { display: flex; width: max-content; }
 .creative-reel-set { display: flex; width: max-content; flex: none; gap: 1.25rem; padding-right: 1.25rem; }
 .creative-reel-feature {

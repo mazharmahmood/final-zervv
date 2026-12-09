@@ -36,7 +36,7 @@ const SERVICE_PILLARS = [
   {
     key: "graphic",
     id: "graphic-designing",
-    name: "Graphic Design",
+    name: "Graphic Design & Creative",
     how: ["Branding", "Social Media Design", "Brochures", "Advertising Creatives", "Logo Design"],
     platforms: [
       { name: "Canva" },

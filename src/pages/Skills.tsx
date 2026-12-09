@@ -15,6 +15,9 @@ export default function Skills() {
         >
           Zervv <span className="text-[#9eff00]">Skills</span>
         </h1>
+        <p className="mt-7 text-lg text-aqua/80 sm:text-2xl" data-hero-fade data-delay="0.25">
+          New Enrollments will be opened soon
+        </p>
       </div>
     </main>
   );

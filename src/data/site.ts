@@ -184,8 +184,8 @@ export const CATEGORIES: Category[] = [
   },
   {
     key: "graphic",
-    name: "Graphic Design",
-    short: "Graphic Design",
+    name: "Graphic Design & Creative",
+    short: "Graphic Design & Creative",
     description: "ZERVV creates visuals that look great and work hard: logos, brand identities, social posts, packaging, print and ads that attract attention and drive action.",
     platforms: ["Adobe Photoshop", "Adobe Illustrator", "Affinity", "Figma", "Canva"],
     howTo: [

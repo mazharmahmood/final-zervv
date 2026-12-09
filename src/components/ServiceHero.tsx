@@ -11,10 +11,11 @@ type Props = {
   image: string;
   imageAlt: string;
   platforms: string[];
+  compactDescription?: boolean;
   variant?: "default" | "paid-media";
 };
 
-export function ServiceHero({ category, title, accent, text, image, imageAlt, platforms, variant = "default" }: Props) {
+export function ServiceHero({ category, title, accent, text, image, imageAlt, platforms, compactDescription = false, variant = "default" }: Props) {
   const isPaidMedia = variant === "paid-media";
   const heroRef = useRef<HTMLElement>(null);
 
@@ -74,7 +75,7 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, pl
             {title}
             <span className="mt-1 block text-volt">{accent}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl" data-hero-fade data-delay="0.45">
+          <p className={`${compactDescription ? "mt-4" : "mt-6"} max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl`} data-hero-fade data-delay="0.45">
             {text}
           </p>
           <div className="mt-8 flex flex-wrap gap-3" data-hero-fade data-delay="0.55">

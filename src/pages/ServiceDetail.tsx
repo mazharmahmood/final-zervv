@@ -14,6 +14,8 @@ import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 import { AIMarketingHeroAnimation } from "@/components/AIMarketingHeroAnimation";
 import { AIAutomationHeroAnimation } from "@/components/AIAutomationHeroAnimation";
+import { AIAgentsHeroAnimation } from "@/components/AIAgentsHeroAnimation";
+import { IndustrySpecificAIHeroAnimation } from "@/components/IndustrySpecificAIHeroAnimation";
 import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
 
 type PaidMediaServiceSlug = "lead-generation" | "paid-advertising" | "account-based-marketing";
@@ -834,6 +836,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
   const idx = SERVICES.findIndex((s) => s.slug === service.slug);
   const next = SERVICES[(idx + 1) % SERVICES.length];
   const isLeadGeneration = service.slug === "lead-generation";
+  const isAiAgents = service.slug === "ai-agents";
+  const isIndustrySpecificAI = service.slug === "industry-specific-ai";
   const showChannelSetup = isLeadGeneration || ["account-based-marketing", "paid-advertising"].includes(service.slug);
   const isPaidMediaDetail = ["lead-generation", "account-based-marketing", "paid-advertising", "digital-marketing"].includes(service.slug);
   const timeline = isPaidMediaServiceSlug(service.slug) ? PAID_MEDIA_TIMELINES[service.slug] : null;
@@ -940,16 +944,20 @@ export default function ServiceDetail({ service }: { service: Service }) {
       ) : (
         <PageHero
           eyebrow={cat.name}
-          title={service.name}
-          text={service.tagline}
+          title={isAiAgents || isIndustrySpecificAI ? service.tagline : service.name}
+          text={isAiAgents || isIndustrySpecificAI ? service.description : service.tagline}
           crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
-          image={["ai-marketing", "marketing-automation"].includes(service.slug) ? undefined : service.image}
+          image={["ai-marketing", "marketing-automation", "ai-agents", "industry-specific-ai"].includes(service.slug) ? undefined : service.image}
           visual={
             service.slug === "ai-marketing"
               ? <AIMarketingHeroAnimation />
               : service.slug === "marketing-automation"
                 ? <AIAutomationHeroAnimation />
-                : undefined
+                : isAiAgents
+                  ? <AIAgentsHeroAnimation />
+                  : isIndustrySpecificAI
+                    ? <IndustrySpecificAIHeroAnimation examples={service.pageContent?.industryExamples ?? []} />
+                    : undefined
           }
         >
           <div className="flex flex-wrap gap-3">
@@ -1023,6 +1031,34 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </section>
         </>
+      ) : isIndustrySpecificAI ? null : isAiAgents ? (
+        <>
+          <section className="bg-white py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="ai-agents-why-heading">
+            <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+              <Eyebrow>{service.name}</Eyebrow>
+              <h2 id="ai-agents-why-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                Why it matters
+              </h2>
+              <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">{service.pageContent?.whyItMatters}</p>
+            </div>
+          </section>
+          <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="ai-agents-deliverables-heading">
+            <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+              <Eyebrow>{service.name}</Eyebrow>
+              <h2 id="ai-agents-deliverables-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                {service.pageContent?.deliverablesHeading ?? "What we deliver"}
+              </h2>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2" data-stagger="0.12">
+                {service.pageContent?.deliverables?.map((item) => (
+                  <article key={item.title} className="rounded-[24px] border border-ink/10 bg-white p-6 sm:p-8">
+                    <h3 className="font-display text-xl text-ink">{item.title}</h3>
+                    <p className="mt-3 leading-relaxed text-deep/75">{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
       ) : (
         <section className="bg-white py-24 sm:py-32">
           <div className={`mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:px-10 ${service.slug === "industry-specific-ai" ? "" : "lg:grid-cols-[1.3fr_1fr]"}`}>
@@ -1086,7 +1122,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {service.pageContent?.whyItMatters && (
+      {!isAiAgents && service.pageContent?.whyItMatters && (
         <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             <Eyebrow>{service.name}</Eyebrow>
@@ -1098,7 +1134,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {service.pageContent?.industryExamples && (
+      {service.pageContent?.industryExamples && !isIndustrySpecificAI && (
         <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-examples-heading`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             <h2 id={`${service.slug}-examples-heading`} className="text-3xl leading-tight text-ink sm:text-4xl">
