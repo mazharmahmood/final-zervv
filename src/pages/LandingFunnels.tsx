@@ -5,6 +5,7 @@ import { Link } from "@/lib/router";
 import { categoryPageSlug, serviceBySlug } from "@/data/site";
 import { LANDING_FUNNEL_PROJECTS } from "@/data/LandingFunnelsportfolio";
 import { Button, Eyebrow, SplitText } from "@/components/ui";
+import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 
 const PREVIEW_WIDTH = 1440;
 const PREVIEW_HEIGHT = 3600;
@@ -99,9 +100,6 @@ export default function LandingFunnels() {
           </nav>
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div className="relative z-10 py-4 lg:py-12">
-              <div data-hero-fade data-delay="0.2">
-                <Eyebrow light>Web Design &amp; Development</Eyebrow>
-              </div>
               <h1 className="mt-6 max-w-3xl text-[clamp(2.8rem,5.8vw,5.8rem)] leading-[0.98] tracking-[-0.035em]" data-hero data-delay="0.3">
                 <SplitText text={service.name} />
               </h1>
@@ -130,8 +128,8 @@ export default function LandingFunnels() {
       <section className="bg-white py-20 text-ink sm:py-24 lg:py-28" aria-label="Overview and deliverables">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16 lg:px-10">
           <div>
-            <Eyebrow>Overview</Eyebrow>
-            <p className="mt-8 max-w-4xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">Overview</h2>
+            <p className="mt-4 max-w-4xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
               <SplitText mode="plain" text={service.description} />
             </p>
             <div className="mt-12 flex items-center gap-4" data-fade>
@@ -165,7 +163,6 @@ export default function LandingFunnels() {
       {service.pageContent?.whyItMatters && (
         <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="landing-funnels-why-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <Eyebrow>{service.name}</Eyebrow>
             <h2 id="landing-funnels-why-heading" className="mt-4 font-display text-3xl leading-tight sm:text-4xl">
               Why it matters
             </h2>
@@ -181,7 +178,6 @@ export default function LandingFunnels() {
         <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>Selected work</Eyebrow>
               <h2 id="selected-projects-heading" className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] text-ink">
                 Selected landing pages &amp; sales funnels
               </h2>
@@ -214,6 +210,11 @@ export default function LandingFunnels() {
           </div>
         </div>
       </section>
+
+      <MarketingPlanCTA
+        title={"Get your free\nLanding page *plan.*"}
+        text="Book a free strategy call with a ZERVV specialist. We'll review your campaign goals, offer and customer journey, then map out a landing page or sales funnel built to convert more visitors into leads and sales."
+      />
     </>
   );
 }

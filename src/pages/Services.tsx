@@ -117,7 +117,6 @@ export default function Services() {
                 </div>
                 <div className="grid gap-10 sm:grid-cols-2">
                   <div>
-                    <h3 className="eyebrow text-deep/55">How We Get There</h3>
                     {pillar.key === "automation" ? (
                       <div className="mt-5 rounded-[18px] border border-white/10 bg-deep p-4 text-white">
                         <h4 className="border-b border-white/20 pb-3 font-display text-lg">AI &amp; Automation</h4>

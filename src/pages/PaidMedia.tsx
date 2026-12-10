@@ -14,10 +14,10 @@ import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 
 const CATEGORY = categoryByKey("performance");
-const APPROACH_CARDS: { slug: string; name: string; Icon: LucideIcon }[] = [
-  { slug: "lead-generation", name: "Lead Generation", Icon: Target },
-  { slug: "account-based-marketing", name: "Account-Based Marketing", Icon: Building2 },
-  { slug: "paid-advertising", name: "Performance Marketing", Icon: TrendingUp },
+const APPROACH_CARDS: { slug: string; name: string; Icon: LucideIcon; image: string }[] = [
+  { slug: "lead-generation", name: "Lead Generation", Icon: Target, image: IMG.realEstate },
+  { slug: "account-based-marketing", name: "Account-Based Marketing", Icon: Building2, image: IMG.meeting },
+  { slug: "paid-advertising", name: "Performance Marketing", Icon: TrendingUp, image: IMG.analytics },
 ];
 
 const STRATEGY_COMPARISON = [
@@ -36,10 +36,11 @@ const PAID_MEDIA_SHOWCASE_ITEMS: CreativeShowcaseItem[] = [
   },
   {
     type: "image",
-    src: "/paid-media/start2finish-ownership.webp",
-    label: "1:1 · Static",
-    alt: "Start 2 Finish childcare business ownership campaign",
+    src: "/paid-media/start2finish-foundation-friday.webp",
+    label: "Display · 250x250",
+    alt: "Start 2 Finish Foundation Friday campaign",
     stackGroup: "left-stack",
+    shape: "stackNarrow",
   },
   {
     type: "image",
@@ -96,7 +97,7 @@ export default function PaidMedia() {
         layout="agency"
       />
 
-      <PaidMediaTrustSection />
+      <PaidMediaTrustSection logoDisplay="image-marquee" trustCopy="zervv" />
 
       <section className="overflow-hidden border-y border-ink/10 bg-volt py-5">
         <div className="marquee" aria-label="Paid media platforms">
@@ -126,20 +127,31 @@ export default function PaidMedia() {
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-            {APPROACH_CARDS.map(({ slug, name, Icon }, index) => (
+            {APPROACH_CARDS.map(({ slug, name, Icon, image }, index) => (
               <Link
                 key={slug}
                 to={`/services/${slug}`}
-                className="paid-approach-card group relative isolate flex min-h-[340px] flex-col overflow-hidden bg-ink p-7 text-white transition-[transform,box-shadow,background-color,color] duration-500 hover:-translate-y-2 hover:bg-white hover:text-ink hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:bg-white focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-volt sm:p-8"
+                className="paid-approach-card group relative isolate flex min-h-[340px] flex-col overflow-hidden bg-ink p-7 text-white transition-[transform,box-shadow,color] duration-500 hover:-translate-y-2 hover:text-ink hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-volt sm:p-8"
                 aria-label={`Explore approach: ${name}`}
               >
-                <span className="absolute right-8 top-8 font-label text-xs text-aqua/50 transition-colors duration-500 group-hover:text-deep/60 group-focus-visible:text-deep/60">
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50 transition-[opacity,transform] duration-700 group-hover:scale-105 group-hover:opacity-0 group-focus-visible:opacity-0"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-deep/75 transition-colors duration-500 group-hover:bg-white group-focus-visible:bg-white"
+                />
+                <span className="absolute right-8 top-8 z-10 font-label text-xs text-aqua/70 transition-colors duration-500 group-hover:text-deep/60 group-focus-visible:text-deep/60">
                   0{index + 1}
                 </span>
-                <span className="grid h-20 w-20 place-items-center text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:text-ink group-focus-visible:rotate-[-8deg] group-focus-visible:text-ink">
+                <span className="relative z-10 grid h-20 w-20 place-items-center text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:text-ink group-focus-visible:rotate-[-8deg] group-focus-visible:text-ink">
                   <Icon size={64} strokeWidth={1.5} />
                 </span>
-                <div className="mt-auto pt-12">
+                <div className="relative z-10 mt-auto pt-12">
                   <h3 className="text-2xl leading-tight text-white transition-colors duration-500 group-hover:text-ink group-focus-visible:text-ink">
                     {name}
                   </h3>

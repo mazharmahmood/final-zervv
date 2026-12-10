@@ -3,7 +3,7 @@ import { Button } from "@/components/ui";
 
 export function PaidMediaConsultationCTA() {
   return (
-    <section className="relative bg-mint px-4 py-8 sm:px-6 sm:py-12 lg:px-8" aria-labelledby="paid-media-consultation-title">
+    <section className="relative bg-aqua px-4 py-8 sm:px-6 sm:py-12 lg:px-8" aria-labelledby="paid-media-consultation-title">
       <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[22px] bg-ink px-5 py-16 text-center text-white shadow-[0_24px_70px_-35px_rgba(9,34,40,0.75)] sm:rounded-[28px] sm:px-8 sm:py-20 lg:min-h-[420px] lg:py-24">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -left-[8%] -top-[34%] h-[150%] w-[16%] -rotate-[18deg] bg-deep/90" />

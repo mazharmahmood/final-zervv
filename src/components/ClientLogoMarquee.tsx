@@ -59,15 +59,83 @@ export function ClientLogoMarquee() {
   );
 }
 
-export function PaidMediaTrustSection() {
+const CLIENT_NAMES = [
+  { name: "PTC", className: "font-sans text-[2rem] font-semibold tracking-[-0.06em]" },
+  { name: "SOLARWINDS", className: "font-sans text-[1.25rem] font-medium tracking-[0.08em]" },
+  { name: "LexisNexis", className: "font-sans text-[1.75rem] font-medium tracking-[-0.05em]" },
+  { name: "BLUEBEAM", className: "font-sans text-[1.45rem] font-bold tracking-[-0.04em]" },
+  { name: "N-ABLE", className: "font-sans text-[1.8rem] font-bold tracking-[0.02em]" },
+  { name: "B BRAUN", className: "font-serif text-[1.55rem] font-bold tracking-[-0.04em]" },
+  { name: "SAFEGUARD GLOBAL", className: "font-sans text-[1.15rem] font-bold leading-[0.9]" },
+  { name: "WEGLOT", className: "font-sans text-[1.7rem] font-bold tracking-[0.04em]" },
+  { name: "aras", className: "font-sans text-[1.8rem] font-medium tracking-[0.02em]" },
+  { name: "Nayax", className: "font-sans text-[1.9rem] font-bold" },
+  { name: "klarx", className: "font-sans text-[1.9rem] font-bold tracking-[-0.04em]" },
+  { name: "melos", className: "font-serif text-[1.8rem] font-semibold italic" },
+];
+
+export function ClientNameMarquee() {
+  return (
+    <div className="client-logo-marquee mt-14 lg:mt-20" aria-label="Client brand logos moving from left to right">
+      <div className="client-logo-track">
+        {[false, true].map((duplicate) => (
+          <div
+            key={String(duplicate)}
+            className="client-logo-group grid w-[1680px] shrink-0 grid-cols-6 items-center gap-y-10 px-4 sm:w-[2016px] lg:w-[2200px] lg:gap-y-12"
+            role="list"
+            aria-label={duplicate ? undefined : "Client brands"}
+            aria-hidden={duplicate || undefined}
+          >
+            {CLIENT_NAMES.map((logo) => (
+              <div key={`${logo.name}-${String(duplicate)}`} className="flex h-16 items-center justify-center px-4 text-[#777b7b]" role="listitem">
+                <span className={logo.className}>{logo.name}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type LogoDisplay = "names-marquee" | "static-grid" | "image-marquee";
+
+export function PaidMediaTrustSection({
+  logoDisplay = "names-marquee",
+  trustCopy = "mediacharge",
+}: {
+  logoDisplay?: LogoDisplay;
+  trustCopy?: "mediacharge" | "zervv";
+}) {
   return (
     <section className="bg-white py-16 text-ink sm:py-20 lg:py-24" aria-label="Trusted by industry leaders">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <h2 className="max-w-[1360px] font-sans text-[clamp(2.2rem,4vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.035em] text-black">
-          20+ industry leaders, high-growth startups, and publicly listed{" "}
-          <span className="text-black/25">companies trust Zervv.</span>
+          {trustCopy === "zervv" ? (
+            <>
+              20+ industry leaders, high-growth startups, and publicly listed{" "}
+              <span className="text-black/25">companies trust Zervv.</span>
+            </>
+          ) : (
+            <>
+              50+ industry leaders, high-growth startups, and publicly listed{" "}
+              <span className="text-black/25">companies trust Mediacharge.</span>
+            </>
+          )}
         </h2>
-        <ClientLogoMarquee />
+        {logoDisplay === "static-grid" ? (
+          <div className="mt-14 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:mt-20 lg:grid-cols-6 lg:gap-x-10" role="list" aria-label="Client brands">
+            {CLIENT_LOGOS.map((logo) => (
+              <div key={logo.name} className="flex h-20 items-center justify-center" role="listitem">
+                <img src={logo.src} alt={logo.name} className="max-h-[68px] max-w-[190px] object-contain" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        ) : logoDisplay === "image-marquee" ? (
+          <ClientLogoMarquee />
+        ) : (
+          <ClientNameMarquee />
+        )}
       </div>
     </section>
   );

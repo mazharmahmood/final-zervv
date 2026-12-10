@@ -78,7 +78,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
       {/* Overview */}
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[220px_1fr] lg:px-10">
-          <Eyebrow>Overview</Eyebrow>
+          <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">Overview</h2>
           <p className="font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.4rem]" data-scrub-text>
             <SplitText mode="plain" text={d.overview} />
           </p>

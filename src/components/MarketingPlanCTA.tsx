@@ -1,5 +1,5 @@
 import type { CSSProperties, PointerEvent } from "react";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button } from "@/components/ui";
 
 const PLAN_OUTCOMES = [
   {
@@ -104,8 +104,7 @@ export function MarketingPlanCTA({ title, text }: MarketingPlanCTAProps) {
       <div className="relative mx-auto grid w-full max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-10 lg:px-10">
         <div className="relative z-10">
           <div data-fade>
-            <Eyebrow light>Complimentary performance marketing roadmap</Eyebrow>
-            <h2 className="mt-4 max-w-2xl text-[clamp(2.25rem,4vw,4.25rem)] leading-[0.98]">
+            <h2 className="max-w-2xl font-display text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
               {title ? (
                 <CustomTitle title={title} />
               ) : (
@@ -115,7 +114,7 @@ export function MarketingPlanCTA({ title, text }: MarketingPlanCTAProps) {
                 </>
               )}
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-aqua/75 sm:text-lg">
+            <p className="mt-4 max-w-lg text-sm leading-[1.65] text-aqua/75 sm:text-base">
               {text ?? "In one call, a senior strategist looks at your targets and comes back with a plan you can use, whether you work with us or not."}
             </p>
           </div>

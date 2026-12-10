@@ -20,7 +20,7 @@ import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 
 type PaidMediaServiceSlug = "lead-generation" | "paid-advertising" | "account-based-marketing";
 type TimelinePhase = { period: string; title: string; description: string };
-type PaidMediaTimeline = { intro: string; phases: TimelinePhase[]; timeCommitment: string };
+type PaidMediaTimeline = { intro: string; phases: TimelinePhase[]; timeCommitment?: string };
 
 const PAID_MEDIA_TIMELINES: Record<PaidMediaServiceSlug, PaidMediaTimeline> = {
   "lead-generation": {
@@ -31,7 +31,6 @@ const PAID_MEDIA_TIMELINES: Record<PaidMediaServiceSlug, PaidMediaTimeline> = {
       { period: "Month 2", title: "Qualify & learn", description: "Scores calibrated against sales feedback, values back to the platforms, creative testing weekly." },
       { period: "Month 3+", title: "Scale", description: "Budget to the winning platforms and markets, new offers, monthly revenue review." },
     ],
-    timeCommitment: "Your time: one workshop with sales, weekly 30-minute reviews, and a CRM owner on your side.",
   },
   "paid-advertising": {
     intro: "Build a performance marketing program that launches with clear targets and improves through real campaign data.",
@@ -51,7 +50,6 @@ const PAID_MEDIA_TIMELINES: Record<PaidMediaServiceSlug, PaidMediaTimeline> = {
       { period: "Month 2", title: "Engage & learn", description: "Activate the first account plays, review engagement with sales and refine messaging." },
       { period: "Month 3+", title: "Expand", description: "Scale the approaches working best and develop the next account cohort together." },
     ],
-    timeCommitment: "Your time: one alignment workshop, weekly sales feedback, and a shared account owner.",
   },
 };
 
@@ -62,6 +60,20 @@ const LEAD_CHANNELS = [
   { name: "ChatGPT Ads", title: "ChatGPT Ads.", subtitle: "Be the answer, not the ad." },
 ];
 const LEAD_CHANNEL_ROTATION_MS = 4500;
+const MARKETING_PLAN_CTA_SLUGS = new Set([
+  "graphic-design-branding",
+  "social-media-design",
+  "brochures",
+  "advertising-creatives",
+  "logo-design",
+  "video-editing",
+]);
+const AI_PAGES_WITH_SHARED_CTA = new Set([
+  "ai-marketing",
+  "marketing-automation",
+  "ai-agents",
+  "industry-specific-ai",
+]);
 
 function isPaidMediaServiceSlug(slug: string): slug is PaidMediaServiceSlug {
   return slug in PAID_MEDIA_TIMELINES;
@@ -814,19 +826,15 @@ export default function ServiceDetail({ service }: { service: Service }) {
   const cat = categoryByKey(service.category);
   const Icon = SERVICE_ICONS[service.slug];
   const [activeLeadChannel, setActiveLeadChannel] = useState(0);
-  const [leadChannelPaused, setLeadChannelPaused] = useState(false);
-  const leadChannelPausedRef = useRef(false);
+  const [leadChannelAutoRotate, setLeadChannelAutoRotate] = useState(true);
   const leadChannelTimeoutRef = useRef<number | null>(null);
-  const pauseLeadChannelRotation = (manual = false) => {
-    if (manual) leadChannelPausedRef.current = true;
+  const selectLeadChannel = (index: number) => {
     if (leadChannelTimeoutRef.current !== null) {
       window.clearTimeout(leadChannelTimeoutRef.current);
       leadChannelTimeoutRef.current = null;
     }
-    setLeadChannelPaused(true);
-  };
-  const resumeLeadChannelRotation = () => {
-    if (!leadChannelPausedRef.current) setLeadChannelPaused(false);
+    setActiveLeadChannel(index);
+    setLeadChannelAutoRotate(false);
   };
   useSeo(`${service.name} Services`, `${service.tagline} ${service.description}`);
 
@@ -836,6 +844,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
   const idx = SERVICES.findIndex((s) => s.slug === service.slug);
   const next = SERVICES[(idx + 1) % SERVICES.length];
   const isLeadGeneration = service.slug === "lead-generation";
+  const isPaidMediaTrustBrandPage = ["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug);
   const isAiAgents = service.slug === "ai-agents";
   const isIndustrySpecificAI = service.slug === "industry-specific-ai";
   const showChannelSetup = isLeadGeneration || ["account-based-marketing", "paid-advertising"].includes(service.slug);
@@ -843,10 +852,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
   const timeline = isPaidMediaServiceSlug(service.slug) ? PAID_MEDIA_TIMELINES[service.slug] : null;
 
   useEffect(() => {
-    if (!showChannelSetup || leadChannelPaused || leadChannelPausedRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!showChannelSetup || !leadChannelAutoRotate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timeout = window.setTimeout(() => {
-      if (leadChannelPausedRef.current) return;
+      leadChannelTimeoutRef.current = null;
       setActiveLeadChannel((current) => (current + 1) % LEAD_CHANNELS.length);
     }, LEAD_CHANNEL_ROTATION_MS);
     leadChannelTimeoutRef.current = timeout;
@@ -855,7 +864,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       window.clearTimeout(timeout);
       if (leadChannelTimeoutRef.current === timeout) leadChannelTimeoutRef.current = null;
     };
-  }, [activeLeadChannel, leadChannelPaused, showChannelSetup]);
+  }, [activeLeadChannel, leadChannelAutoRotate, showChannelSetup]);
 
   const serviceFit = isLeadGeneration
     ? {
@@ -948,7 +957,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       ) : (
         <PageHero
-          eyebrow={cat.name}
+          eyebrow={cat.key === "creative" ? "" : cat.name}
           title={isAiAgents || isIndustrySpecificAI ? service.tagline : service.name}
           text={isAiAgents || isIndustrySpecificAI ? service.description : service.tagline}
           crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
@@ -972,15 +981,20 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </PageHero>
       )}
 
-      {isPaidMediaDetail && <PaidMediaTrustSection />}
+      {isPaidMediaDetail && (
+        <PaidMediaTrustSection
+          logoDisplay={isPaidMediaTrustBrandPage ? "image-marquee" : "names-marquee"}
+          trustCopy={isPaidMediaTrustBrandPage ? "zervv" : "mediacharge"}
+        />
+      )}
 
       {/* Overview */}
       {isLeadGeneration || cat.key === "creative" || cat.key === "graphic" ? (
         <>
           <section className="bg-white py-20 text-left text-ink sm:py-24 lg:py-28">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-              <Eyebrow>Overview</Eyebrow>
-              <p className="mt-8 max-w-5xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">Overview</h2>
+              <p className="mt-4 max-w-5xl font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.25] tracking-[-0.025em] text-ink" data-scrub-text>
                 <SplitText mode="plain" text={service.description} />
               </p>
               <div className="mt-12 flex items-center gap-4" data-fade>
@@ -994,10 +1008,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
           <section className="bg-mint py-20 text-left text-ink sm:py-24 lg:py-28">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-              <p className="eyebrow text-[0.62rem] text-deep/60">
+              <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">
                 {service.pageContent?.deliverablesHeading ?? "What's included"}
-              </p>
-              <ul className="mt-8 grid gap-x-10 md:grid-cols-2" data-stagger>
+              </h2>
+              <ul className="mt-6 grid gap-x-10 md:grid-cols-2" data-stagger>
                 {service.pageContent?.deliverables
                   ? service.pageContent.deliverables.map((item, i) => (
                       <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-5">
@@ -1037,7 +1051,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="ai-agents-deliverables-heading">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
               <Eyebrow>{service.name}</Eyebrow>
-              <h2 id="ai-agents-deliverables-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              <h2 id="ai-agents-deliverables-heading" className="mt-4 font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">
                 {service.pageContent?.deliverablesHeading ?? "What we deliver"}
               </h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-2" data-stagger="0.12">
@@ -1055,8 +1069,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
         <section className="bg-white py-24 sm:py-32">
           <div className={`mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:px-10 ${service.slug === "industry-specific-ai" ? "" : "lg:grid-cols-[1.3fr_1fr]"}`}>
             <div>
-              <Eyebrow>Overview</Eyebrow>
-              <p className="mt-8 font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">Overview</h2>
+              <p className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.25] tracking-[-0.025em] text-ink" data-scrub-text>
                 <SplitText mode="plain" text={service.description} />
               </p>
               <div className="mt-12 flex items-center gap-4" data-fade>
@@ -1067,10 +1081,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </div>
             </div>
             {service.slug !== "industry-specific-ai" && <div className="relative overflow-hidden rounded-[32px] bg-mint p-8 sm:p-10" data-fade>
-              <p className="eyebrow text-[0.62rem] text-deep/60">
+              <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">
                 {service.pageContent?.deliverablesHeading ?? "What's included"}
-              </p>
-              <ul className="mt-8 space-y-1" data-stagger>
+              </h2>
+              <ul className="mt-6 space-y-1" data-stagger>
                 {service.pageContent?.deliverables
                   ? service.pageContent.deliverables.map((item, i) => (
                       <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-4 last:border-0">
@@ -1099,11 +1113,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
       )}
 
       {cat.key === "creative" && (
-        <section className="bg-white pb-16 text-ink sm:pb-20" aria-labelledby="website-strategy-heading">
+        <section className="bg-white pb-10 text-ink sm:pb-12" aria-labelledby="website-strategy-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="border-t border-ink/10 pt-10 sm:pt-12">
-              <Eyebrow>Website strategy</Eyebrow>
-              <h2 id="website-strategy-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              <h2 id="website-strategy-heading" className="font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Why your website matters
               </h2>
               <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
@@ -1117,7 +1130,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {!isAiAgents && service.pageContent?.whyItMatters && (
         <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <Eyebrow>{service.name}</Eyebrow>
+            {!["ecommerce-store", "ui-ux-design"].includes(service.slug) && <Eyebrow>{service.name}</Eyebrow>}
             <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
               Why it matters
             </h2>
@@ -1204,8 +1217,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-10 text-left">
               <div data-fade>
-                <Eyebrow>Selected UI/UX projects</Eyebrow>
-                <h2 id="ui-ux-showcase-heading" className="mt-4 text-3xl sm:text-4xl">
+                <h2 id="ui-ux-showcase-heading" className="text-3xl sm:text-4xl">
                   Designed for every screen.
                 </h2>
               </div>
@@ -1374,7 +1386,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         <section className="bg-white py-20 text-ink sm:py-28">
           <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10">
             <div>
-              <h2 className="max-w-2xl font-sans text-[clamp(2.35rem,4.2vw,4.5rem)] font-normal leading-[1.08] tracking-[-0.035em]">
+              <h2 className="max-w-2xl font-sans text-[clamp(2.25rem,4vw,4rem)] font-light leading-[1.08] tracking-[-0.04em]">
                 {isLeadGeneration
                   ? "Leads are easy. Qualified leads, every month, are the business."
                   : service.slug === "account-based-marketing"
@@ -1383,7 +1395,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
                       ? "Make every marketing channel work toward measurable growth."
                       : "Turn paid campaigns into measurable growth and qualified sales calls."}
               </h2>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-deep/75 sm:text-xl">
+              <p className="mt-7 max-w-2xl font-sans text-base leading-[1.7] text-deep/75 sm:text-lg">
                 {isLeadGeneration
                   ? "Anyone can fill a form. We build the engine that fills your calendar: capture across search, social and AI, qualify with AI the second a lead arrives, convert with pages built for the click, and hand sales only what they want to call."
                   : service.description}
@@ -1427,7 +1439,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {timeline ? (
         <section className="overflow-hidden bg-white py-20 text-ink sm:py-28">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <Eyebrow>How we get there</Eyebrow>
             <h2 className="mt-5 text-[2rem] leading-[1.1] sm:text-5xl" data-split>
               <SplitText text="Your first 90 days with us" />
             </h2>
@@ -1449,14 +1460,18 @@ export default function ServiceDetail({ service }: { service: Service }) {
                 </article>
               ))}
             </div>
-            <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-deep/65 sm:text-base">{timeline.timeCommitment}</p>
+            {timeline.timeCommitment && (
+              <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-deep/65 sm:text-base">
+                {timeline.timeCommitment}
+              </p>
+            )}
           </div>
         </section>
       ) : (
         <section className="relative overflow-hidden bg-deep py-24 text-white sm:py-32">
           <div className="grid-lines absolute inset-0" />
           <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <SectionHeading light eyebrow="How we deliver" title={`Your path to *results.*`} />
+            <SectionHeading light title={`Your path to *results.*`} />
             <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
               {PROCESS.map((p) => (
                 <div key={p.n} className="group rounded-[28px] border border-white/10 bg-ink/40 p-8 transition-colors duration-500 hover:border-volt/50 hover:bg-ink">
@@ -1484,9 +1499,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
             <div className="lead-channel-panel mt-12 grid min-h-[560px] overflow-hidden rounded-[24px] bg-ink text-white lg:mt-14 lg:grid-cols-[0.34fr_0.66fr]">
               <aside
                 className="border-b border-white/10 px-6 py-10 sm:px-10 lg:border-b-0 lg:border-r lg:px-12"
-                onPointerEnter={pauseLeadChannelRotation}
-                onPointerLeave={resumeLeadChannelRotation}
-                onFocusCapture={() => pauseLeadChannelRotation(true)}
               >
                 <p className="text-sm font-medium uppercase tracking-[0.08em] text-white">Channels</p>
                 <div className="mt-8 grid gap-3">
@@ -1494,13 +1506,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
                     <button
                       key={channel.name}
                       type="button"
-                      onClick={() => {
-                        setActiveLeadChannel(index);
-                        pauseLeadChannelRotation(true);
-                      }}
+                      onClick={() => selectLeadChannel(index)}
                       data-animating={activeLeadChannel === index}
-                      data-paused={leadChannelPaused}
-                      className={`lead-channel-option relative isolate overflow-hidden rounded-full border px-5 py-4 text-sm transition-all duration-500 sm:text-base ${
+                      data-paused={!leadChannelAutoRotate}
+                      className={`lead-channel-option relative isolate overflow-hidden rounded-full border px-5 py-4 font-sans text-base font-medium leading-tight tracking-[-0.015em] transition-all duration-500 sm:text-lg ${
                         activeLeadChannel === index
                           ? "border-white/35 bg-white/10 text-white shadow-[inset_0_0_24px_rgba(31,230,7,0.08)]"
                           : "border-white/10 text-white/55 hover:border-white/25 hover:text-white"
@@ -1522,10 +1531,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
                   }}
                 />
                 <div className="relative z-10 max-w-2xl pb-56 sm:pb-60">
-                  <h3 className="text-[clamp(2.5rem,3.8vw,3.5rem)] leading-[1.04] tracking-[-0.04em]">
+                  <h3 className="max-w-xl text-[clamp(2.5rem,4vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
                     {LEAD_CHANNELS[activeLeadChannel].title}
                   </h3>
-                  <p className="mt-1 max-w-xl text-[clamp(2.25rem,3.6vw,3.4rem)] leading-[1.08] tracking-[-0.04em] text-white/45">
+                  <p className="mt-3 max-w-xl text-[clamp(1.15rem,2vw,1.8rem)] leading-[1.4] tracking-[-0.02em] text-white/55">
                     {LEAD_CHANNELS[activeLeadChannel].subtitle}
                   </p>
                   <Button
@@ -1608,7 +1617,12 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </>
       )}
 
-      {cat.key !== "creative" && cat.key !== "graphic" && <MarketingPlanCTA />}
+      {service.slug === "ecommerce-store" ? (
+        <MarketingPlanCTA
+          title={"Get your free\nE-commerce *plan.*"}
+          text="Book a free strategy call with a ZERVV specialist. We'll review your products, store and checkout journey, then give you a practical plan to improve conversions and grow sales."
+        />
+      ) : ((cat.key !== "creative" && cat.key !== "graphic") || MARKETING_PLAN_CTA_SLUGS.has(service.slug)) && !AI_PAGES_WITH_SHARED_CTA.has(service.slug) && <MarketingPlanCTA />}
       {cat.key !== "creative" && cat.key !== "graphic" && !["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
     </div>
   );

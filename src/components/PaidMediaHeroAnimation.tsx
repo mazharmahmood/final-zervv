@@ -1,48 +1,80 @@
+import type { CSSProperties } from "react";
 import { LOGO } from "@/components/Logo";
 import "./PaidMediaHeroAnimation.css";
 
+const PLATFORMS = ["Google Ads", "Meta Ads", "LinkedIn Ads", "TikTok Ads", "ChatGPT Ads"];
+
+function PlatformMark({ platform }: { platform: string }) {
+  if (platform === "Google Ads") {
+    return <span className="paid-media-platform-letter" aria-hidden="true">G</span>;
+  }
+  if (platform === "Meta Ads") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.5 15.7c1.7-5.8 4-9.2 6.1-9.2 2.4 0 4.5 10.9 6.9 10.9 1.8 0 3-2.6 4-5.4" />
+        <path d="M3.5 15.7c1.1 1.4 2.1 2.1 3.2 2.1 2.4 0 4.5-10.9 6.9-10.9 2.1 0 4.4 3.4 6.1 9.2" />
+      </svg>
+    );
+  }
+  if (platform === "LinkedIn Ads") {
+    return <span className="paid-media-platform-linkedin" aria-hidden="true">in</span>;
+  }
+  if (platform === "TikTok Ads") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 4v10.6a4.1 4.1 0 1 1-3.1-4" />
+        <path d="M14 4c.5 2.5 2.2 4.1 5 4.4" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 2.8 7.1 4.1v8.2L12 19.2l-7.1-4.1V6.9z" />
+      <path d="m12 2.8 7.1 4.1v8.2L12 19.2l-7.1-4.1V6.9z" transform="rotate(60 12 12)" />
+      <path d="m12 2.8 7.1 4.1v8.2L12 19.2l-7.1-4.1V6.9z" transform="rotate(120 12 12)" />
+    </svg>
+  );
+}
+
 export function PaidMediaHeroAnimation() {
   return (
-    <svg
-      className="paid-media-hero-viz"
-      viewBox="0 0 520 440"
+    <div
+      className="paid-media-hero-stage"
       role="img"
-      aria-labelledby="paid-media-hero-viz-title paid-media-hero-viz-description"
+      aria-label={`Paid media ecosystem connecting ${PLATFORMS.join(", ")} with ZERVV for measurable growth.`}
     >
-      <title id="paid-media-hero-viz-title">Paid media growth system</title>
-      <desc id="paid-media-hero-viz-description">
-        Seven ad platforms feed into one team, followed by a rising measurable growth line.
-      </desc>
-      <g className="paid-media-hero-viz-paths" aria-hidden="true">
-        <path d="M62 40 C170 40 170 220 260 220" />
-        <path d="M62 100 C170 100 170 220 260 220" />
-        <path d="M62 160 C170 160 170 220 260 220" />
-        <path d="M62 220 L260 220" />
-        <path d="M62 280 C170 280 170 220 260 220" />
-        <path d="M62 340 C170 340 170 220 260 220" />
-        <path d="M62 400 C170 400 170 220 260 220" />
-      </g>
-      <g className="paid-media-hero-viz-nodes" aria-hidden="true">
-        <circle cx="46" cy="40" r="16" />
-        <circle cx="46" cy="100" r="16" />
-        <circle cx="46" cy="160" r="16" />
-        <circle cx="46" cy="220" r="16" />
-        <circle cx="46" cy="280" r="16" />
-        <circle cx="46" cy="340" r="16" />
-        <circle cx="46" cy="400" r="16" />
-      </g>
-      <circle className="paid-media-hero-viz-ring" cx="278" cy="220" r="44" aria-hidden="true" />
-      <circle className="paid-media-hero-viz-hub" cx="278" cy="220" r="44" aria-hidden="true" />
-      <image href={LOGO.full} x="238" y="211.75" width="80" height="16.5" aria-hidden="true" />
-      <polyline className="paid-media-hero-viz-growth" points="326,220 370,196 405,208 450,140 500,60" aria-hidden="true" />
-      <circle className="paid-media-hero-viz-end-ring" cx="500" cy="60" r="7" aria-hidden="true" />
-      <circle className="paid-media-hero-viz-end" cx="500" cy="60" r="7" aria-hidden="true" />
-      <text className="paid-media-hero-viz-end-label" x="500" y="92" textAnchor="end">
-        Measurable growth
-      </text>
-      <text className="paid-media-hero-viz-caption" x="46" y="428" textAnchor="middle">
-        7 platforms
-      </text>
-    </svg>
+      <div className="paid-media-hero-orbit-ring" aria-hidden="true" />
+      <div className="paid-media-hero-orbit-ring paid-media-hero-orbit-ring--inner" aria-hidden="true" />
+
+      <div className="paid-media-hero-orbit" aria-hidden="true">
+        {PLATFORMS.map((platform, index) => {
+          const angle = `${index * 72}deg`;
+          return (
+            <div
+              className="paid-media-hero-arm"
+              key={platform}
+              style={{ "--orbit-angle": angle } as CSSProperties}
+            >
+              <div className="paid-media-hero-tile">
+                <div className="paid-media-hero-face">
+                  <PlatformMark platform={platform} />
+                  <span className="paid-media-hero-label">{platform}</span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="paid-media-hero-core" aria-hidden="true">
+        <img src={LOGO.full} alt="" />
+        <span>Measurable growth</span>
+      </div>
+
+      <div className="paid-media-hero-note" aria-hidden="true">
+        <strong>Creatives that create demand</strong>
+        <span>Ideas and campaigns built to earn attention and move your brand forward.</span>
+      </div>
+    </div>
   );
 }

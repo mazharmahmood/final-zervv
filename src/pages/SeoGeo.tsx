@@ -169,7 +169,6 @@ export default function SeoGeo() {
 
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <Eyebrow>How we get there</Eyebrow>
           <h2 className="mt-5 max-w-4xl text-[2rem] leading-[1.1] sm:text-5xl" data-split>
             Your first 90 days with us
           </h2>

@@ -7,6 +7,9 @@ import { Eyebrow } from "@/components/ui";
 import { Link } from "@/lib/router";
 import { useSeo } from "@/lib/seo";
 import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
+import { WebDesignHeroAnimation } from "@/components/WebDesignHeroAnimation";
+import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
+import { GraphicDesignHomepage } from "@/components/GraphicDesignHomepage";
 
 const HERO_CONTENT: Record<Category["key"], { title: string; accent: string; imageAlt: string }> = {
   performance: {
@@ -51,7 +54,9 @@ export default function ServiceCategory({ category }: { category: Category }) {
 
   return (
     <>
-      {category.key === "automation" ? (
+      {category.key === "graphic" ? (
+        <GraphicDesignHomepage category={category} />
+      ) : category.key === "automation" ? (
         <AutomationHero description={category.description} />
       ) : (
         <ServiceHero
@@ -61,32 +66,22 @@ export default function ServiceCategory({ category }: { category: Category }) {
           text={category.description}
           image={category.image}
           imageAlt={hero.imageAlt}
+          visual={category.key === "creative" ? <WebDesignHeroAnimation /> : undefined}
           platforms={category.key === "creative" ? ["GoHighLevel"] : category.platforms}
+          showMeta={category.key !== "creative" && category.key !== "graphic"}
           compactDescription={category.key === "creative"}
         />
       )}
 
       {category.key === "performance" && <PaidMediaTrustSection />}
 
-      {category.key === "graphic" && (
-        <section className="bg-white pb-20 pt-20 text-ink sm:pb-28 sm:pt-24" aria-labelledby="graphic-design-strategy-heading">
-          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-            <Eyebrow>{category.whyEyebrow ?? "Graphic design strategy"}</Eyebrow>
-            <h2 id="graphic-design-strategy-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
-              {category.whyHeading ?? "Why graphic design matters"}
-            </h2>
-            <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">{category.why}</p>
-          </div>
-        </section>
-      )}
-
-      {category.why && category.offerings && category.toolsNote && (
+      {category.key !== "graphic" && category.why && category.offerings && category.toolsNote && (
         <section className="bg-white pb-20 sm:pb-28" aria-label={`${category.name} overview and approach`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             {category.key !== "graphic" && (
               <section aria-labelledby={`${category.key}-perspective-heading`} className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
-                <Eyebrow>{category.whyEyebrow ?? "Industry perspective"}</Eyebrow>
-                <h2 id={`${category.key}-perspective-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                {category.key !== "creative" && <Eyebrow>{category.whyEyebrow ?? "Industry perspective"}</Eyebrow>}
+                <h2 id={`${category.key}-perspective-heading`} className={`${category.key === "creative" ? "mt-0" : "mt-4"} font-display text-3xl leading-tight text-ink sm:text-4xl`}>
                   {category.whyHeading ?? "Why design matters"}
                 </h2>
                 <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{category.why}</p>
@@ -94,8 +89,8 @@ export default function ServiceCategory({ category }: { category: Category }) {
             )}
 
             <section aria-labelledby={`${category.key}-approach-heading`} className="pt-10 sm:pt-12">
-              <Eyebrow>Our approach</Eyebrow>
-              <h2 id={`${category.key}-approach-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              {category.key !== "creative" && category.key !== "graphic" && <Eyebrow>Our approach</Eyebrow>}
+              <h2 id={`${category.key}-approach-heading`} className={`${category.key === "creative" ? "mt-0" : "mt-4"} font-display text-3xl leading-tight text-ink sm:text-4xl`}>
                 {category.approachHeading ?? "How we get there"}
               </h2>
               <ul className="mt-5 space-y-3">
@@ -252,6 +247,12 @@ export default function ServiceCategory({ category }: { category: Category }) {
         </section>
       )}
 
+      {category.key === "automation" ? (
+        <MarketingPlanCTA
+          title={"Get your free\nAI & Automation *plan.*"}
+          text="Book a free strategy call with a ZERVV specialist. We'll review your current tools and workflows, then give you a practical AI and automation plan you can act on, whether you work with us or not."
+        />
+      ) : (category.key === "creative" || category.key === "graphic") && <MarketingPlanCTA />}
       {category.key !== "creative" && category.key !== "graphic" && category.key !== "automation" && <CTASection />}
     </>
   );

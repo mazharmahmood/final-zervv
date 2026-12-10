@@ -1,5 +1,7 @@
 import { PHOTO_ARBAZ, PHOTO_AWAIS, PHOTO_USAMA } from "@/assets/team/photos";
 import { FITFOODIE_BOARD, FITFOODIE_PACK } from "@/assets/Projects/images";
+import srRentalsSocialMedia from "@/assets/graphic-design/08-sr-rentals-social-media.webp";
+import greenhouseSocialGrid from "@/assets/graphic-design/02-greenhouse-creative-social-grid.webp";
 
 export { FITFOODIE_BOARD, FITFOODIE_PACK };
 
@@ -130,7 +132,6 @@ export const CATEGORIES: Category[] = [
       { name: "E-commerce Stores", slug: "ecommerce-store" },
     ],
     image: IMG.webDesign,
-    whyEyebrow: "Website strategy",
     whyHeading: "Why your website matters",
     why: "Your website is often the first conversation a customer has with your brand, and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.",
     approachHeading: "How we get there",
@@ -194,6 +195,7 @@ export const CATEGORIES: Category[] = [
       { name: "Brochures", slug: "brochures" },
       { name: "Advertising Creatives", slug: "advertising-creatives" },
       { name: "Logo Design", slug: "logo-design" },
+      { name: "Video Editing", slug: "video-editing" },
     ],
     image: IMG.branding,
     why: "People judge a brand in seconds, and most of that judgement is visual. Inconsistent colours, low-quality graphics or a dated logo make even a great business look untrustworthy. Strong, consistent design builds recognition, signals quality and helps every ad, post and product stand out in a crowded feed or on a busy shelf.",
@@ -203,6 +205,7 @@ export const CATEGORIES: Category[] = [
       { title: "Social Media Design", description: "Scroll-stopping posts, carousels and story graphics that grow engagement." },
       { title: "Advertising Creatives", description: "High-performing ad visuals built to win clicks and conversions." },
       { title: "Brochures", description: "Print and digital brochures that explain your offer and leave a lasting impression." },
+      { title: "Video Editing", description: "Polished, platform-ready videos for social media, campaigns and brand storytelling." },
     ],
     toolsEyebrow: "Design tools",
     toolsHeading: "Where we create them",
@@ -548,6 +551,32 @@ export const SERVICES: Service[] = [
         { title: "Concepts", description: "We sketch and design multiple original logo directions for you to review." },
         { title: "Refinement", description: "We refine your chosen concept based on your feedback until it's right." },
         { title: "Final Delivery", description: "You receive the full logo package in every format you need." },
+      ],
+    },
+  },
+  {
+    slug: "video-editing",
+    name: "Video Editing",
+    category: "graphic",
+    tagline: "Video edits built to hold attention",
+    description: "ZERVV edits short-form and long-form footage into clear, engaging videos for social media, advertising and brand storytelling.",
+    deliverables: ["Short-form social edits", "Promotional and ad videos", "Captions and motion graphics", "Sound and colour finishing", "Platform-ready exports"],
+    image: IMG.creator,
+    pageContent: {
+      whyItMatters: "Strong footage only works when the story is easy to follow. Thoughtful pacing, clear sound, concise captions and platform-ready framing help viewers stay engaged and understand what to do next.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Short-Form Social Edits", description: "Reels, Shorts and TikTok videos shaped for vertical viewing, quick pacing and clear storytelling." },
+        { title: "Promotional & Ad Videos", description: "Product, service and campaign edits built around one audience, message and action." },
+        { title: "Captions & Motion Graphics", description: "Readable subtitles, titles and light motion graphics that support the story and work with sound off." },
+        { title: "Sound & Colour Finishing", description: "Balanced audio, music and colour adjustments for a polished, consistent result." },
+        { title: "Platform-Ready Exports", description: "Final videos formatted for the required channels, aspect ratios and placements." },
+      ],
+      process: [
+        { title: "Plan the edit", description: "Confirm the audience, objective, platform, footage and creative direction." },
+        { title: "Shape the story", description: "Select the strongest moments and build a clear, engaging first cut." },
+        { title: "Polish & review", description: "Add captions, graphics, sound and colour, then refine the edit from your feedback." },
+        { title: "Export & deliver", description: "Prepare final versions in the formats and aspect ratios your channels need." },
       ],
     },
   },
@@ -962,9 +991,9 @@ export type Project = {
 /* Project showcases describe scope only — client names and metrics are
    shared privately during consultations. Replace with approved case studies. */
 export const PROJECTS: Project[] = [
-  { slug: "brand-identity-refresh", title: "Brand Identity Refresh", industry: "Professional Services", category: "creative", services: ["Branding", "Content Creation"], summary: "A modern identity system, brand kit and social templates for a growing firm.", image: IMG.branding },
-  { slug: "property-lead-engine", title: "Property Lead Engine", industry: "Real Estate", category: "performance", services: ["Lead Generation", "Performance Marketing", "AI Automation"], summary: "A full-funnel lead system connecting listing ads, landing pages and instant CRM follow-up.", image: IMG.villa },
-  { slug: "dtc-store-growth", title: "DTC Store Growth System", industry: "E-commerce & Retail", category: "automation", services: ["AI Marketing", "AI Automation"], summary: "Shopping ads, cart recovery and retention flows built as one revenue engine.", image: IMG.unboxing },
+  { slug: "social-media-marketing", title: "Social Media Marketing", industry: "Social Media", category: "creative", services: ["Social Media Management", "Content Creation", "Social Media Design"], summary: "A cohesive social content system built around clear brand voice and consistent publishing.", image: srRentalsSocialMedia },
+  { slug: "go-high-level", title: "GoHighLevel", industry: "CRM & Automation", category: "automation", services: ["GoHighLevel Setup", "CRM Automation", "Sales Funnels"], summary: "A connected CRM and automation system for capturing, organizing, and following up with leads.", image: IMG.dataLaptop },
+  { slug: "advertising-creatives", title: "Advertising Creatives", industry: "Advertising", category: "performance", services: ["Advertising Creatives", "Performance Marketing"], summary: "Campaign-ready creative assets designed to communicate offers clearly across paid channels.", image: "/paid-media/proplan-engineering-campaign.webp" },
   { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
   { slug: "clinic-patient-journey", title: "Clinic Patient Journey", industry: "Healthcare", category: "support", services: ["Customer Support", "Admin Support"], summary: "Dedicated support specialists and booking workflows that keep the front desk calm.", image: IMG.clinic },
   { slug: "course-launch-campaign", title: "Course Launch Campaign", industry: "Education", category: "performance", services: ["Social Media", "Performance Marketing"], summary: "Launch content, paid social and email sequences to drive course enrolments.", image: IMG.kid },
@@ -1048,33 +1077,33 @@ export type ProjectDetail = {
 };
 
 export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
-  "property-lead-engine": {
-    overview: "A complete lead generation system for a real estate business — connecting listing ads, high-intent landing pages and instant CRM follow-up into one predictable pipeline.",
-    challenge: "Leads arrived from scattered sources, follow-up was manual and slow, and hot prospects were going cold before an agent could respond.",
-    goals: ["Create a steady, predictable flow of buyer and seller leads", "Respond to every new enquiry within minutes", "Give agents one clear view of the pipeline"],
+  "go-high-level": {
+    overview: "A practical GoHighLevel setup that brings lead capture, contact management, pipeline visibility, and follow-up automation into one connected workspace.",
+    challenge: "Lead details and conversations were spread across disconnected tools, making it difficult to see the next action and keep follow-up consistent.",
+    goals: ["Bring contacts and conversations into one CRM", "Make lead stages and ownership clear", "Create reliable follow-up workflows for new enquiries"],
     approach: [
-      { title: "Audience & offer", text: "Defined buyer and seller profiles and built lead magnets around valuations and new listings." },
-      { title: "Campaign build", text: "Launched listing and retargeting campaigns across Meta and Google with location-based targeting." },
-      { title: "Landing pages", text: "Designed focused, mobile-first landing pages for each campaign with short qualification forms." },
-      { title: "CRM automation", text: "Connected forms to the CRM with instant SMS and email follow-up and agent assignment rules." },
+      { title: "Workflow mapping", text: "Mapped enquiry sources, qualification needs, pipeline stages, and handoffs before configuring the account." },
+      { title: "CRM setup", text: "Organized contacts, pipelines, calendars, and forms so the team can manage leads from one workspace." },
+      { title: "Automation build", text: "Connected forms to appropriate email and SMS follow-ups, reminders, and task assignments." },
+      { title: "Testing & handover", text: "Tested the end-to-end journey and documented the workflows for ongoing team use." },
     ],
-    deliverables: ["Lead magnet & offer strategy", "Meta & Google ad campaigns", "Campaign landing pages", "CRM pipeline setup", "Automated SMS & email follow-up", "Weekly reporting dashboard"],
-    serviceSlugs: ["lead-generation", "paid-advertising", "marketing-automation", "landing-pages-sales-funnels"],
-    gallery: [IMG.realEstate, IMG.professional],
+    deliverables: ["GoHighLevel account configuration", "CRM pipeline and contact organization", "Lead capture forms and landing pages", "Email and SMS follow-up workflows", "Appointment and task reminders", "Workflow testing and handover notes"],
+    serviceSlugs: ["marketing-automation", "landing-pages-sales-funnels", "lead-generation"],
+    gallery: [IMG.dataLaptop, IMG.analytics],
   },
-  "dtc-store-growth": {
-    overview: "A full-funnel growth system for a direct-to-consumer online store — shopping ads, cart recovery and retention flows working together as one revenue engine.",
-    challenge: "Acquisition costs were rising, many shoppers abandoned their carts, and first-time buyers rarely came back for a second purchase.",
-    goals: ["Improve the efficiency of paid acquisition", "Recover more abandoned checkouts", "Turn first-time buyers into repeat customers"],
+  "advertising-creatives": {
+    overview: "A coordinated set of paid advertising creatives designed to make the offer easy to understand and give campaigns a consistent visual direction.",
+    challenge: "Campaign assets need to work across placements and formats while staying recognizable, clear, and aligned with the brand.",
+    goals: ["Build a consistent visual direction for campaign assets", "Adapt creative for key digital placements", "Make the offer and next step easy to understand"],
     approach: [
-      { title: "Store audit", text: "Reviewed the product feed, store experience and checkout to find friction and quick wins." },
-      { title: "Shopping ads", text: "Rebuilt the product feed and launched structured shopping and retargeting campaigns." },
-      { title: "Recovery flows", text: "Created browse, cart and checkout abandonment flows across email and SMS." },
-      { title: "Retention", text: "Added post-purchase, replenishment and win-back sequences to encourage repeat orders." },
+      { title: "Creative direction", text: "Reviewed the offer, audience, channel requirements, and existing brand assets to set a clear direction." },
+      { title: "Concept development", text: "Developed visual concepts and messaging variations to communicate the campaign proposition." },
+      { title: "Production", text: "Created adaptable static and motion-ready assets for selected advertising placements." },
+      { title: "Review & delivery", text: "Checked each asset for legibility, consistency, and format requirements before handoff." },
     ],
-    deliverables: ["Store & checkout audit", "Product feed optimization", "Shopping & retargeting ads", "Email & SMS recovery flows", "Post-purchase & win-back sequences", "Revenue reporting"],
-    serviceSlugs: ["ai-marketing", "marketing-automation", "paid-advertising"],
-    gallery: [IMG.ecommerce, IMG.founder],
+    deliverables: ["Campaign creative direction", "Ad concepts and copy variations", "Static advertising assets", "Placement-ready creative adaptations", "Brand consistency review", "Final export files"],
+    serviceSlugs: ["advertising-creatives", "paid-advertising", "content-creation"],
+    gallery: ["/paid-media/proplan-engineering-campaign.webp", "/paid-media/lume-skin-glow-serum.webp"],
   },
   "saas-website-rebuild": {
     overview: "A conversion-first website rebuild and free-trial funnel for a software company — designed to explain a complex product simply and guide visitors to sign up.",
@@ -1104,19 +1133,19 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
     serviceSlugs: ["customer-support", "administrative-support", "business-operations-support", "marketing-automation"],
     gallery: [IMG.healthcare, IMG.support],
   },
-  "brand-identity-refresh": {
-    overview: "A modern identity system, brand kit and social media templates for a growing professional services firm ready to look as good as the work it delivers.",
-    challenge: "The firm's visual identity felt dated and inconsistent across its website, proposals and social channels.",
-    goals: ["Create a modern, confident brand identity", "Ensure consistency across every touchpoint", "Make on-brand content easy for the team to produce"],
+  "social-media-marketing": {
+    overview: "A social media content system that combines a clear visual direction, audience-relevant posts, and a consistent publishing rhythm across social channels.",
+    challenge: "Irregular posting and disconnected creative made it harder to maintain a recognizable presence and keep content aligned with the brand.",
+    goals: ["Create a consistent and recognizable social presence", "Plan useful content for the intended audience", "Make publishing and ongoing content production easier to manage"],
     approach: [
-      { title: "Discovery", text: "Explored the firm's values, audience and competitors to define a clear brand direction." },
-      { title: "Identity design", text: "Developed the logo refinement, colour palette, typography and visual language." },
-      { title: "Brand kit", text: "Produced brand guidelines plus templates for proposals, presentations and documents." },
-      { title: "Content system", text: "Designed reusable social media templates and an initial set of launch content." },
+      { title: "Social strategy", text: "Reviewed the brand, audience, and channel priorities to establish content themes and a practical publishing plan." },
+      { title: "Content planning", text: "Built a balanced calendar of educational, community, and promotional posts around the agreed themes." },
+      { title: "Creative production", text: "Designed platform-appropriate posts and reusable formats with a consistent visual language." },
+      { title: "Publishing & review", text: "Prepared content for publishing and used ongoing review to guide future topics and creative." },
     ],
-    deliverables: ["Brand discovery workshop", "Visual identity system", "Brand guidelines", "Document & presentation templates", "Social media templates", "Launch content"],
-    serviceSlugs: ["graphic-design-branding", "content-creation", "social-media-management", "web-development"],
-    gallery: [IMG.professional, IMG.agency],
+    deliverables: ["Social channel and content review", "Content themes and publishing calendar", "Platform-ready social media designs", "Reusable content templates", "Caption and copy support", "Publishing and performance review"],
+    serviceSlugs: ["social-media-management", "content-creation", "social-media-design"],
+    gallery: [srRentalsSocialMedia, greenhouseSocialGrid],
   },
   "course-launch-campaign": {
     overview: "A multi-channel launch campaign for an online course — combining launch content, paid social and email sequences to build interest and drive enrolments.",

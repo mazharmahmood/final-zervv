@@ -8,7 +8,7 @@ import { Button, Eyebrow, RollingNumber } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
 export default function Work() {
-  useSeo("Our Work — Project Showcases", "Explore the growth systems ZERVV builds: lead engines, e-commerce growth, websites, branding and dedicated support operations.");
+  useSeo("Our Work — Project Showcases", "Explore ZERVV's social media marketing, GoHighLevel, advertising creative, website, and support project showcases.");
   const [filter, setFilter] = useState<CategoryKey | "all">("all");
   const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
@@ -74,10 +74,13 @@ export default function Work() {
               </button>
             ))}
           </div>
-
           <div key={filter} className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
-              <ProjectCard key={p.slug} p={p} className="animate-[fadeIn_0.8s_cubic-bezier(0.16,1,0.3,1)_both]" />
+              <ProjectCard
+                key={p.slug}
+                p={p}
+                className="animate-[fadeIn_0.8s_cubic-bezier(0.16,1,0.3,1)_both]"
+              />
             ))}
           </div>
           {list.length === 0 && (

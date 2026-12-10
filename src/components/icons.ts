@@ -19,6 +19,7 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "graphic-design-branding": Palette,
   "advertising-creatives": Clapperboard,
   "content-creation": Clapperboard,
+  "video-editing": Clapperboard,
   "social-media-design": Share2,
   brochures: Filter,
   "logo-design": PenTool,

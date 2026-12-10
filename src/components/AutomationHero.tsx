@@ -69,11 +69,11 @@ export function AutomationHero({ description }: { description: string }) {
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-10">
         <div>
           <Eyebrow light>AI &amp; Automation</Eyebrow>
-          <h1 className="mt-6 max-w-2xl font-display text-[clamp(2.8rem,5.5vw,5.4rem)] leading-[0.98] tracking-[-0.04em]">
+          <h1 className="mt-6 max-w-[760px] font-display text-[clamp(3.35rem,5.2vw,5.35rem)] leading-[0.94] tracking-[-0.045em]">
             Work smarter. Grow faster.
             <span className="mt-2 block text-volt">Let AI handle the busywork.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">{description}</p>
+          <p className="mt-7 max-w-[580px] text-base leading-[1.65] text-aqua/75 sm:text-lg">{description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
             <Button to="/contact" variant="ghost">Get in touch</Button>

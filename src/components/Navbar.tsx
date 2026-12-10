@@ -9,13 +9,13 @@ import { Button } from "./ui";
 import { cn } from "@/utils/cn";
 
 type MenuKey = "services" | "industries" | "company";
-type NavItem = { label: string; to: string; menu?: MenuKey; featured?: boolean };
+type NavItem = { label: string; to: string; menu?: MenuKey };
 
 const NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services", menu: "services" },
   { label: "Industries", to: "/industries", menu: "industries" },
-  { label: "Our Work", to: "/work", featured: true },
+  { label: "Our Work", to: "/work" },
   { label: "Company", to: "/about", menu: "company" },
   { label: "Zervv Skills", to: "/skills" },
 ];
@@ -125,9 +125,7 @@ export function Navbar() {
                       to={item.to}
                       className={cn(
                         "relative block whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors xl:px-4",
-                        item.featured
-                          ? "text-volt hover:text-white"
-                          : isActive(item) ? "text-volt" : "text-white/85 hover:text-white",
+                        isActive(item) ? "text-volt" : "text-white/85 hover:text-white",
                       )}
                     >
                       {item.label}

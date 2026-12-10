@@ -36,9 +36,11 @@ export function PageHero({ eyebrow, title, text, crumbs, image, visual, children
         )}
         <div className={cn("grid items-end gap-12", (image || visual) && "lg:grid-cols-[1.25fr_1fr]")}>
           <div>
-            <div data-hero-fade data-delay="0.1">
-              <Eyebrow light>{eyebrow}</Eyebrow>
-            </div>
+            {eyebrow && (
+              <div data-hero-fade data-delay="0.1">
+                <Eyebrow light>{eyebrow}</Eyebrow>
+              </div>
+            )}
             <h1 className="mt-6 text-[2.4rem] leading-[1.06] sm:text-5xl lg:text-6xl xl:text-[4.5rem]" data-hero data-delay="0.2">
               <SplitText text={title} />
             </h1>

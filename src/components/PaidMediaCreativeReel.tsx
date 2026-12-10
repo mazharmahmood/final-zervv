@@ -23,11 +23,6 @@ export type CreativeShowcaseItem = {
 
 export const PAID_MEDIA_CREATIVE_STORIES: CreativeStory[] = [
   {
-    title: "Childcare business ownership",
-    alt: "Start 2 Finish childcare business ownership campaign creative",
-    media: { type: "image", src: "/paid-media/start2finish-ownership.webp" },
-  },
-  {
     title: "Childcare business startup class",
     alt: "Start 2 Finish childcare business startup class campaign creative",
     media: { type: "image", src: "/paid-media/start2finish-startup-class.webp" },

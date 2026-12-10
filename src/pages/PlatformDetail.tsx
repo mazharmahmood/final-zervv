@@ -9,13 +9,14 @@ import { Button, SectionHeading } from "@/components/ui";
 import { PaidMediaCreativeReel, type CreativeStory } from "@/components/PaidMediaCreativeReel";
 import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
 import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
+import { LinkedInAudienceStats, LinkedInGrowthSection } from "@/components/LinkedInSections";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
 import { Logo } from "@/components/Logo";
 
 type Platform = NonNullable<ReturnType<typeof platformBySlug>>;
 
 type PlatformPageCopy = {
-  eyebrow: string;
+  eyebrow?: string;
   description: string;
   previewQuery: string;
   previewTitle: string;
@@ -26,7 +27,6 @@ type PlatformPageCopy = {
 const PLATFORM_SECTION_COPY = {
   intelligenceTitle: "Search Intelligence is the baseline to win a market.",
   intelligenceText: "From tracking, bidding, campaigns and reporting — only the best brands win this game.",
-  strategyEyebrow: "A smarter search strategy",
   strategyTitle: "Make every click work harder.",
   strategies: [
     { title: "Reach real intent", text: "Connect your offer with people actively searching for the solutions you provide." },
@@ -64,7 +64,6 @@ const GOOGLE_ADS_AI_DRIVERS = [
 
 const PLATFORM_PAGE_COPY: Record<string, PlatformPageCopy> = {
   "google-ads": {
-    eyebrow: "Google Ads · Search growth",
     description: "Capture high-intent demand and turn search activity into measurable business growth.",
     previewQuery: "performance marketing agency",
     previewTitle: "Performance Marketing Built for Measurable Growth",
@@ -359,7 +358,6 @@ function MetaAdsHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">Meta Ads · Paid social</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Hire a {platform.name}
             <span className="mt-1 block text-volt">Powerhouse.</span>
@@ -371,11 +369,6 @@ function MetaAdsHero({ platform }: { platform: Platform }) {
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
             <Button to="/contact" variant="ghost">Get in touch</Button>
           </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>Campaign strategy</span>
-            <span>Creative testing</span>
-            <span>Performance reporting</span>
-          </div>
         </div>
         <div className="relative z-10 w-full">
           <MetaAdsPhone />
@@ -385,28 +378,19 @@ function MetaAdsHero({ platform }: { platform: Platform }) {
   );
 }
 
-const META_TRUSTED_CLIENTS = [
-  { name: "AFEGUARD", detail: "GLOBAL", className: "font-display text-[0.82rem] font-bold leading-[0.9] tracking-[-0.04em]" },
-  { name: "melos", className: "font-display text-[1.8rem] font-semibold tracking-[0.06em]" },
-  { name: "ptc", className: "font-sans text-[2rem] font-light tracking-[-0.06em]" },
-  { name: "BLUEBEAM", className: "font-display text-[1.35rem] font-bold tracking-[-0.06em]" },
-  { name: "B | BRAUN", className: "font-serif text-[1.45rem] font-bold tracking-[-0.05em]" },
-  { name: "Lexis", className: "font-sans text-[1.55rem] font-medium tracking-[-0.05em]" },
-];
-
 function MetaFounderSection() {
   return (
     <section className="bg-white py-20 text-ink sm:py-28 lg:py-32">
       <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:gap-20 lg:px-10">
         <div>
-          <h2 className="max-w-[620px] text-[clamp(2rem,2.8vw,2.65rem)] font-normal leading-[1.2] tracking-[-0.025em]">
+          <h2 className="max-w-[720px] text-[clamp(3rem,4.5vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.035em]">
             Over 3 billion people use Meta&apos;s apps every day
           </h2>
-          <p className="mt-8 max-w-xl text-lg leading-[1.55] text-deep/80 sm:text-xl">
+          <p className="mt-8 max-w-[620px] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.55] text-deep/80">
             Meta&apos;s AI decides who sees your ad. What it can&apos;t decide is whether the ad is worth stopping for.
             That&apos;s why we produce and test creative every week, so the algorithm always has a winner to scale.
           </p>
-          <p className="mt-8 text-sm font-medium text-ink sm:text-base">
+          <p className="mt-8 text-base font-semibold text-ink sm:text-lg">
             Awais Nadeem<span className="font-normal text-deep/55">, CEO &amp; Founder</span>
           </p>
         </div>
@@ -543,7 +527,7 @@ function LinkedInAdPost({ post, duplicate = false }: { post: typeof LINKEDIN_AD_
 
 function LinkedInAdsPhone() {
   return (
-    <div className="relative mx-auto w-full max-w-[370px] rotate-[1deg]">
+    <div className="relative mx-auto w-full max-w-[340px] rotate-[1deg] lg:-translate-y-2">
       <div className="pointer-events-none absolute -inset-9 rounded-[4rem] bg-volt/10 blur-3xl" aria-hidden="true" />
       <div className="relative aspect-[0.49] overflow-hidden rounded-[3rem] border-[7px] border-[#202725] bg-[#080b0a] p-[5px] shadow-[0_35px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/20">
         <div className="flex h-full flex-col overflow-hidden rounded-[2.45rem] bg-white text-ink">
@@ -605,7 +589,6 @@ function LinkedInAdsHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Hire a LinkedIn
             <span className="mt-1 block text-volt">Powerhouse.</span>
@@ -614,14 +597,6 @@ function LinkedInAdsHero({ platform }: { platform: Platform }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
             <Button to="/contact" variant="ghost">Get in touch</Button>
-          </div>
-          <div className="mt-9 border-t border-white/15 pt-5">
-            <p className="eyebrow text-[0.58rem] text-aqua/50">Trusted by ambitious teams</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/85">
-              {META_TRUSTED_CLIENTS.slice(2, 6).map((client) => (
-                <span key={client.name} className={client.className}>{client.name}</span>
-              ))}
-            </div>
           </div>
         </div>
         <div className="relative z-10 w-full">
@@ -632,96 +607,6 @@ function LinkedInAdsHero({ platform }: { platform: Platform }) {
   );
 }
 
-const LINKEDIN_AUDIENCE_STATS = [
-  { value: "1B+", text: "Professionals on LinkedIn worldwide" },
-  { value: "4 in 5", text: "Members who drive business decisions" },
-  { value: "40%", text: "Of B2B marketers rate LinkedIn the most effective platform for quality leads" },
-  { value: "2×", text: "Higher conversion rates than other ad channels" },
-];
-
-function LinkedInAudienceStats() {
-  return (
-    <section className="bg-white py-16 text-ink sm:py-20 lg:py-24" aria-labelledby="linkedin-audience-title">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <h2 id="linkedin-audience-title" className="max-w-none text-[clamp(2.25rem,3.8vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.035em]">
-          Your whole buying committee is on LinkedIn.
-        </h2>
-        <p className="mt-5 max-w-4xl text-base leading-relaxed text-deep/75 sm:text-lg">
-          No other platform lets you reach decision-makers by role, seniority, industry and company, and keep reaching them until they are ready to buy.
-        </p>
-        <div className="mt-14 grid gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-y-0">
-          {LINKEDIN_AUDIENCE_STATS.map((stat, index) => (
-            <article
-              key={stat.value}
-              className={[
-                "py-1",
-                index > 0 ? "sm:border-l sm:border-ink/15 sm:pl-7 lg:pl-8" : "sm:pr-7 lg:pr-8",
-                index === 2 ? "sm:border-l-0 lg:border-l" : "",
-              ].join(" ")}
-            >
-              <p className="text-[clamp(2.5rem,4.2vw,4rem)] leading-none tracking-[-0.04em]">{stat.value}</p>
-              <p className="mt-4 max-w-[18rem] text-base leading-relaxed text-deep/75 sm:text-lg">{stat.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const LINKEDIN_GROWTH_POINTS = [
-  {
-    icon: UsersRound,
-    title: "Reach the right people",
-    text: "Target by job title, seniority, company size and account list.",
-  },
-  {
-    icon: Network,
-    title: "Build trust before the call",
-    text: "Thought-leadership ads and video put your experts in front of buyers early.",
-  },
-  {
-    icon: BarChart3,
-    title: "Measure to pipeline",
-    text: "Lead-gen forms and CRM sync show which campaigns create opportunities.",
-  },
-];
-
-function LinkedInGrowthSection() {
-  return (
-    <section className="bg-white px-5 py-5 sm:px-8 sm:py-8 lg:px-10" aria-label="How LinkedIn Ads support business growth">
-      <div className="relative mx-auto grid max-w-[1440px] isolate overflow-hidden rounded-[24px] bg-ink text-white shadow-[0_30px_90px_-50px_rgba(9,34,40,0.7)] lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="grid-lines pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-volt/10 blur-[120px]" aria-hidden="true" />
-        <div className="relative min-h-[350px] overflow-hidden sm:min-h-[480px] lg:min-h-[560px]">
-          <img
-            src={PHOTO_AWAIS}
-            alt="Awais Nadeem, CEO and Founder of ZERVV"
-            className="absolute inset-0 h-full w-full object-cover object-[center_28%]"
-            loading="lazy"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/10 lg:bg-gradient-to-r lg:from-transparent lg:via-ink/5 lg:to-ink/35" aria-hidden="true" />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(31,230,7,0.08),transparent_45%)]" aria-hidden="true" />
-        </div>
-        <div className="relative flex items-center p-5 sm:p-8 lg:px-10 lg:py-12">
-          <div className="relative w-full rounded-[20px] border border-white/10 bg-white/[0.045] px-5 py-2 sm:px-7">
-            {LINKEDIN_GROWTH_POINTS.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="flex gap-4 border-b border-white/10 py-6 last:border-b-0 sm:gap-5 sm:py-7">
-                <span className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-volt/20 bg-volt/10 text-volt sm:h-12 sm:w-12">
-                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-lg font-medium leading-snug sm:text-xl">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-aqua/70 sm:text-base">{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const TIKTOK_GOALS = [
   { icon: Eye, title: "Awareness", description: "Put your brand in front of the right people as they explore new ideas." },
@@ -929,7 +814,7 @@ function ChatGPTAdsHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
+          {pageCopy.eyebrow && <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>}
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Hire a ChatGPT Ads
             <span className="mt-1 block text-volt">Powerhouse.</span>
@@ -940,11 +825,6 @@ function ChatGPTAdsHero({ platform }: { platform: Platform }) {
             <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">
               Explore Paid Media
             </Button>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>Search strategy</span>
-            <span>Conversion tracking</span>
-            <span>Continuous optimization</span>
           </div>
         </div>
 
@@ -1003,8 +883,6 @@ function ChatGPTAdsHero({ platform }: { platform: Platform }) {
 }
 
 function TikTokAdsHero({ platform }: { platform: Platform }) {
-  const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
-
   return (
     <section className="grain relative isolate overflow-hidden bg-ink text-white">
       <div className="grid-lines absolute inset-0" aria-hidden="true" />
@@ -1020,7 +898,6 @@ function TikTokAdsHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Turn TikTok attention into <span className="text-volt">real growth.</span>
           </h1>
@@ -1030,11 +907,6 @@ function TikTokAdsHero({ platform }: { platform: Platform }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get started</Button>
             <Button to="/contact" variant="ghost">Book a strategy call</Button>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>Creative strategy</span>
-            <span>Audience testing</span>
-            <span>Performance insights</span>
           </div>
         </div>
 
@@ -1104,8 +976,7 @@ function TikTokAdsSections() {
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/55">From discovery to action</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Your next customers are already scrolling.</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Your next customers are already scrolling.</h2>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3" data-stagger>
             {TIKTOK_GOALS.map(({ icon: Icon, title, description }, index) => (
@@ -1145,8 +1016,7 @@ function TikTokAdsSections() {
       <section className="overflow-hidden bg-ink py-20 text-white sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-aqua/60">Formats built for different moments</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">The right format for every goal.</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">The right format for every goal.</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-aqua/70">We match each campaign objective with the format, message and next step that make sense for your audience.</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
@@ -1207,8 +1077,7 @@ function TikTokAdsSections() {
       <section className="bg-aqua py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/60">From strategy through reporting</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">One team, strategy to results.</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">One team, strategy to results.</h2>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
             {TIKTOK_STRENGTHS.map(({ icon: Icon, title, description }, index) => (
@@ -2478,7 +2347,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
                 <span className="text-white/30">/</span>
                 <span className="text-volt">{platform.name}</span>
               </nav>
-              <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>
+              {pageCopy.eyebrow && <p className="eyebrow text-aqua/70">{pageCopy.eyebrow}</p>}
               <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
                 Hire a {platform.name}
                 <span className="mt-1 block text-volt">Powerhouse.</span>
@@ -2491,11 +2360,6 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
                 <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">
                   {`Explore ${platform.category.short}`}
                 </Button>
-              </div>
-              <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-                <span>Search strategy</span>
-                <span>Conversion tracking</span>
-                <span>Continuous optimization</span>
               </div>
             </div>
 
@@ -2633,7 +2497,6 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.category.key === "performance" && <PaidMediaTrustSection />}
       {platform.slug === "meta-ads" && (
         <PaidMediaCreativeReel
           title="Creative is the only thing that matters"
@@ -2643,6 +2506,22 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
       )}
       {platform.slug === "linkedin-ads" && <LinkedInAudienceStats />}
       {platform.slug === "linkedin-ads" && <LinkedInGrowthSection />}
+      {platform.category.key === "performance" && (
+        <PaidMediaTrustSection
+          trustCopy={
+            ["chatgpt-ads", "tiktok-ads", "meta-ads", "google-ads"].includes(platform.slug)
+              ? "zervv"
+              : "mediacharge"
+          }
+          logoDisplay={
+            ["chatgpt-ads", "tiktok-ads", "meta-ads", "google-ads"].includes(platform.slug)
+              ? "image-marquee"
+              : platform.slug === "linkedin-ads"
+                ? "static-grid"
+                : "names-marquee"
+          }
+        />
+      )}
 
       {platform.slug === "meta-ads" ? (
         <MetaFounderSection />
@@ -2712,8 +2591,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <section className="bg-aqua py-20 sm:py-28">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-3xl">
-              <p className="eyebrow text-deep/60">{PLATFORM_SECTION_COPY.strategyEyebrow}</p>
-              <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">
+              <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">
                 {PLATFORM_SECTION_COPY.strategyTitle}
               </h2>
             </div>
@@ -2734,7 +2612,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.category.key !== "graphic" && !webToolContent && !automationPage && !isKlaviyoInstantly && !isGoHighLevel && platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && platform.slug !== "tiktok-ads" && platform.slug !== "chatgpt-ads" && (
+      {platform.category.key !== "graphic" && !webToolContent && !automationPage && !isKlaviyoInstantly && !isGoHighLevel && platform.slug !== "google-ads" && platform.slug !== "meta-ads" && platform.slug !== "linkedin-ads" && platform.slug !== "tiktok-ads" && platform.slug !== "chatgpt-ads" && (
         <section className="bg-white py-24 sm:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="flex flex-col gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end sm:justify-between">

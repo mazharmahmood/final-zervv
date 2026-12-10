@@ -65,10 +65,11 @@ export function IndustryCard({ i, index, className }: { i: Industry; index: numb
   );
 }
 
-export function ProjectCard({ p, className, tall }: { p: Project; className?: string; tall?: boolean }) {
+export function ProjectCard({ p, className, tall, to }: { p: Project; className?: string; tall?: boolean; to?: string }) {
+  const projectUrl = to ?? `/work/${p.slug}`;
   return (
     <article className={cn("group", className)}>
-      <Link to={`/work/${p.slug}`} className="block" data-cursor="View" aria-label={`View project: ${p.title}`}>
+      <Link to={projectUrl} className="block" data-cursor="View" aria-label={`View project: ${p.title}`}>
         <div className={cn("brand-img overflow-hidden rounded-[28px]", tall ? "aspect-[4/5]" : "aspect-[4/3]")} data-img-reveal="up">
           <img src={p.image} alt={p.title} loading="lazy" className="h-full w-full object-cover group-hover:scale-105" />
         </div>
@@ -77,11 +78,11 @@ export function ProjectCard({ p, className, tall }: { p: Project; className?: st
         <div>
           <p className="eyebrow text-[0.6rem] text-deep/50">{p.industry}</p>
           <h3 className="mt-2 text-2xl text-ink sm:text-3xl">
-            <Link to={`/work/${p.slug}`} className="transition-colors hover:text-deep">{p.title}</Link>
+            <Link to={projectUrl} className="transition-colors hover:text-deep">{p.title}</Link>
           </h3>
           <p className="mt-2 max-w-md text-deep/70">{p.summary}</p>
         </div>
-        <Link to={`/work/${p.slug}`} aria-label={`Open ${p.title}`} className="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-volt group-hover:bg-volt">
+        <Link to={projectUrl} aria-label={`Open ${p.title}`} className="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-volt group-hover:bg-volt">
           <ArrowUpRight size={18} />
         </Link>
       </div>

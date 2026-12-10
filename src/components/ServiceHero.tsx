@@ -13,11 +13,12 @@ type Props = {
   imageAlt?: string;
   visual?: ReactNode;
   platforms: string[];
+  showMeta?: boolean;
   compactDescription?: boolean;
   variant?: "default" | "paid-media";
 };
 
-export function ServiceHero({ category, title, accent, text, image, imageAlt, visual, platforms, compactDescription = false, variant = "default" }: Props) {
+export function ServiceHero({ category, title, accent, text, image, imageAlt, visual, platforms, showMeta = true, compactDescription = false, variant = "default" }: Props) {
   const isPaidMedia = variant === "paid-media";
   const heroRef = useRef<HTMLElement>(null);
 
@@ -68,7 +69,7 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
             <span className="text-volt">{category}</span>
           </nav>
 
-          {!isPaidMedia && (
+          {!isPaidMedia && showMeta && (
             <div data-hero-fade data-delay="0.2">
               <Eyebrow light>{category} · ZERVV Services</Eyebrow>
             </div>
@@ -85,17 +86,19 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
             <Button to="/contact" variant="ghost">Get in Touch</Button>
           </div>
 
-          <div className="mt-9 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5" aria-label={`${category} platforms`}>
-            {platforms.map((platform) => (
-              <span key={platform} className="font-display text-sm font-semibold tracking-wide text-white/75 sm:text-base">
-                {platform}
-              </span>
-            ))}
-          </div>
+          {!isPaidMedia && showMeta && (
+            <div className="mt-9 flex max-w-xl flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5" aria-label={`${category} platforms`}>
+              {platforms.map((platform) => (
+                <span key={platform} className="font-display text-sm font-semibold tracking-wide text-white/75 sm:text-base">
+                  {platform}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {visual ? (
-          <div className="relative mx-auto flex min-h-[390px] w-full max-w-[680px] items-center self-center py-8 sm:min-h-[500px] lg:min-h-[640px] lg:max-w-none" data-img-reveal="up">
+          <div className={`relative mx-auto flex w-full max-w-[680px] items-center self-center py-8 ${isPaidMedia ? "min-h-[560px] sm:min-h-[640px] lg:min-h-[740px]" : "min-h-[390px] sm:min-h-[500px] lg:min-h-[640px]"} lg:max-w-none`} data-img-reveal="up">
             {visual}
           </div>
         ) : image ? (

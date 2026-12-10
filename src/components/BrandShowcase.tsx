@@ -98,7 +98,7 @@ export function BrandShowcase() {
         <div className="mt-24 grid gap-6 lg:grid-cols-3" data-stagger>
           <article className="rounded-[28px] border border-white/10 bg-deep/50 p-8 sm:p-9">
             <span className="font-label text-[0.58rem] uppercase tracking-[0.22em] text-volt">01</span>
-            <h3 className="mt-6 font-display text-2xl">Project Overview</h3>
+            <h3 className="mt-6 font-display text-2xl font-bold">Project Overview</h3>
             <p className="mt-4 leading-relaxed text-aqua/75">{OVERVIEW}</p>
           </article>
 
