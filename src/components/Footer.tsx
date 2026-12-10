@@ -1,45 +1,9 @@
-import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@/lib/router";
 import { getLenis } from "@/lib/scroll";
 import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug } from "@/data/site";
-import lottleJaxonAvatar from "@/assets/reviews/lottle-jaxon.png";
-import odigetech95Avatar from "@/assets/reviews/odigetech95.png";
-import ericaBurtonAvatar from "@/assets/reviews/ericaburton100.png";
-import nlnayoonAvatar from "@/assets/reviews/nlnayoon.png";
-import socialStylistAvatar from "@/assets/reviews/social-stylist.png";
 
 export function Footer() {
-  const [reviewOffset, setReviewOffset] = useState(0);
-  const [reviewTrackTransition, setReviewTrackTransition] = useState(true);
-  const [reviewsVisible, setReviewsVisible] = useState(false);
-  const reviewViewportRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const viewport = reviewViewportRef.current;
-    if (!viewport) return;
-
-    const observer = new IntersectionObserver(([entry]) => setReviewsVisible(entry.isIntersecting));
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!reviewsVisible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setInterval(() => {
-      setReviewOffset((current) => (current < reviewSlides.length ? current + 1 : current));
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [reviewsVisible]);
-
-  const resetReviewTrack = () => {
-    if (reviewOffset !== reviewSlides.length) return;
-    setReviewTrackTransition(false);
-    setReviewOffset(0);
-    window.requestAnimationFrame(() => setReviewTrackTransition(true));
-  };
-
   const toTop = () => {
     const l = getLenis();
     if (l) l.scrollTo(0, { duration: 1.6 });
@@ -53,8 +17,9 @@ export function Footer() {
       title: "Company",
       links: [
         { label: "About Us", to: "/about" },
-        { label: "Our Work", to: "/work" },
         { label: "Our Process", to: "/about?s=process" },
+        { label: "Blog", to: "/blog" },
+        { label: "Careers", to: "/careers" },
         { label: "FAQs", to: "/contact?s=faq" },
         { label: "Contact", to: "/contact" },
       ],
@@ -102,121 +67,28 @@ export function Footer() {
     },
   ];
 
-  const reviews = [
-    {
-      name: "lottle_Jaxon",
-      country: "🇮🇪 Ireland",
-      status: "Ongoing collaboration",
-      date: "2 weeks ago",
-      image: lottleJaxonAvatar,
-      text: "Great experience working with Zervv! They understood the project scope right away, accurately matched our target industry and decision-maker criteria, and delivered clean, well-organized lead generation results on time. Their communication was responsive throughout, making the whole process smooth from start to finish. Would definitely work with them again!",
-    },
-    {
-      name: "odigetech95",
-      country: "🇺🇸 United States",
-      date: "2 months ago",
-      image: odigetech95Avatar,
-      text: "Great experience working with Zervv. He set up and launched the cold email campaign, provided clear performance reports, and has been very responsive throughout the process. He is continuing to monitor the campaign and follow-up sequence through completion. Communication has been professional and consistent. Looking forward to seeing the final campaign results.",
-    },
-    {
-      name: "ericaburton100",
-      country: "🇺🇸 United States",
-      date: "2 months ago",
-      image: ericaBurtonAvatar,
-      text: "The Zervv team has been a great asset to my business. They are professional and willing to do what it takes to get my tasks completed. I can appreciate there is always a specialized team member to address any issues related to my business.",
-    },
-    {
-      name: "nlnayoon",
-      country: "🇨🇭 Switzerland",
-      date: "4 months ago",
-      image: nlnayoonAvatar,
-      text: "thank you!",
-    },
-    {
-      name: "social_stylist",
-      country: "🇺🇸 United States",
-      date: "4 months ago",
-      image: socialStylistAvatar,
-      text: "Very professional!",
-    },
-  ];
-  const reviewSlides = reviews.map((review, index) => [review, reviews[(index + 1) % reviews.length]]);
-  const reviewTrackSlides = [...reviewSlides, reviewSlides[0]];
-  const reviewSlideWidth = 100 / reviewTrackSlides.length;
-
   return (
     <footer className="relative overflow-hidden bg-mint text-ink">
-      <section className="relative overflow-hidden border-b border-white/10 bg-deep py-3 sm:py-4" aria-labelledby="footer-reviews-heading">
-        <h2 id="footer-reviews-heading" className="sr-only">Client reviews</h2>
-        <div ref={reviewViewportRef} className="footer-review-viewport">
-          <div
-            className="footer-review-track"
-            style={{
-              transform: `translateX(-${reviewOffset * reviewSlideWidth}%)`,
-              transition: reviewTrackTransition ? undefined : "none",
-              width: `${reviewTrackSlides.length * 100}%`,
-            }}
-            onTransitionEnd={resetReviewTrack}
-          >
-            {reviewTrackSlides.map((slide, slideIndex) => (
-              <div
-                key={slideIndex}
-                className="footer-review-set"
-                style={{ width: `${reviewSlideWidth}%`, flexBasis: `${reviewSlideWidth}%` }}
-                aria-hidden={slideIndex !== reviewOffset}
-              >
-                {slide.map((review) => (
-                  <article key={review.name} className="footer-review-card">
-                    <div className="flex items-start gap-3">
-                      <img src={review.image} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-white">{review.name}</p>
-                        <p className="mt-1 truncate text-xs text-aqua/60">{review.country}</p>
-                      </div>
-                      {review.status && (
-                        <span className="footer-review-status rounded-full bg-white/10 px-3 py-1 text-[0.65rem] text-aqua/75">
-                          {review.status}
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-3 flex items-center gap-2 text-xs">
-                      <span className="tracking-[0.12em] text-volt" aria-hidden="true">★★★★★</span>
-                      <span className="sr-only">5 out of 5 stars</span>
-                      <span className="font-semibold text-white">5</span>
-                      <span className="text-white/35">·</span>
-                      <span className="text-aqua/55">{review.date}</span>
-                    </div>
-                    <p className="footer-review-copy mt-2 text-sm leading-relaxed text-aqua/80">{review.text}</p>
-                  </article>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-deep to-transparent sm:w-16" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-deep to-transparent sm:w-16" aria-hidden="true" />
-      </section>
-
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-20 sm:px-8 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-[1.3fr_2fr]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-16 text-left sm:px-8 sm:pb-10 sm:pt-20 lg:px-10">
+        <div className="grid gap-14 lg:grid-cols-[1.05fr_1.7fr] lg:gap-16">
           <div>
-            <p className="mt-6 max-w-sm text-black/70">
+            <p className="max-w-[360px] text-base leading-relaxed text-deep/75 sm:text-lg">
               Creative thinking, digital strategy, and intelligent solutions to move your business forward.
             </p>
-            <div className="mt-8 space-y-2">
-              <a href={`mailto:${CONTACT.email}`} className="group flex items-center gap-2 font-display text-2xl text-black hover:text-deep sm:text-3xl">
+            <div className="mt-8 space-y-3">
+              <a href={`mailto:${CONTACT.email}`} className="group flex items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none text-ink hover:text-deep">
                 {CONTACT.email} <ArrowUpRight size={22} className="transition-transform duration-500 group-hover:rotate-45" />
               </a>
-              <a href={CONTACT.phoneHref} className="ulink inline-block text-black/70 hover:text-deep">
+              <a href={CONTACT.phoneHref} className="ulink inline-block text-base text-deep/75 hover:text-deep">
                 {CONTACT.phone}
               </a>
-              <p className="mt-2 flex items-center gap-2 text-sm text-black/70">
+              <p className="flex items-center gap-2 text-sm text-deep/75">
                 <MapPin size={16} aria-hidden="true" />
                 <span>Sabzazar Colony Multan, Pakistan</span>
               </p>
             </div>
             <div className="mt-8">
-              <p className="eyebrow text-[0.62rem] text-black">Follow us</p>
+              <p className="eyebrow text-[0.62rem] text-ink">Follow us</p>
               <div className="mt-4 flex gap-3">
                 {socialLinks.map((social) => (
                   <a
@@ -225,7 +97,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`ZERVV on ${social.label}`}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 text-black/70 transition-colors hover:border-volt hover:bg-volt hover:text-ink"
+                    className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-mint text-deep/80 transition-colors hover:border-volt hover:bg-volt hover:text-ink"
                   >
                     {social.icon}
                   </a>
@@ -233,14 +105,14 @@ export function Footer() {
               </div>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
             {cols.map((c) => (
-              <div key={c.title}>
-                <p className="eyebrow text-[0.62rem] text-black">{c.title}</p>
-                <ul className="mt-5 space-y-3">
+              <div key={c.title} className={c.title === "Company" ? "col-span-2 sm:col-span-1" : ""}>
+                <p className="eyebrow text-[0.68rem] tracking-[0.2em] text-ink">{c.title}</p>
+                <ul className={c.title === "Company" ? "mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:block sm:space-y-4" : "mt-6 space-y-4"}>
                   {c.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to} className="ulink text-[0.95rem] text-black/70 transition-colors hover:text-deep">
+                      <Link to={l.to} className="ulink text-[0.95rem] leading-relaxed text-deep/75 transition-colors hover:text-deep">
                         {l.label}
                       </Link>
                     </li>
@@ -251,12 +123,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-ink/10 pt-8 text-sm text-black/60 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-ink/20 pt-7 text-sm text-deep/65 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} ZERVV. Where service meets perfection.</p>
-          <button type="button" onClick={toTop} className="group flex items-center gap-3 text-black/70 hover:text-deep">
+          <button type="button" onClick={toTop} className="group flex items-center gap-3 text-deep/75 hover:text-deep">
             Back to top
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-volt text-ink transition-transform duration-500 group-hover:-translate-y-1">
-              <ArrowUp size={16} />
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-volt text-ink transition-transform duration-500 group-hover:-translate-y-1">
+              <ArrowUp size={18} />
             </span>
           </button>
         </div>

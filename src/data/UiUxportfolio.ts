@@ -4,7 +4,6 @@ import theVirtualz from "@/assets/Projects/the-virtualz-ui-ux.webp";
 import ubuildIqs from "@/assets/Projects/ubuild-iqs-ui-ux.webp";
 import uDivine from "@/assets/Projects/u-divine-ui-ux.webp";
 import academix from "@/assets/Projects/academix-ui-ux.webp";
-import wowGlobalWellness from "@/assets/Projects/wow-global-wellness-ui-ux.webp";
 
 type UiUxProject = {
   client: string;
@@ -42,10 +41,5 @@ export const UI_UX_PROJECTS: UiUxProject[] = [
     client: "Academix",
     summary: "A responsive learning platform designed to support students and families.",
     image: academix,
-  },
-  {
-    client: "W.O.W Global Wellness",
-    summary: "A refined wellness experience for hospitality and global wellness brands.",
-    image: wowGlobalWellness,
   },
 ];

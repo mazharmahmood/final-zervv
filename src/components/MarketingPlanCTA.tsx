@@ -73,7 +73,30 @@ function RoadmapBlockField() {
   );
 }
 
-export function MarketingPlanCTA() {
+type MarketingPlanCTAProps = {
+  title?: string;
+  text?: string;
+};
+
+function CustomTitle({ title }: { title: string }) {
+  return (
+    <>
+      {title.split("\n").map((line, lineIndex) => (
+        <span key={`${lineIndex}-${line}`} className={lineIndex > 0 ? "block" : undefined}>
+          {line.split(/(\*[^*]+\*)/g).map((part, partIndex) =>
+            part.startsWith("*") && part.endsWith("*") ? (
+              <span key={`${partIndex}-${part}`} className="text-volt">{part.slice(1, -1)}</span>
+            ) : (
+              part
+            ),
+          )}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function MarketingPlanCTA({ title, text }: MarketingPlanCTAProps) {
   return (
     <section className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink py-10 text-white sm:py-12 lg:py-8">
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-volt/[0.07] blur-[140px]" aria-hidden="true" />
@@ -83,11 +106,17 @@ export function MarketingPlanCTA() {
           <div data-fade>
             <Eyebrow light>Complimentary performance marketing roadmap</Eyebrow>
             <h2 className="mt-4 max-w-2xl text-[clamp(2.25rem,4vw,4.25rem)] leading-[0.98]">
-              Get your free
-              <span className="block text-volt">marketing plan now.</span>
+              {title ? (
+                <CustomTitle title={title} />
+              ) : (
+                <>
+                  Get your free
+                  <span className="block text-volt">marketing plan now.</span>
+                </>
+              )}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-aqua/75 sm:text-lg">
-              In one call, a senior strategist looks at your targets and comes back with a plan you can use, whether you work with us or not.
+              {text ?? "In one call, a senior strategist looks at your targets and comes back with a plan you can use, whether you work with us or not."}
             </p>
           </div>
 

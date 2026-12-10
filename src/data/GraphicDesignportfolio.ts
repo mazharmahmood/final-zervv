@@ -8,6 +8,12 @@ import natureNestIdentity from "@/assets/Projects/nature-nest-brand-identity.jpg
 import roseRadianceIdentity from "@/assets/Projects/rose-radiance-brand-identity.jpg";
 import suaadFitBizIdentity from "@/assets/Projects/suaad-fitbiz-brand-identity.jpg";
 import fitFoodieIdentity from "@/assets/Projects/fit-foodie-brand-identity.png";
+import elenaWellnessPlaybook from "@/assets/graphic-design/11-elena-wellness-playbook.webp";
+import loveAndHustleLaunchParty from "@/assets/graphic-design/12-love-and-hustle-launch-party.webp";
+import clydebankVehicleHirePoster from "@/assets/graphic-design/13-clydebank-vehicle-hire-poster.webp";
+import clydebankVanHirePriceGuide from "@/assets/graphic-design/14-clydebank-van-hire-price-guide.webp";
+import smffcFlagFootballFlyer from "@/assets/graphic-design/15-smffc-flag-football-flyer.webp";
+import start2FinishChildcareFlyer from "@/assets/graphic-design/16-start2finish-childcare-flyer.webp";
 
 type GraphicDesignProject = {
   client: string;
@@ -16,6 +22,52 @@ type GraphicDesignProject = {
   image: string;
   hoverImage: string;
 };
+
+type BrochureProject = {
+  client: string;
+  industry: string;
+  summary: string;
+  image: string;
+};
+
+export const BROCHURE_PROJECTS: BrochureProject[] = [
+  {
+    client: "Elena Wellness Playbook",
+    industry: "Wellness & Fitness",
+    summary: "A premium wellness playbook with ocean-inspired imagery and a refined editorial cover.",
+    image: elenaWellnessPlaybook,
+  },
+  {
+    client: "Love & Hustle Launch Party",
+    industry: "Event Promotion",
+    summary: "A vibrant launch-party poster designed to spotlight the featured performance and event details.",
+    image: loveAndHustleLaunchParty,
+  },
+  {
+    client: "Clydebank Vehicle Hire",
+    industry: "Vehicle Hire Poster",
+    summary: "A promotional poster highlighting vehicle options, booking details and contact information.",
+    image: clydebankVehicleHirePoster,
+  },
+  {
+    client: "Clydebank Van Hire Price Guide",
+    industry: "Price Guide",
+    summary: "A clear van hire price guide presenting daily and weekly rates at a glance.",
+    image: clydebankVanHirePriceGuide,
+  },
+  {
+    client: "SMFFC Flag Football",
+    industry: "Sports Event Flyer",
+    summary: "A high-energy flyer covering a flag football clinic, tournament and sign-up details.",
+    image: smffcFlagFootballFlyer,
+  },
+  {
+    client: "Start2Finish Childcare",
+    industry: "Childcare Marketing",
+    summary: "A polished childcare business flyer with a clear message and call to action.",
+    image: start2FinishChildcareFlyer,
+  },
+];
 
 export const GRAPHIC_DESIGN_PROJECTS: GraphicDesignProject[] = [
   {

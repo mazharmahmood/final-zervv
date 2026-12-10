@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { Button, Eyebrow } from "@/components/ui";
 import { gsap, prefersReducedMotion } from "@/lib/anim";
 import { Link } from "@/lib/router";
@@ -8,14 +9,15 @@ type Props = {
   title: string;
   accent: string;
   text: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  visual?: ReactNode;
   platforms: string[];
   compactDescription?: boolean;
   variant?: "default" | "paid-media";
 };
 
-export function ServiceHero({ category, title, accent, text, image, imageAlt, platforms, compactDescription = false, variant = "default" }: Props) {
+export function ServiceHero({ category, title, accent, text, image, imageAlt, visual, platforms, compactDescription = false, variant = "default" }: Props) {
   const isPaidMedia = variant === "paid-media";
   const heroRef = useRef<HTMLElement>(null);
 
@@ -92,35 +94,41 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, pl
           </div>
         </div>
 
-        <div className={`relative mx-auto min-h-[390px] w-full max-w-[680px] self-end sm:min-h-[500px] lg:min-h-[640px] ${isPaidMedia ? "lg:max-w-none" : ""}`} data-img-reveal="up">
-          <div
-            className={`absolute right-[8%] top-[7%] h-32 w-32 bg-volt/75 sm:h-48 sm:w-48 ${isPaidMedia ? "z-10" : ""}`}
-            data-hero-depth={isPaidMedia ? "48" : "28"}
-            data-parallax="12"
-            style={{ clipPath: "polygon(15% 0, 100% 0, 100% 75%, 35% 100%)" }}
-            aria-hidden="true"
-          />
-          <div
-            className={`absolute bottom-[6%] left-[2%] h-28 w-[78%] rotate-[-8deg] bg-volt/20 sm:h-36 ${isPaidMedia ? "z-10" : ""}`}
-            data-hero-depth={isPaidMedia ? "64" : "42"}
-            data-parallax="18"
-            aria-hidden="true"
-          />
-          <div className={`absolute bottom-0 top-[8%] ${isPaidMedia ? "inset-x-0" : "inset-x-4 overflow-hidden sm:inset-x-8 lg:inset-x-4"}`}>
-            <img
-              src={image}
-              alt={imageAlt}
-              fetchPriority="high"
-              className={`absolute inset-0 h-full w-full object-cover ${isPaidMedia ? "[mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]" : ""}`}
-            />
-            {isPaidMedia && (
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/35 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-            )}
+        {visual ? (
+          <div className="relative mx-auto flex min-h-[390px] w-full max-w-[680px] items-center self-center py-8 sm:min-h-[500px] lg:min-h-[640px] lg:max-w-none" data-img-reveal="up">
+            {visual}
           </div>
-        </div>
+        ) : image ? (
+          <div className={`relative mx-auto min-h-[390px] w-full max-w-[680px] self-end sm:min-h-[500px] lg:min-h-[640px] ${isPaidMedia ? "lg:max-w-none" : ""}`} data-img-reveal="up">
+            <div
+              className={`absolute right-[8%] top-[7%] h-32 w-32 bg-volt/75 sm:h-48 sm:w-48 ${isPaidMedia ? "z-10" : ""}`}
+              data-hero-depth={isPaidMedia ? "48" : "28"}
+              data-parallax="12"
+              style={{ clipPath: "polygon(15% 0, 100% 0, 100% 75%, 35% 100%)" }}
+              aria-hidden="true"
+            />
+            <div
+              className={`absolute bottom-[6%] left-[2%] h-28 w-[78%] rotate-[-8deg] bg-volt/20 sm:h-36 ${isPaidMedia ? "z-10" : ""}`}
+              data-hero-depth={isPaidMedia ? "64" : "42"}
+              data-parallax="18"
+              aria-hidden="true"
+            />
+            <div className={`absolute bottom-0 top-[8%] ${isPaidMedia ? "inset-x-0" : "inset-x-4 overflow-hidden sm:inset-x-8 lg:inset-x-4"}`}>
+              <img
+                src={image}
+                alt={imageAlt ?? ""}
+                fetchPriority="high"
+                className={`absolute inset-0 h-full w-full object-cover ${isPaidMedia ? "[mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]" : ""}`}
+              />
+              {isPaidMedia && (
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/35 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

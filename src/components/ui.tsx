@@ -91,7 +91,7 @@ type BtnProps = {
   to?: string;
   href?: string;
   children: string;
-  variant?: "volt" | "ghost" | "dark" | "outline-dark";
+  variant?: "volt" | "ghost" | "dark" | "outline-dark" | "light";
   className?: string;
   icon?: boolean;
   type?: "button" | "submit";

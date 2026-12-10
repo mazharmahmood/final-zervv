@@ -8,7 +8,7 @@ import { ServiceCard } from "@/components/Cards";
 import { Button, SectionHeading } from "@/components/ui";
 import { PaidMediaCreativeReel, type CreativeStory } from "@/components/PaidMediaCreativeReel";
 import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
-import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
+import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
 import { Logo } from "@/components/Logo";
 
@@ -394,24 +394,10 @@ const META_TRUSTED_CLIENTS = [
   { name: "Lexis", className: "font-sans text-[1.55rem] font-medium tracking-[-0.05em]" },
 ];
 
-function MetaAdsTrustSection() {
-  return (
-    <section className="bg-white py-16 text-ink sm:py-20 lg:py-24" aria-label="Trusted by industry leaders">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <h2 className="max-w-[1360px] font-sans text-[clamp(2.2rem,4vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.035em] text-black">
-          20+ industry leaders, high-growth startups, and publicly listed{" "}
-          <span className="text-black/25">companies trust Zervv.</span>
-        </h2>
-        <ClientLogoMarquee />
-      </div>
-    </section>
-  );
-}
-
 function MetaFounderSection() {
   return (
     <section className="bg-white py-20 text-ink sm:py-28 lg:py-32">
-      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:gap-20 lg:px-10">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.95fr] lg:gap-20 lg:px-10">
         <div>
           <h2 className="max-w-[620px] text-[clamp(2rem,2.8vw,2.65rem)] font-normal leading-[1.2] tracking-[-0.025em]">
             Over 3 billion people use Meta&apos;s apps every day
@@ -2647,7 +2633,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       )}
 
-      {platform.slug === "meta-ads" && <MetaAdsTrustSection />}
+      {platform.category.key === "performance" && <PaidMediaTrustSection />}
       {platform.slug === "meta-ads" && (
         <PaidMediaCreativeReel
           title="Creative is the only thing that matters"
@@ -2787,7 +2773,9 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
       )}
 
       {platform.slug === "chatgpt-ads" && <ChatGPTPromptSection />}
-      {platform.slug === "meta-ads" ? <PaidMediaConsultationCTA /> : <CTASection />}
+      {["google-ads", "meta-ads", "linkedin-ads", "tiktok-ads", "chatgpt-ads"].includes(platform.slug)
+        ? <PaidMediaConsultationCTA />
+        : <CTASection />}
     </>
   );
 }

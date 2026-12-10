@@ -5,7 +5,7 @@ import { BrandImage, Button, Eyebrow, RollingNumber, SectionHeading, SplitText }
 import { FaqList } from "@/components/Cards";
 import { TeamSection } from "@/components/Team";
 import { LOGO } from "@/components/Logo";
-import { Process, WhyZervv } from "./Home";
+import { Process } from "./Home";
 import { Compass, Eye, Handshake, Sparkles } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -95,7 +95,6 @@ export default function About() {
       </section>
 
       <TeamSection />
-      <WhyZervv />
       <Process />
 
       <section className="bg-white py-24 sm:py-32">

@@ -164,7 +164,7 @@ export default function LandingFunnels() {
 
       {service.pageContent?.whyItMatters && (
         <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="landing-funnels-why-heading">
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <Eyebrow>{service.name}</Eyebrow>
             <h2 id="landing-funnels-why-heading" className="mt-4 font-display text-3xl leading-tight sm:text-4xl">
               Why it matters
@@ -194,9 +194,7 @@ export default function LandingFunnels() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex h-full flex-col rounded-[24px] bg-white p-3 shadow-[0_12px_35px_-24px_rgba(9,39,44,0.42)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-25px_rgba(9,39,44,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep ${
-                  index === 2 ? "lg:mt-8" : index === 3 ? "lg:mt-16" : ""
-                }`}
+                className="group flex h-full flex-col rounded-[24px] bg-white p-3 shadow-[0_12px_35px_-24px_rgba(9,39,44,0.42)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-25px_rgba(9,39,44,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep"
                 aria-label={`Open ${project.title} in a new tab`}
               >
                 <div className="relative overflow-hidden rounded-[16px]" data-img-reveal="up">

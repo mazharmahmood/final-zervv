@@ -9,13 +9,13 @@ import { Button } from "./ui";
 import { cn } from "@/utils/cn";
 
 type MenuKey = "services" | "industries" | "company";
-type NavItem = { label: string; to: string; menu?: MenuKey };
+type NavItem = { label: string; to: string; menu?: MenuKey; featured?: boolean };
 
 const NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services", menu: "services" },
   { label: "Industries", to: "/industries", menu: "industries" },
-  { label: "Our Work", to: "/work" },
+  { label: "Our Work", to: "/work", featured: true },
   { label: "Company", to: "/about", menu: "company" },
   { label: "Zervv Skills", to: "/skills" },
 ];
@@ -23,8 +23,8 @@ const NAV: NavItem[] = [
 const COMPANY = [
   { label: "About ZERVV", to: "/about", text: "Who we are and how we think" },
   { label: "Our Process", to: "/about?s=process", text: "From strategy call to scale" },
-  { label: "Why ZERVV", to: "/about?s=why", text: "What makes us different" },
-  { label: "Our Work", to: "/work", text: "Selected project showcases" },
+  { label: "Blog", to: "/blog", text: "Insights and updates" },
+  { label: "Careers", to: "/careers", text: "Join the ZERVV team" },
   { label: "FAQs", to: "/contact?s=faq", text: "Answers to common questions" },
   { label: "Contact", to: "/contact", text: "Start a conversation" },
 ];
@@ -124,8 +124,10 @@ export function Navbar() {
                     <Link
                       to={item.to}
                       className={cn(
-                        "relative block rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors xl:px-4",
-                        isActive(item) ? "text-volt" : "text-white/85 hover:text-white",
+                        "relative block whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors xl:px-4",
+                        item.featured
+                          ? "text-volt hover:text-white"
+                          : isActive(item) ? "text-volt" : "text-white/85 hover:text-white",
                       )}
                     >
                       {item.label}

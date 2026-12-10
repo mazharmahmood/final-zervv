@@ -3,6 +3,7 @@ import { ArrowUpRight, Building2, Magnet, Target, TrendingUp, type LucideIcon } 
 import { useSeo } from "@/lib/seo";
 import { categoryByKey, IMG } from "@/data/site";
 import { ServiceHero } from "@/components/ServiceHero";
+import { PaidMediaHeroAnimation } from "@/components/PaidMediaHeroAnimation";
 import { Button, Eyebrow } from "@/components/ui";
 import { Link } from "@/lib/router";
 import {
@@ -10,6 +11,7 @@ import {
   type CreativeShowcaseItem,
 } from "@/components/PaidMediaCreativeReel";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
+import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 
 const CATEGORY = categoryByKey("performance");
 const APPROACH_CARDS: { slug: string; name: string; Icon: LucideIcon }[] = [
@@ -82,8 +84,7 @@ export default function PaidMedia() {
         title="Hire a Paid Media"
         accent="Powerhouse."
         text="Three specialized services. Seven powerful platforms. One dedicated team. We turn strategic marketing into measurable business growth."
-        image={IMG.creator}
-        imageAlt="Creative professional producing content for a paid media campaign"
+        visual={<PaidMediaHeroAnimation />}
         platforms={CATEGORY.platforms}
         variant="paid-media"
       />
@@ -94,6 +95,8 @@ export default function PaidMedia() {
         showcaseItems={PAID_MEDIA_SHOWCASE_ITEMS}
         layout="agency"
       />
+
+      <PaidMediaTrustSection />
 
       <section className="overflow-hidden border-y border-ink/10 bg-volt py-5">
         <div className="marquee" aria-label="Paid media platforms">
@@ -127,10 +130,10 @@ export default function PaidMedia() {
               <Link
                 key={slug}
                 to={`/services/${slug}`}
-                className="group relative isolate flex min-h-[340px] flex-col overflow-hidden rounded-[18px] bg-ink p-7 text-white ring-1 ring-ink/5 transition-[transform,box-shadow,background-color] duration-500 hover:-translate-y-2 hover:bg-white hover:text-ink hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep sm:p-8"
+                className="paid-approach-card group relative isolate flex min-h-[340px] flex-col overflow-hidden bg-ink p-7 text-white transition-[transform,box-shadow,background-color,color] duration-500 hover:-translate-y-2 hover:bg-white hover:text-ink hover:shadow-[0_24px_60px_-24px_rgba(9,34,40,0.28)] focus-visible:bg-white focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-volt sm:p-8"
                 aria-label={`Explore approach: ${name}`}
               >
-                <span className="absolute right-8 top-8 font-label text-xs text-aqua/50 transition-colors duration-500 group-hover:text-deep/40 group-focus-visible:text-deep/40">
+                <span className="absolute right-8 top-8 font-label text-xs text-aqua/50 transition-colors duration-500 group-hover:text-deep/60 group-focus-visible:text-deep/60">
                   0{index + 1}
                 </span>
                 <span className="grid h-20 w-20 place-items-center text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:text-ink group-focus-visible:rotate-[-8deg] group-focus-visible:text-ink">

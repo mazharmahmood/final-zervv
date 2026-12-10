@@ -6,6 +6,7 @@ import { AutomationHero } from "@/components/AutomationHero";
 import { Eyebrow } from "@/components/ui";
 import { Link } from "@/lib/router";
 import { useSeo } from "@/lib/seo";
+import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 
 const HERO_CONTENT: Record<Category["key"], { title: string; accent: string; imageAlt: string }> = {
   performance: {
@@ -64,6 +65,8 @@ export default function ServiceCategory({ category }: { category: Category }) {
           compactDescription={category.key === "creative"}
         />
       )}
+
+      {category.key === "performance" && <PaidMediaTrustSection />}
 
       {category.key === "graphic" && (
         <section className="bg-white pb-20 pt-20 text-ink sm:pb-28 sm:pt-24" aria-labelledby="graphic-design-strategy-heading">

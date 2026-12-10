@@ -3,13 +3,12 @@ import { Check, CheckCheck } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
 import { INDUSTRIES, PROCESS, SERVICES, categoryByKey, categoryPageSlug, platformSlug, servicesIn, type Service } from "@/data/site";
-import { GRAPHIC_DESIGN_PROJECTS } from "@/data/GraphicDesignportfolio";
+import { BROCHURE_PROJECTS, GRAPHIC_DESIGN_PROJECTS } from "@/data/GraphicDesignportfolio";
 import { LOGO_DESIGN_PROJECTS } from "@/data/LogoDesignportfolio";
 import { SOCIAL_MEDIA_CASES } from "@/data/SocialMediaportfolio";
 import { UI_UX_PROJECTS } from "@/data/UiUxportfolio";
 import { CTASection, PageHero } from "@/components/Sections";
 import { ServiceCard } from "@/components/Cards";
-import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
 import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 import { AIMarketingHeroAnimation } from "@/components/AIMarketingHeroAnimation";
@@ -17,6 +16,7 @@ import { AIAutomationHeroAnimation } from "@/components/AIAutomationHeroAnimatio
 import { AIAgentsHeroAnimation } from "@/components/AIAgentsHeroAnimation";
 import { IndustrySpecificAIHeroAnimation } from "@/components/IndustrySpecificAIHeroAnimation";
 import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
+import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 
 type PaidMediaServiceSlug = "lead-generation" | "paid-advertising" | "account-based-marketing";
 type TimelinePhase = { period: string; title: string; description: string };
@@ -902,8 +902,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
   return (
     <div className={isLeadGeneration ? "lead-generation-page" : undefined}>
       {isPaidMediaDetail ? (
-        <section className="paid-media-detail-hero grain relative isolate min-h-[680px] overflow-hidden bg-deep pb-16 pt-28 text-white sm:min-h-[720px] sm:pb-20 sm:pt-32 lg:min-h-[760px] lg:pb-0 lg:pt-32">
+        <section className={`paid-media-detail-hero paid-media-detail-hero--${service.slug} grain relative isolate min-h-[680px] overflow-hidden bg-deep pb-16 pt-28 text-white sm:min-h-[720px] sm:pb-20 sm:pt-32 lg:min-h-[760px] lg:pb-0 lg:pt-32`}>
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
+          <span className="paid-media-geometry paid-media-geometry--one" aria-hidden="true" />
+          <span className="paid-media-geometry paid-media-geometry--two" aria-hidden="true" />
+          <span className="paid-media-geometry paid-media-geometry--three" aria-hidden="true" />
+          <span className="paid-media-geometry paid-media-geometry--four" aria-hidden="true" />
+          <span className="paid-media-geometry paid-media-geometry--five" aria-hidden="true" />
           <div className="absolute inset-x-0 bottom-0 h-[42%] lg:inset-y-0 lg:left-[48%] lg:right-0 lg:h-full" data-img-reveal="up">
             <img
               src={service.image}
@@ -967,25 +972,12 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </PageHero>
       )}
 
-      {isLeadGeneration && (
-        <section
-          className="lead-trust-section overflow-hidden bg-white py-16 text-ink sm:py-20 lg:py-24"
-          aria-label="Industries we serve"
-        >
-          <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <h2 className="max-w-[1360px] font-sans text-[clamp(2.4rem,4vw,4.5rem)] font-normal leading-[1.2] tracking-[-0.035em] text-black">
-              20+ industry leaders, high-growth startups, and publicly listed{" "}
-              <span className="text-black/25">companies trust Zervv.</span>
-            </h2>
-            <ClientLogoMarquee />
-          </div>
-        </section>
-      )}
+      {isPaidMediaDetail && <PaidMediaTrustSection />}
 
       {/* Overview */}
       {isLeadGeneration || cat.key === "creative" || cat.key === "graphic" ? (
         <>
-          <section className="bg-white py-20 text-ink sm:py-24 lg:py-28">
+          <section className="bg-white py-20 text-left text-ink sm:py-24 lg:py-28">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
               <Eyebrow>Overview</Eyebrow>
               <p className="mt-8 max-w-5xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
@@ -1000,7 +992,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </section>
 
-          <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28">
+          <section className="bg-mint py-20 text-left text-ink sm:py-24 lg:py-28">
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
               <p className="eyebrow text-[0.62rem] text-deep/60">
                 {service.pageContent?.deliverablesHeading ?? "What's included"}
@@ -1043,7 +1035,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </section>
           <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="ai-agents-deliverables-heading">
-            <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
               <Eyebrow>{service.name}</Eyebrow>
               <h2 id="ai-agents-deliverables-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
                 {service.pageContent?.deliverablesHeading ?? "What we deliver"}
@@ -1124,7 +1116,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       {!isAiAgents && service.pageContent?.whyItMatters && (
         <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
-          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <Eyebrow>{service.name}</Eyebrow>
             <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
               Why it matters
@@ -1210,14 +1202,14 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {service.slug === "ui-ux-design" && (
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="ui-ux-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-10 text-left">
               <div data-fade>
                 <Eyebrow>Selected UI/UX projects</Eyebrow>
                 <h2 id="ui-ux-showcase-heading" className="mt-4 text-3xl sm:text-4xl">
                   Designed for every screen.
                 </h2>
               </div>
-              <p className="max-w-lg text-deep/70" data-fade>
+              <p className="mt-4 max-w-3xl text-left text-deep/70" data-fade>
                 Responsive digital experiences shaped around the people who use them.
               </p>
             </div>
@@ -1314,6 +1306,38 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
+      {service.slug === "brochures" && (
+        <section className="bg-mint py-16 sm:py-20" aria-labelledby="brochure-showcase-heading">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <div className="mb-10">
+              <Eyebrow>Selected brochure work</Eyebrow>
+              <h2 id="brochure-showcase-heading" className="mt-4 text-3xl sm:text-4xl">
+                Brochure and flyer <span className="accent-mark">showcase.</span>
+              </h2>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {BROCHURE_PROJECTS.map((project) => (
+                <figure key={project.client} className="group rounded-[24px] bg-white p-3 shadow-sm transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none">
+                  <div className="aspect-[2/3] overflow-hidden rounded-[16px] bg-deep/5">
+                    <img
+                      src={project.image}
+                      alt={`${project.client} ${project.industry.toLowerCase()} design`}
+                      loading="lazy"
+                      className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                  </div>
+                  <figcaption className="px-2 pb-2 pt-4">
+                    <p className="eyebrow text-[0.55rem] text-deep/50">{project.industry}</p>
+                    <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {service.slug === "social-media-design" && (
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="social-media-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
@@ -1325,23 +1349,16 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
               {SOCIAL_MEDIA_CASES.map((project) => (
-                <figure key={project.slug} className="group rounded-[24px] bg-white p-3">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-deep">
-                    <img
-                      src={project.image}
-                      alt={`${project.client} social media portfolio design`}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none group-hover:opacity-0"
-                    />
+                <figure key={project.slug}>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-deep">
                     <img
                       src={project.hoverImage}
-                      alt=""
-                      aria-hidden="true"
+                      alt={`${project.client} social media profile and post designs`}
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 motion-reduce:transition-none group-hover:opacity-100"
+                      className="absolute inset-0 h-full w-full object-cover"
                     />
                   </div>
-                  <figcaption className="px-2 pb-2 pt-4">
+                  <figcaption className="pt-4">
                     <p className="eyebrow text-[0.55rem] text-deep/50">{project.industry}</p>
                     <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>

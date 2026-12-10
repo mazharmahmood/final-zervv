@@ -58,3 +58,17 @@ export function ClientLogoMarquee() {
     </div>
   );
 }
+
+export function PaidMediaTrustSection() {
+  return (
+    <section className="bg-white py-16 text-ink sm:py-20 lg:py-24" aria-label="Trusted by industry leaders">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <h2 className="max-w-[1360px] font-sans text-[clamp(2.2rem,4vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.035em] text-black">
+          20+ industry leaders, high-growth startups, and publicly listed{" "}
+          <span className="text-black/25">companies trust Zervv.</span>
+        </h2>
+        <ClientLogoMarquee />
+      </div>
+    </section>
+  );
+}

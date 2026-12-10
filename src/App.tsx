@@ -27,6 +27,7 @@ import ProjectDetail from "@/pages/ProjectDetail";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
 import Skills from "@/pages/Skills";
+import { BlogPage, CareersPage } from "@/pages/CompanyPlaceholder";
 
 function renderPage(route: Route): ReactNode {
   const [a, b, c] = route.segments;
@@ -35,6 +36,10 @@ function renderPage(route: Route): ReactNode {
       return <Home />;
     case "about":
       return <About />;
+    case "blog":
+      return <BlogPage />;
+    case "careers":
+      return <CareersPage />;
     case "paid-media":
       return <PaidMedia />;
     case "services": {
