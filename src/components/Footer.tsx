@@ -210,9 +210,9 @@ export function Footer() {
               Creative thinking, digital strategy, and intelligent solutions to move your business forward.
             </p>
             <div className="mt-8 space-y-3">
-              <a href={`mailto:${CONTACT.email}`} className="group flex items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none text-ink hover:text-deep">
+              <Link to="/contact" className="group flex items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none text-ink hover:text-deep">
                 {CONTACT.email} <ArrowUpRight size={22} className="transition-transform duration-500 group-hover:rotate-45" />
-              </a>
+              </Link>
               <a href={CONTACT.phoneHref} className="ulink inline-block text-base text-deep/75 hover:text-deep">
                 {CONTACT.phone}
               </a>

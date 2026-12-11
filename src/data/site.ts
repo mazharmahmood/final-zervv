@@ -66,8 +66,8 @@ export const IMG = {
 export const CONTACT = {
   // TODO: confirm the official inbox — the live site currently shows a placeholder address.
   email: "info@zervv.com",
-  phone: "+1 (859) 254-6589",
-  phoneHref: "tel:+18592546589",
+  phone: "+92 316 6371870",
+  phoneHref: "tel:+923166371870",
   // Optional: set to a form endpoint (e.g. Formspree / Make / Zapier webhook) to POST submissions.
   formEndpoint: "",
 };
@@ -303,6 +303,19 @@ export const CATEGORIES: Category[] = [
     ],
     image: IMG.analytics,
   },
+  {
+    key: "support",
+    name: "Business Support",
+    short: "Business Support",
+    description: "Reliable customer support, administration and operations specialists to keep your business running smoothly as you grow.",
+    platforms: [],
+    howTo: [
+      { name: "Customer Support", slug: "customer-support" },
+      { name: "Administrative Support", slug: "administrative-support" },
+      { name: "Business Operations Support", slug: "business-operations-support" },
+    ],
+    image: IMG.support,
+  },
 ];
 
 export type Service = {
@@ -338,16 +351,6 @@ export const SERVICES: Service[] = [
     image: IMG.analytics,
   },
   {
-    slug: "digital-marketing",
-    name: "Digital Marketing",
-    category: "performance",
-    showInCategory: false,
-    tagline: "Integrated strategies that turn attention into revenue.",
-    description: "We build a connected marketing system across search, social and content — aligned to your goals and measured against real business outcomes.",
-    deliverables: ["Growth strategy & channel planning", "SEO & content marketing", "Multi-channel campaign management", "Conversion tracking & analytics", "Monthly performance reporting"],
-    image: IMG.analytics,
-  },
-  {
     slug: "lead-generation",
     name: "Lead Generation",
     category: "performance",
@@ -364,16 +367,6 @@ export const SERVICES: Service[] = [
     description: "We plan, manage and optimize paid media across search and social—combining audience insight, creative testing, budget strategy and conversion measurement to grow efficient revenue.",
     deliverables: ["Performance strategy & channel mix", "Audience research and targeting", "Creative and landing-page testing", "Budget and bid optimization", "Conversion tracking, attribution & reporting"],
     image: IMG.dataLaptop,
-  },
-  {
-    slug: "social-media-management",
-    name: "Social Media Management",
-    category: "performance",
-    showInCategory: false,
-    tagline: "A consistent, on-brand presence that builds community.",
-    description: "Strategy, content and community management that keep your brand visible, relevant and engaging on the platforms your audience uses most.",
-    deliverables: ["Content strategy & calendar", "Post design & copywriting", "Community management", "Platform growth tactics", "Monthly insights report"],
-    image: IMG.social,
   },
   // CREATIVE & DEVELOPMENT
   {
@@ -727,6 +720,21 @@ export const SERVICES: Service[] = [
     description: "Reliable administrative professionals who handle the day-to-day details that keep your business running smoothly.",
     deliverables: ["Document & file management", "Data entry & reporting", "Invoicing & bookkeeping support", "Vendor coordination", "Process documentation"],
     image: IMG.professional,
+    pageContent: {
+      whyItMatters: "Routine operations take valuable time away from clients, growth and strategic decisions. A dedicated administrative partner keeps documents, schedules and processes organized while your team stays focused.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Day-to-day Administration", description: "Document handling, scheduling, data entry and the recurring tasks that keep work moving." },
+        { title: "Reporting & Records", description: "Accurate reports, organized files and clear records that stay easy to find and use." },
+        { title: "Business Coordination", description: "Vendor, invoice and team coordination managed with consistent follow-up." },
+      ],
+      process: [
+        { title: "Strategy Call", description: "We understand your workload, priorities and recurring administrative needs." },
+        { title: "Discovery & Plan", description: "We map the tasks, tools and workflow that should be supported." },
+        { title: "Dedicated Team", description: "We assign a reliable specialist and clear handover process." },
+        { title: "Execute & Improve", description: "We complete the work, maintain accuracy and refine processes over time." },
+      ],
+    },
   },
   {
     slug: "customer-support",
@@ -736,6 +744,21 @@ export const SERVICES: Service[] = [
     description: "Trained support specialists across email, chat and phone who protect your reputation and turn customers into advocates.",
     deliverables: ["Email & live chat support", "Phone & outbound support", "Helpdesk setup & management", "Knowledge base creation", "Satisfaction tracking"],
     image: IMG.support,
+    pageContent: {
+      whyItMatters: "Fast, thoughtful support protects customer trust and creates lasting relationships. A dedicated support team answers consistently, resolves issues and gives your business the time to grow.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Email & Chat Support", description: "Friendly, clear responses across the channels your customers use." },
+        { title: "Phone & Outbound Support", description: "Professional assistance for inbound calls, follow-ups and account updates." },
+        { title: "Helpdesk Management", description: "Ticket organization, escalation, reporting and knowledge-base support." },
+      ],
+      process: [
+        { title: "Strategy Call", description: "We learn your customers, channels, tone and support requirements." },
+        { title: "Discovery & Plan", description: "We define response standards, workflows and escalation rules." },
+        { title: "Dedicated Team", description: "We train a consistent support team on your products and processes." },
+        { title: "Execute & Improve", description: "We resolve enquiries and use feedback to improve service quality." },
+      ],
+    },
   },
   {
     slug: "business-operations-support",
@@ -745,6 +768,21 @@ export const SERVICES: Service[] = [
     description: "Operational specialists who streamline workflows, manage projects and keep your team aligned as your business grows.",
     deliverables: ["Project management", "SOP & workflow design", "Tool stack optimization", "Team coordination", "Operational reporting"],
     image: IMG.operator,
+    pageContent: {
+      whyItMatters: "Growth creates complexity across projects, tools and responsibilities. Operations support brings structure to that complexity so work gets delivered on time and your team stays aligned.",
+      deliverablesHeading: "What we deliver",
+      deliverables: [
+        { title: "Project Management", description: "Clear ownership, timelines, updates and follow-through across active work." },
+        { title: "Process Optimization", description: "Documented SOPs and streamlined workflows that remove avoidable friction." },
+        { title: "Operational Reporting", description: "Useful dashboards and reporting that show progress and bottlenecks." },
+      ],
+      process: [
+        { title: "Strategy Call", description: "We understand your team structure, priorities and operating challenges." },
+        { title: "Discovery & Plan", description: "We map workflows and define improvements with clear ownership." },
+        { title: "Dedicated Team", description: "We place an operations specialist alongside your existing team." },
+        { title: "Execute & Improve", description: "We manage delivery, reporting and continuous process improvement." },
+      ],
+    },
   },
 ];
 
@@ -775,7 +813,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Listings That Sell on Social", description: "We produce property walkthrough reels, agent-led videos and branded listing graphics that stop the scroll and turn followers into viewing requests." },
       { title: "Lead Nurturing & Tracking", description: "We build high-converting landing pages, connect them to your CRM and set up tracking, so you know which channel brings each lead and what every enquiry costs." },
     ],
-    services: ["lead-generation", "paid-advertising", "marketing-automation", "social-media-management"],
+    services: ["lead-generation", "paid-advertising", "marketing-automation", "content-creation"],
     image: IMG.realEstate,
   },
   {
@@ -791,7 +829,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Trust-Building Content", description: "We create doctor explainer videos, educational social posts and patient-friendly graphics that answer common questions and position your team as the experts." },
       { title: "Frictionless Booking", description: "We design clear service pages and appointment funnels, then track every booking back to its source so you can see which campaigns fill your schedule." },
     ],
-    services: ["digital-marketing", "web-development", "customer-support", "administrative-support"],
+    services: ["lead-generation", "web-development", "customer-support", "administrative-support"],
     image: IMG.healthcare,
   },
   {
@@ -837,7 +875,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Thought Leadership Content", description: "We turn your knowledge into LinkedIn posts, short expert videos, articles and branded graphics that build authority with decision-makers." },
       { title: "Consultation Funnels", description: "We design clear service pages and booking flows for consultations, and track which channels bring in your most valuable client enquiries." },
     ],
-    services: ["digital-marketing", "graphic-design-branding", "administrative-support", "business-operations-support"],
+    services: ["lead-generation", "graphic-design-branding", "administrative-support", "business-operations-support"],
     image: IMG.professional,
   },
   {
@@ -853,7 +891,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Overflow Campaign Management", description: "We support your team with social media management, ad setup and campaign execution during busy periods or new client onboarding." },
       { title: "Scalable Delivery", description: "We work in your tools and workflows with clear turnaround times, so you can sell more retainers with confidence and protect your margins." },
     ],
-    services: ["paid-advertising", "web-development", "graphic-design-branding", "social-media-management"],
+    services: ["paid-advertising", "web-development", "graphic-design-branding", "content-creation"],
     image: IMG.agency,
   },
   {
@@ -869,7 +907,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Student-First Content", description: "We create campus tour reels, student testimonial videos, course explainers and social graphics that show what learning with you actually feels like." },
       { title: "Enquiry-to-Application Funnels", description: "We optimise course pages and enquiry forms, then track every lead from first click to submitted application so you know which programmes and channels perform." },
     ],
-    services: ["social-media-management", "content-creation", "ai-marketing", "landing-pages-sales-funnels"],
+    services: ["content-creation", "paid-advertising", "ai-marketing", "landing-pages-sales-funnels"],
     image: IMG.education,
   },
   {
@@ -885,7 +923,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Consistent Social Presence", description: "We plan, design and publish content and short-form videos across the platforms your customers use, building an audience month after month." },
       { title: "Budget-Smart Growth", description: "We run small, focused ad campaigns and local SEO, test what works, and scale only the channels that bring real customers." },
     ],
-    services: ["graphic-design-branding", "web-development", "digital-marketing", "business-operations-support"],
+    services: ["graphic-design-branding", "web-development", "lead-generation", "business-operations-support"],
     image: IMG.startup,
   },
   {
@@ -901,7 +939,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Local Discovery", description: "We optimise your Google Business Profile, manage reviews and run location-based ads to reach diners near you at mealtimes." },
       { title: "Direct Orders & Loyalty", description: "We promote direct ordering, offers and loyalty campaigns, and track which posts and ads drive bookings and orders." },
     ],
-    services: ["social-media-management", "content-creation", "paid-advertising", "ai-marketing"],
+    services: ["content-creation", "paid-advertising", "lead-generation", "ai-marketing"],
     image: IMG.unboxing,
   },
   {
@@ -917,7 +955,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Candidate Attraction", description: "We create job ad creatives, employer-brand videos and social content that make your roles stand out and drive more qualified applications." },
       { title: "Pipeline Visibility", description: "We optimise job and service pages and track cost per applicant and per client lead, so you can invest where placements actually come from." },
     ],
-    services: ["lead-generation", "social-media-management", "content-creation", "landing-pages-sales-funnels"],
+    services: ["lead-generation", "content-creation", "landing-pages-sales-funnels", "ai-marketing"],
     image: IMG.support,
   },
   {
@@ -992,7 +1030,7 @@ export type Project = {
 /* Project showcases describe scope only — client names and metrics are
    shared privately during consultations. Replace with approved case studies. */
 export const PROJECTS: Project[] = [
-  { slug: "social-media-marketing", title: "Social Media Marketing", industry: "Social Media", category: "creative", services: ["Social Media Management", "Content Creation", "Social Media Design"], summary: "A cohesive social content system built around clear brand voice and consistent publishing.", image: srRentalsSocialMedia },
+  { slug: "social-media-marketing", title: "Social Media Marketing", industry: "Social Media", category: "creative", services: ["Content Creation", "Social Media Design"], summary: "A cohesive social content system built around clear brand voice and consistent publishing.", image: srRentalsSocialMedia },
   { slug: "go-high-level", title: "GoHighLevel", industry: "CRM & Automation", category: "automation", services: ["GoHighLevel Setup", "CRM Automation", "Sales Funnels"], summary: "A connected CRM and automation system for capturing, organizing, and following up with leads.", image: IMG.dataLaptop },
   { slug: "advertising-creatives", title: "Advertising Creatives", industry: "Advertising", category: "performance", services: ["Advertising Creatives", "Performance Marketing"], summary: "Campaign-ready creative assets designed to communicate offers clearly across paid channels.", image: "/paid-media/proplan-engineering-campaign.webp" },
   { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
@@ -1145,7 +1183,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Publishing & review", text: "Prepared content for publishing and used ongoing review to guide future topics and creative." },
     ],
     deliverables: ["Social channel and content review", "Content themes and publishing calendar", "Platform-ready social media designs", "Reusable content templates", "Caption and copy support", "Publishing and performance review"],
-    serviceSlugs: ["social-media-management", "content-creation", "social-media-design"],
+    serviceSlugs: ["content-creation", "social-media-design"],
     gallery: [srRentalsSocialMedia, greenhouseSocialGrid],
   },
   "course-launch-campaign": {
@@ -1159,7 +1197,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Email sequences", text: "Built nurture, launch and cart-close email sequences for the waitlist." },
     ],
     deliverables: ["Launch plan & timeline", "Short-form video & social content", "Paid social campaigns", "Waitlist landing page", "Launch email sequences", "Post-launch review"],
-    serviceSlugs: ["social-media-management", "paid-advertising", "content-creation", "ai-marketing"],
+    serviceSlugs: ["paid-advertising", "content-creation", "ai-marketing"],
     gallery: [IMG.education, IMG.creator],
   },
 };

@@ -91,13 +91,13 @@ export default function SeoGeo() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3" data-stagger>
+          <div className="mt-12 grid items-stretch gap-4 md:grid-cols-3" data-stagger>
             {VISIBILITY_ITEMS.map((item, index) => (
-              <article key={item.title} className="group rounded-[24px] border border-ink/10 bg-lavender p-7 transition-transform duration-500 hover:-translate-y-2 sm:p-8">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-volt text-sm font-semibold text-ink">
+              <article key={item.title} className="flex h-full flex-col rounded-[24px] border border-ink/10 bg-lavender p-7 transition-transform duration-500 sm:p-8">
+                <span className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-volt text-sm font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-volt">
                   0{index + 1}
                 </span>
-                <h3 className="mt-8 text-2xl leading-tight">{item.title}</h3>
+                <h3 className="mt-8 min-h-[58px] text-2xl leading-tight">{item.title}</h3>
                 <p className="mt-4 leading-relaxed text-deep/70">{item.text}</p>
               </article>
             ))}
@@ -116,14 +116,14 @@ export default function SeoGeo() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-3" data-stagger="0.12">
+          <div className="mt-12 grid items-stretch gap-5 md:grid-cols-3">
             {HOW_AI_CHOOSES.map((item) => (
               <article
                 key={item.number}
-                className="rounded-[24px] border border-white/10 bg-ink p-7 transition-all duration-500 hover:-translate-y-2 hover:border-volt/40 hover:shadow-[0_20px_60px_-24px_rgba(31,230,7,0.28)] sm:rounded-[28px] sm:p-9"
+                className="flex h-full flex-col rounded-[24px] border border-white/10 bg-ink p-7 transition-all duration-500 hover:-translate-y-2 hover:border-volt/40 hover:shadow-[0_20px_60px_-24px_rgba(31,230,7,0.28)] sm:rounded-[28px] sm:p-9"
               >
                 <span className="font-display text-5xl text-volt/80">{item.number}</span>
-                <h3 className="mt-10 max-w-sm text-2xl leading-tight">{item.title}</h3>
+                <h3 className="mt-10 min-h-[58px] max-w-sm text-2xl leading-tight">{item.title}</h3>
                 <p className="mt-5 leading-relaxed text-aqua/65">{item.text}</p>
               </article>
             ))}

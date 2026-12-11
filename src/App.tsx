@@ -4,7 +4,6 @@ import { NavContext, parseHash, type Route } from "@/lib/router";
 import { gsap, initAnimations, prefersReducedMotion, ScrollTrigger } from "@/lib/anim";
 import { getLenis, scrollToId, scrollToTop, setLenis } from "@/lib/scroll";
 import { categoryByPageSlug, industryBySlug, platformBySlug, projectBySlug, serviceBySlug } from "@/data/site";
-import { socialMediaCaseBySlug } from "@/data/SocialMediaportfolio";
 import { Navbar } from "@/components/Navbar";
 import { Footer, ReviewRibbon } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
@@ -19,7 +18,6 @@ import ServiceCategory from "@/pages/ServiceCategory";
 import PaidMedia from "@/pages/PaidMedia";
 import SeoGeo from "@/pages/SeoGeo";
 import PlatformDetail from "@/pages/PlatformDetail";
-import SocialMediaCaseStudyPage from "@/pages/SocialMediaCaseStudy";
 import Industries from "@/pages/Industries";
 import IndustryDetail from "@/pages/IndustryDetail";
 import Work from "@/pages/Work";
@@ -48,11 +46,6 @@ function renderPage(route: Route): ReactNode {
       if (b === "seo-geo" && !c) return <SeoGeo />;
       const category = !c ? categoryByPageSlug(b) : undefined;
       if (category) return <ServiceCategory category={category} />;
-      if (c) {
-        if (b !== "social-media-management") return <NotFound />;
-        const project = socialMediaCaseBySlug(c);
-        return project ? <SocialMediaCaseStudyPage project={project} /> : <NotFound />;
-      }
       const s = serviceBySlug(b);
       if (!s) return <NotFound />;
       if (s.slug === "landing-pages-sales-funnels") return <LandingFunnels />;

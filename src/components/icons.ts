@@ -8,10 +8,8 @@ import type { CategoryKey } from "@/data/site";
 
 export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "account-based-marketing": Magnet,
-  "digital-marketing": Megaphone,
   "lead-generation": Magnet,
   "paid-advertising": Target,
-  "social-media-management": Share2,
   "ui-ux-design": Palette,
   "web-development": Code2,
   "ecommerce-store": ShoppingBag,

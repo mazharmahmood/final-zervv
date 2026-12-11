@@ -107,14 +107,14 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             </div>
           </div>
 
-          <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3">
+          <div className="no-scrollbar mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => {
               const ServiceIcon = SERVICE_ICONS[service.slug] ?? ArrowRight;
               return (
                 <Link
                   key={service.slug}
                   to={`/services/${service.slug}`}
-                  className="group flex min-h-[220px] w-[min(78vw,280px)] shrink-0 snap-start flex-col rounded-[20px] bg-white p-6 text-ink shadow-sm transition-transform hover:-translate-y-1 sm:w-[280px]"
+                  className="group flex min-h-[220px] w-full flex-col rounded-[20px] bg-white p-6 text-ink shadow-sm transition-transform hover:-translate-y-1"
                 >
                   <span className="flex items-center justify-between">
                     <span className="grid h-12 w-12 place-items-center rounded-xl bg-mint text-deep transition-colors group-hover:bg-volt">

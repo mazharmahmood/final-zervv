@@ -162,7 +162,7 @@ export default function LandingFunnels() {
       </section>
 
       {service.pageContent?.whyItMatters && (
-        <section className="bg-mint py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="landing-funnels-why-heading">
+        <section className="bg-lavender py-20 text-ink sm:py-24 lg:py-28" aria-labelledby="landing-funnels-why-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <h2 id="landing-funnels-why-heading" className="mt-4 font-display text-3xl leading-tight sm:text-4xl">
               Why it matters

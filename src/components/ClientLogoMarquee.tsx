@@ -1,14 +1,10 @@
 import basslineSessions from "@/assets/client-logos/bassline-sessions.webp";
-import careGarden from "@/assets/client-logos/care-garden.webp";
 import creatik from "@/assets/client-logos/creatik.webp";
-import pettyWednesday from "@/assets/client-logos/petty-wednesday.webp";
 import reminderStyle from "@/assets/client-logos/reminder-style.webp";
 import resortDance from "@/assets/client-logos/resort-dance.webp";
-import servicez from "@/assets/client-logos/servicez.webp";
 import theVirtualz from "@/assets/client-logos/the-virtualz.webp";
 import uDivine from "@/assets/client-logos/u-divine.webp";
 import vervi from "@/assets/client-logos/vervi.webp";
-import wowGlobalWellness from "@/assets/client-logos/wow-global-wellness.webp";
 
 const CLIENT_LOGOS = [
   { name: "Resort Dance", src: resortDance },
@@ -17,10 +13,6 @@ const CLIENT_LOGOS = [
   { name: "Reminder Style", src: reminderStyle },
   { name: "Bassline Sessions", src: basslineSessions },
   { name: "Creatik", src: creatik },
-  { name: "Servicez", src: servicez },
-  { name: "Care Garden Assisted Living", src: careGarden },
-  { name: "W.O.W Global Wellness", src: wowGlobalWellness },
-  { name: "Petty Wednesday", src: pettyWednesday },
   { name: "Vervi", src: vervi },
 ];
 

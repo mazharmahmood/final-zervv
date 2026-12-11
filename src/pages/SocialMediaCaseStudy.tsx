@@ -15,7 +15,7 @@ export default function SocialMediaCaseStudy({ project }: { project: SocialMedia
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
             <Link to="/" className="ulink hover:text-white">Home</Link>
             <span className="text-white/30">/</span>
-            <Link to="/services/social-media-management" className="ulink hover:text-white">Social Media Management</Link>
+            <Link to="/work" className="ulink hover:text-white">Work</Link>
             <span className="text-white/30">/</span>
             <span className="text-volt">{project.client}</span>
           </nav>
@@ -57,8 +57,8 @@ export default function SocialMediaCaseStudy({ project }: { project: SocialMedia
                 ))}
               </ul>
             </div>
-            <Link to="/services/social-media-management" className="mt-10 inline-flex text-sm font-medium text-deep hover:text-volt">
-              ← Back to Social Media Management
+            <Link to="/work" className="mt-10 inline-flex text-sm font-medium text-deep hover:text-volt">
+              ← Back to Work
             </Link>
           </div>
         </div>

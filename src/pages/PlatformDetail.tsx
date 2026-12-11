@@ -1958,21 +1958,21 @@ function KlaviyoInstantlySections() {
   }, []);
 
   const segmentDots = [
-    { color: "#75e9ef", x0: 5, y0: 10, x1: 7, y1: 27 },
+    { color: "#dff2f5", x0: 5, y0: 10, x1: 7, y1: 27 },
     { color: "#1fe607", x0: 25, y0: 72, x1: 13, y1: 34 },
-    { color: "#75e9ef", x0: 76, y0: 12, x1: 18, y1: 30 },
+    { color: "#dff2f5", x0: 76, y0: 12, x1: 18, y1: 30 },
     { color: "#1fe607", x0: 86, y0: 70, x1: 11, y1: 39 },
-    { color: "#75e9ef", x0: 41, y0: 18, x1: 16, y1: 25 },
+    { color: "#dff2f5", x0: 41, y0: 18, x1: 16, y1: 25 },
     { color: "#1fe607", x0: 8, y0: 59, x1: 45, y1: 64 },
-    { color: "#75e9ef", x0: 31, y0: 8, x1: 49, y1: 70 },
+    { color: "#dff2f5", x0: 31, y0: 8, x1: 49, y1: 70 },
     { color: "#1fe607", x0: 67, y0: 76, x1: 53, y1: 62 },
-    { color: "#75e9ef", x0: 92, y0: 45, x1: 47, y1: 75 },
+    { color: "#dff2f5", x0: 92, y0: 45, x1: 47, y1: 75 },
     { color: "#1fe607", x0: 56, y0: 35, x1: 51, y1: 67 },
-    { color: "#75e9ef", x0: 18, y0: 26, x1: 80, y1: 29 },
+    { color: "#dff2f5", x0: 18, y0: 26, x1: 80, y1: 29 },
     { color: "#1fe607", x0: 37, y0: 83, x1: 85, y1: 35 },
-    { color: "#75e9ef", x0: 62, y0: 14, x1: 89, y1: 27 },
+    { color: "#dff2f5", x0: 62, y0: 14, x1: 89, y1: 27 },
     { color: "#1fe607", x0: 82, y0: 57, x1: 84, y1: 39 },
-    { color: "#75e9ef", x0: 48, y0: 78, x1: 88, y1: 33 },
+    { color: "#dff2f5", x0: 48, y0: 78, x1: 88, y1: 33 },
   ];
   type SegmentDotStyle = CSSProperties & {
     "--x0": string;

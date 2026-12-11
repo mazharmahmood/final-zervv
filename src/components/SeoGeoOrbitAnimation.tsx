@@ -54,7 +54,7 @@ export function SeoGeoOrbitAnimation({ className }: { className?: string }) {
           position: absolute;
           left: 50%;
           top: 50%;
-          border: 1px dashed rgba(57, 255, 136, .3);
+          border: 1px dashed rgba(31, 230, 7, .35);
           border-radius: 50%;
         }
         .seo-orbit-ring--outer {
@@ -80,7 +80,7 @@ export function SeoGeoOrbitAnimation({ className }: { className?: string }) {
           background: #fff;
           display: grid;
           place-items: center;
-          box-shadow: 0 14px 40px rgba(0, 0, 0, .45), 0 0 40px rgba(57, 255, 136, .3);
+          box-shadow: 0 14px 40px rgba(0, 0, 0, .45), 0 0 40px rgba(31, 230, 7, .24);
         }
         .seo-orbit-node--dark {
           background: #0d0d0d;
@@ -106,12 +106,12 @@ export function SeoGeoOrbitAnimation({ className }: { className?: string }) {
           border-radius: 50%;
           display: grid;
           place-items: center;
-          background: radial-gradient(circle, #0f6a55, #06322e);
-          border: 1px solid #39ff88;
+          background: radial-gradient(circle, #103b42, #092228);
+          border: 1px solid #1fe607;
           font-weight: 800;
           letter-spacing: .12em;
           font-size: clamp(13px, 3vw, 20px);
-          box-shadow: 0 0 60px rgba(57, 255, 136, .5);
+          box-shadow: 0 0 60px rgba(31, 230, 7, .38);
         }
         .seo-orbit-core::before,
         .seo-orbit-core::after {
@@ -119,7 +119,7 @@ export function SeoGeoOrbitAnimation({ className }: { className?: string }) {
           position: absolute;
           inset: 0;
           border-radius: 50%;
-          border: 1px solid #39ff88;
+          border: 1px solid var(--color-aqua);
           animation: seo-orbit-pulse 3s ease-out infinite;
         }
         .seo-orbit-core::after { animation-delay: 1.5s; }
@@ -151,7 +151,7 @@ export function SeoGeoOrbitAnimation({ className }: { className?: string }) {
           color: #9bbdb4;
           margin-bottom: 5px;
         }
-        .seo-orbit-hit { color: #39ff88; font-weight: 700; }
+        .seo-orbit-hit { color: #1fe607; font-weight: 700; }
         .seo-orbit-caret::after {
           content: "|";
           animation: seo-orbit-blink 1s infinite;

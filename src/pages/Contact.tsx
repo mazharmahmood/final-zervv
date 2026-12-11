@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { useSeo } from "@/lib/seo";
+import { Link } from "@/lib/router";
 import { CATEGORIES, CONTACT, FAQS, servicesIn } from "@/data/site";
 import { PageHero } from "@/components/Sections";
 import { FaqList } from "@/components/Cards";
@@ -96,14 +97,14 @@ export default function Contact() {
               </div>
             </div>
             <div className="rounded-[28px] bg-mint p-8" data-fade>
-              <p className="eyebrow text-[0.6rem] text-deep/60">What happens next</p>
+              <p className="text-[26px] font-semibold leading-tight text-deep/60">What happens next</p>
               <ol className="mt-6 space-y-5">
                 {NEXT.map((s) => (
                   <li key={s.n} className="flex gap-4">
                     <span className="font-label text-xs text-deep/50">{s.n}</span>
                     <div>
-                      <p className="font-medium text-ink">{s.t}</p>
-                      <p className="text-sm text-deep/70">{s.d}</p>
+                      <p className="text-[16px] font-medium leading-tight text-ink">{s.t}</p>
+                      <p className="mt-1 text-[11px] leading-tight text-deep/70">{s.d}</p>
                     </div>
                   </li>
                 ))}
@@ -190,9 +191,15 @@ export default function Contact() {
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div>
             <SectionHeading title="Frequently asked *questions.*" />
-            <a href={`mailto:${CONTACT.email}`} className="mt-8 inline-flex items-center gap-2 font-medium text-deep" data-fade>
-              <span className="ulink">Still curious? Email us</span> <ArrowUpRight size={16} />
-            </a>
+            <Link
+              to="/contact"
+              className="group mt-8 inline-flex items-center gap-2 cursor-pointer font-medium text-deep"
+              aria-label="Open the ZERVV contact form"
+              data-fade
+            >
+              <span className="ulink">Still curious? Email us</span>
+              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
+            </Link>
           </div>
           <FaqList items={FAQS} />
         </div>

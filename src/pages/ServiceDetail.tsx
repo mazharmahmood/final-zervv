@@ -834,6 +834,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
     "lead-generation",
     "account-based-marketing",
     "paid-advertising",
+    "administrative-support",
+    "customer-support",
+    "business-operations-support",
   ].includes(service.slug);
   const [activeLeadChannel, setActiveLeadChannel] = useState(0);
   const [leadChannelAutoRotate, setLeadChannelAutoRotate] = useState(true);
@@ -859,7 +862,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
   const isIndustrySpecificAI = service.slug === "industry-specific-ai";
   const isSeoContentService = ["organic-content-strategies", "campaign-localization"].includes(service.slug);
   const showChannelSetup = isLeadGeneration || ["account-based-marketing", "paid-advertising"].includes(service.slug);
-  const isPaidMediaDetail = ["lead-generation", "account-based-marketing", "paid-advertising", "digital-marketing"].includes(service.slug);
+  const isPaidMediaDetail = ["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug);
+  const hasResultsPath = [
+    "content-creation",
+    "administrative-support",
+    "customer-support",
+    "business-operations-support",
+  ].includes(service.slug);
   const timeline = isPaidMediaServiceSlug(service.slug) ? PAID_MEDIA_TIMELINES[service.slug] : null;
 
   useEffect(() => {
@@ -968,7 +977,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       ) : (
         <PageHero
-          eyebrow={cat.key === "creative" || isSeoContentService ? "" : cat.name}
+          eyebrow={cat.key === "creative" || isSeoContentService || hasResultsPath ? "" : cat.name}
           title={isAiAgents || isIndustrySpecificAI ? service.tagline : service.name}
           text={isAiAgents || isIndustrySpecificAI ? service.description : service.tagline}
           crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
@@ -1187,7 +1196,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {!isAiAgents && service.pageContent?.whyItMatters && (
         <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            {!isSeoContentService && !["ecommerce-store", "ui-ux-design"].includes(service.slug) && <Eyebrow>{service.name}</Eyebrow>}
+            {!isSeoContentService && !["ecommerce-store", "ui-ux-design"].includes(service.slug) && !hasResultsPath && <Eyebrow>{service.name}</Eyebrow>}
             <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
               Why it matters
             </h2>
@@ -1257,7 +1266,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {service.pageContent?.process && (
+      {service.pageContent?.process && !hasResultsPath && (
         <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-process-heading`}>
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <Eyebrow>Our process</Eyebrow>
@@ -1456,9 +1465,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
                   ? "Leads are easy. Qualified leads, every month, are the business."
                   : service.slug === "account-based-marketing"
                     ? "Focus your marketing on the accounts most likely to grow your business."
-                    : service.slug === "digital-marketing"
-                      ? "Make every marketing channel work toward measurable growth."
-                      : "Turn paid campaigns into measurable growth and qualified sales calls."}
+                    : "Turn paid campaigns into measurable growth and qualified sales calls."}
               </h2>
               <p className="mt-7 max-w-2xl font-sans text-base leading-[1.7] text-deep/75 sm:text-lg">
                 {isLeadGeneration
@@ -1532,7 +1539,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             )}
           </div>
         </section>
-      ) : service.slug === "ui-ux-design" || cat.key === "graphic" ? null : <ServiceProcessSection />}
+      ) : service.slug === "ui-ux-design" || cat.key === "graphic" || hasResultsPath ? null : <ServiceProcessSection />}
 
       {showChannelSetup && (
         <section className="bg-white pb-24 pt-4 text-ink sm:pb-32 sm:pt-8">
@@ -1624,7 +1631,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
-      {!showChannelSetup && cat.key !== "automation" && cat.key !== "creative" && cat.key !== "graphic" && !["organic-content-strategies", "campaign-localization"].includes(service.slug) && (
+      {!showChannelSetup && cat.key !== "automation" && cat.key !== "creative" && cat.key !== "graphic" && !["organic-content-strategies", "campaign-localization"].includes(service.slug) && !hasResultsPath && (
         <>
           {/* Ideal for */}
           <section className="bg-aqua py-24 sm:py-28">
@@ -1666,6 +1673,33 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </>
       )}
 
+      {hasResultsPath && (
+        <section className="bg-deep py-20 text-white sm:py-28" aria-labelledby={`${service.slug}-results-path-heading`}>
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <h2 id={`${service.slug}-results-path-heading`} className="max-w-3xl text-[clamp(2.25rem,4vw,4.25rem)] leading-[1.08] tracking-[-0.035em]">
+              Your path to <span className="text-volt">results.</span>
+            </h2>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+              {(service.pageContent?.process ?? [
+                { title: "Strategy Call", description: "Book a free strategy call to discuss your goals, challenges and requirements." },
+                { title: "Discovery & Plan", description: "We study your business in depth and craft a personalized strategy and timeline." },
+                { title: "Dedicated Team", description: "We assign a dedicated expert or team — no recruiting, training or managing on your side." },
+                { title: "Execute & Scale", description: "We execute, track performance and keep you updated every step of the way." },
+              ]).map((step, index) => (
+                <article
+                  key={step.title}
+                  className="flex min-h-[250px] flex-col rounded-[24px] border border-white/10 bg-ink p-7 transition-all duration-500 hover:-translate-y-2 hover:border-volt/40 sm:p-8"
+                >
+                  <span className="font-display text-5xl text-volt/80">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-10 text-2xl leading-tight">{step.title}</h3>
+                  <p className="mt-5 leading-relaxed text-aqua/65">{step.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {service.slug === "ecommerce-store" ? (
         <MarketingPlanCTA
           title={"Get your free\nE-commerce *plan.*"}
@@ -1676,8 +1710,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
           title={"Get your free\nUI/UX *plan.*"}
           text="Book a free strategy call with a ZERVV specialist. We'll review your site, user journeys and conversion goals, then give you a practical UI/UX plan you can act on, whether you work with us or not."
         />
+      ) : service.slug === "content-creation" ? (
+        <MarketingPlanCTA
+          title={"Let's grow your\nStartups & Small *Businesses business.*"}
+          text="Talk with ZERVV about a practical growth plan for your startups & small businesses business."
+        />
       ) : ((cat.key !== "creative" && cat.key !== "graphic") || MARKETING_PLAN_CTA_SLUGS.has(service.slug)) && !AI_PAGES_WITH_SHARED_CTA.has(service.slug) && !isSeoContentService && <MarketingPlanCTA />}
-      {cat.key !== "creative" && cat.key !== "graphic" && !isSeoContentService && !["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
+      {cat.key !== "creative" && cat.key !== "graphic" && !isSeoContentService && !hasResultsPath && !["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}
     </div>
   );
 }
