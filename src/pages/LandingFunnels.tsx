@@ -126,10 +126,10 @@ export default function LandingFunnels() {
       </section>
 
       <section className="bg-white py-20 text-ink sm:py-24 lg:py-28" aria-label="Overview and deliverables">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.95fr] lg:gap-16 lg:px-10">
           <div>
-            <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">Overview</h2>
-            <p className="mt-4 max-w-4xl font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+            <h2 className="font-display text-4xl font-bold leading-tight tracking-tight text-ink">Overview</h2>
+            <p className="mt-4 max-w-4xl text-lg leading-relaxed text-ink" data-scrub-text>
               <SplitText mode="plain" text={service.description} />
             </p>
             <div className="mt-12 flex items-center gap-4" data-fade>
@@ -140,9 +140,9 @@ export default function LandingFunnels() {
             </div>
           </div>
           <div className="rounded-[30px] bg-mint p-7 sm:p-10" data-fade>
-            <p className="eyebrow text-[0.62rem] text-deep/60">
+            <h2 className="font-display text-4xl leading-tight tracking-[-0.03em] text-ink">
               {service.pageContent?.deliverablesHeading ?? "What we deliver"}
-            </p>
+            </h2>
             <ul className="mt-7 space-y-1" data-stagger>
               {service.pageContent?.deliverables?.map((item, index) => (
                 <li key={item.title} className="flex items-start gap-4 border-b border-ink/10 py-4 last:border-0">
@@ -150,7 +150,8 @@ export default function LandingFunnels() {
                     <Check size={15} strokeWidth={2.6} />
                   </span>
                   <span className="flex-1 text-ink">
-                    <strong className="font-semibold">{item.title}:</strong> {item.description}
+                    <strong className="block text-xl leading-tight">{item.title}</strong>
+                    <span className="mt-1 block text-xs leading-relaxed">{item.description}</span>
                   </span>
                   <span className="font-label text-[0.6rem] text-deep/40">0{index + 1}</span>
                 </li>

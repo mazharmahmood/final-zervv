@@ -543,11 +543,11 @@
 }
 .hubspot-core-title {
   fill: #09272c;
-  font: 800 22px system-ui, sans-serif;
+  font: 800 22px var(--font-sans);
 }
 .hubspot-core-subtitle {
   fill: #09272c;
-  font: 600 10.5px system-ui, sans-serif;
+  font: 600 10.5px var(--font-sans);
 }
 .hubspot-node {
   fill: #103b42;
@@ -557,7 +557,7 @@
 }
 .hubspot-node-label {
   fill: #f7ffff;
-  font: 600 12.5px system-ui, sans-serif;
+  font: 600 12.5px var(--font-sans);
 }
 .hubspot-revenue-card {
   fill: #09272c;
@@ -566,11 +566,11 @@
 }
 .hubspot-revenue-value {
   fill: #1fe607;
-  font: 800 30px system-ui, sans-serif;
+  font: 800 30px var(--font-sans);
 }
 .hubspot-revenue-label {
   fill: #acd0d1;
-  font: 600 11px system-ui, sans-serif;
+  font: 600 11px var(--font-sans);
 }
 .hubspot-packet { fill: #75e9ef; }
 .hubspot-packet--green { fill: #1fe607; }
@@ -704,7 +704,7 @@
 }
 .hubspot-integration-label {
   fill: #f7ffff;
-  font: 600 10px system-ui, sans-serif;
+  font: 600 10px var(--font-sans);
 }
 .hubspot-integration-packet { fill: #75e9ef; }
 @keyframes hubspot-ai-beat {
@@ -718,7 +718,7 @@
   gap: 18px;
 }
 .hubspot-dashboard-demo > div:first-child { display: grid; align-self: start; gap: 3px; }
-.hubspot-dashboard-demo > div:first-child b { color: #1fe607; font: 800 1.25rem system-ui, sans-serif; }
+.hubspot-dashboard-demo > div:first-child b { color: #1fe607; font: 800 1.25rem var(--font-sans); }
 .hubspot-dashboard-demo > div:first-child span { color: #acd0d1; font-size: .62rem; }
 .hubspot-bars {
   position: relative;
@@ -794,7 +794,7 @@
   border-radius: 20px;
   background: #1fe607;
   color: #09272c;
-  font: 800 1.25rem system-ui, sans-serif;
+  font: 800 1.25rem var(--font-sans);
   white-space: nowrap;
   animation: ghl-merge-core-pop 7s ease-in-out infinite;
 }
@@ -992,7 +992,7 @@
 }
 .zapier-hub-label {
   fill: #f7ffff;
-  font: 600 12.5px system-ui, sans-serif;
+  font: 600 12.5px var(--font-sans);
   text-anchor: middle;
 }
 .zapier-hub-packet {
@@ -1213,6 +1213,47 @@
 .client-logo-marquee:hover .client-logo-track {
   animation-play-state: paused;
 }
+.review-ribbon {
+  overflow: hidden;
+  border-top: 1px solid rgba(223, 242, 245, 0.12);
+  border-bottom: 1px solid rgba(223, 242, 245, 0.12);
+  background: var(--color-deep);
+  padding: 8px 0;
+}
+.review-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: client-logo-scroll-right 62s linear infinite;
+  will-change: transform;
+}
+.review-ribbon-group {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  gap: 16px;
+  padding-right: 16px;
+}
+.review-ribbon-card {
+  width: calc((100vw - 80px) / 3);
+  height: 126px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 211, 214, 0.2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(20, 67, 73, 0.98), rgba(8, 39, 45, 0.98));
+  padding: 10px 12px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+.review-ribbon-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(31, 230, 7, 0.35);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28), 0 0 24px rgba(31, 230, 7, 0.08);
+}
+@media (max-width: 639px) {
+  .review-ribbon-card {
+    width: 280px;
+  }
+}
 @keyframes meta-feed-scroll {
   to { transform: translateY(-50%); }
 }
@@ -1221,6 +1262,12 @@
     overflow-x: auto;
   }
   .client-logo-track {
+    animation: none;
+  }
+  .review-ribbon {
+    overflow-x: auto;
+  }
+  .review-ribbon-track {
     animation: none;
   }
   .meta-feed-track {
@@ -2234,53 +2281,18 @@
   --text-8xl: clamp(6rem, calc(6rem + 0.625vw), 6.625rem);
   --text-9xl: clamp(8rem, calc(8rem + 0.75vw), 8.75rem);
 
-  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-label: "Unbounded", "Satoshi", ui-sans-serif, sans-serif;
+  --font-display: "Space Grotesk", "Satoshi", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-label: "Satoshi", sans-serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-[data-font-theme="home"] {
-  --font-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-label: "Unbounded", "Satoshi", ui-sans-serif, sans-serif;
-  font-family: var(--font-sans);
-}
-
-[data-font-theme="company"] {
-  --font-display: "Manrope", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Space Grotesk", "Satoshi", ui-sans-serif, sans-serif;
-  font-family: var(--font-sans);
-}
-
-[data-font-theme="services"] {
-  --font-display: "Space Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Unbounded", "Satoshi", ui-sans-serif, sans-serif;
-  font-family: var(--font-sans);
-}
-
-[data-font-theme="industries"] {
-  --font-display: "Outfit", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Space Grotesk", "Satoshi", ui-sans-serif, sans-serif;
-  font-family: var(--font-sans);
-}
-
-[data-font-theme="portfolio"] {
-  --font-display: "Outfit", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Space Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Unbounded", "Satoshi", ui-sans-serif, sans-serif;
-  font-family: var(--font-sans);
-}
-
-[data-font-theme="platforms"] {
-  --font-display: "Manrope", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Space Grotesk", "Satoshi", ui-sans-serif, sans-serif;
+[data-font-theme] {
+  --font-display: "Space Grotesk", "Satoshi", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-label: "Satoshi", sans-serif;
   font-family: var(--font-sans);
 }
 
@@ -2317,6 +2329,9 @@ h1, h2, h3, h4, .font-display {
 }
 
 }
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+p { font-family: var(--font-sans); }
 
 @layer utilities {
   .text-ink,
@@ -2609,7 +2624,7 @@ h1, h2, h3, h4, .font-display {
 .creative-showcase-copy { max-width: 920px; }
 .creative-showcase-title {
   margin: 0;
-  font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--font-sans, "Satoshi", sans-serif);
   font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -2881,8 +2896,17 @@ h1, h2, h3, h4, .font-display {
 .roll-col span { height: 1em; display: block; }
 
 /* Horizontal scroll fallback */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { scrollbar-width: none; }
+html,
+body,
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 /* Dropdown panel motion */
 .dd-panel {
@@ -2916,12 +2940,12 @@ h1, h2, h3, h4, .font-display {
 }
 .klaviyo-instantly-node-label {
   fill: #f7ffff;
-  font: 600 11.5px system-ui, sans-serif;
+  font: 600 11.5px var(--font-sans);
   text-anchor: middle;
 }
 .klaviyo-instantly-label {
   fill: #78c1c5;
-  font: 600 12px system-ui, sans-serif;
+  font: 600 12px var(--font-sans);
 }
 .klaviyo-instantly-send {
   fill: #1fe607;
@@ -2938,7 +2962,7 @@ h1, h2, h3, h4, .font-display {
 }
 .klaviyo-instantly-meeting-label {
   fill: #09272c;
-  font: 700 11px system-ui, sans-serif;
+  font: 700 11px var(--font-sans);
   text-anchor: middle;
 }
 @keyframes klaviyo-instantly-node-glow {
@@ -3133,6 +3157,11 @@ h1, h2, h3, h4, .font-display {
   line-height: 1.25;
   animation: graphic-design-orbit-counter-spin 48s linear infinite;
 }
+.graphic-design-orbit__tile img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
 .graphic-design-orbit__tile span {
   max-width: 80px;
 }
@@ -3164,7 +3193,8 @@ h1, h2, h3, h4, .font-display {
     border-radius: 20px;
     font-size: 10px;
   }
-  .graphic-design-orbit__tile svg {
+  .graphic-design-orbit__tile svg,
+  .graphic-design-orbit__tile img {
     width: 24px;
     height: 24px;
   }

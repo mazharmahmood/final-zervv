@@ -6,7 +6,7 @@ import { getLenis, scrollToId, scrollToTop, setLenis } from "@/lib/scroll";
 import { categoryByPageSlug, industryBySlug, platformBySlug, projectBySlug, serviceBySlug } from "@/data/site";
 import { socialMediaCaseBySlug } from "@/data/SocialMediaportfolio";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { Footer, ReviewRibbon } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
 import { PageTransition, type TransitionHandle } from "@/components/PageTransition";
 import { Cursor } from "@/components/Cursor";
@@ -220,6 +220,7 @@ export default function App() {
             {renderPage(route)}
           </PageShell>
         </main>
+        <ReviewRibbon />
         <Footer />
       </div>
     </NavContext.Provider>

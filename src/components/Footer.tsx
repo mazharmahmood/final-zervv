@@ -2,6 +2,140 @@ import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@/lib/router";
 import { getLenis } from "@/lib/scroll";
 import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug } from "@/data/site";
+import lottleJaxonImage from "@/assets/reviews/lottle-jaxon.png";
+import odigetech95Image from "@/assets/reviews/odigetech95.png";
+import ericaburton100Image from "@/assets/reviews/ericaburton100.png";
+import nlnayoonImage from "@/assets/reviews/nlnayoon.png";
+import socialStylistImage from "@/assets/reviews/social-stylist.png";
+
+const REVIEWS = [
+  {
+    name: "lottle_jaxon",
+    country: "Ireland",
+    flag: "🇮🇪",
+    age: "2 weeks ago",
+    status: "Ongoing collaboration",
+    avatar: "L",
+    avatarClass: "bg-[#ffd4d4]",
+    avatarImage: lottleJaxonImage,
+    text: "Great experience working with Zervv! They understood the project scope right away, accurately matched our target industry and decision-maker criteria, and delivered strong lead generation results on time. Their communication was responsive throughout, making the whole process smooth from start to finish. Would definitely work with them again!",
+  },
+  {
+    name: "odligletech95",
+    country: "United States",
+    flag: "🇺🇸",
+    age: "2 months ago",
+    avatar: "O",
+    avatarClass: "bg-[#d7e0e8]",
+    avatarImage: odigetech95Image,
+    text: "Great experience working with Zervv. He set up and launched the cold email campaign, provided clear performance reports, and has been very responsive throughout the process. He is continuing to monitor the campaign and follow-up sequence through completion. Communication has been professional and consistent.",
+  },
+  {
+    name: "ericaburton100",
+    country: "United States",
+    flag: "🇺🇸",
+    age: "2 months ago",
+    avatar: "e",
+    avatarClass: "bg-[#f1ddff]",
+    avatarImage: ericaburton100Image,
+    text: "The Zervv team has been a great asset to my business. They are professional and willing to do what it takes to get my tasks completed. I can appreciate there is always a specialized team member to address any issues related to my business.",
+  },
+  {
+    name: "emanuelburdette",
+    country: "United States",
+    flag: "🇺🇸",
+    age: "2 weeks ago",
+    avatar: "E",
+    avatarClass: "bg-[#edf5b9]",
+    avatarImage: undefined,
+    text: "Amazing service!",
+  },
+  {
+    name: "precisionworksx",
+    country: "United States",
+    flag: "🇺🇸",
+    age: "3 months ago",
+    avatar: "P",
+    avatarClass: "bg-[#e6e2d7]",
+    avatarImage: undefined,
+    text: "Service like this is unreal. A++ service and job execution. 👍👍👍",
+  },
+  {
+    name: "ninayoon",
+    country: "Switzerland",
+    flag: "🇨🇭",
+    age: "4 months ago",
+    avatar: "N",
+    avatarClass: "bg-[#e7dbe8]",
+    avatarImage: nlnayoonImage,
+    text: "thank you!",
+  },
+  {
+    name: "social_stylist",
+    country: "United States",
+    flag: "🇺🇸",
+    age: "4 months ago",
+    avatar: "S",
+    avatarClass: "bg-[#dfe8eb]",
+    avatarImage: socialStylistImage,
+    text: "Very professional!",
+  },
+];
+
+export function ReviewRibbon() {
+  return (
+    <section className="review-ribbon" aria-label="Zervv client reviews" aria-roledescription="carousel">
+      <div className="review-ribbon-track">
+        {[false, true].map((duplicate) => (
+          <div
+            key={String(duplicate)}
+            className="review-ribbon-group"
+            aria-hidden={duplicate || undefined}
+          >
+            {REVIEWS.map((review) => (
+              <article className="review-ribbon-card" key={`${review.name}-${String(duplicate)}`}>
+                <header className="flex items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    {review.avatarImage ? (
+                      <img
+                        src={review.avatarImage}
+                        alt=""
+                        className="h-9 w-9 shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-base font-semibold text-deep ${review.avatarClass}`}>
+                        {review.avatar}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <h3 className="truncate text-sm font-bold leading-tight text-white">{review.name}</h3>
+                      <p className="flex items-center gap-1.5 text-xs leading-tight text-aqua/70">
+                        <span aria-hidden="true">{review.flag}</span>
+                        {review.country}
+                      </p>
+                    </div>
+                  </div>
+                  {review.status && (
+                    <span className="shrink-0 rounded-full border border-aqua/20 px-2 py-0.5 text-[0.65rem] leading-tight text-aqua/75">
+                      {review.status}
+                    </span>
+                  )}
+                </header>
+                <div className="mt-2.5">
+                  <div className="flex items-center gap-2 text-xs leading-tight text-aqua/60">
+                    <span className="text-sm tracking-[0.1em] text-volt" aria-label="5 out of 5 stars">★★★★★</span>
+                    <span>{review.age}</span>
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-[0.75rem] leading-[1rem] text-aqua/85">{review.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function Footer() {
   const toTop = () => {

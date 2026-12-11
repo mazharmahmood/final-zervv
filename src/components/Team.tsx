@@ -57,7 +57,7 @@ export function TeamSection() {
       <div className="absolute -right-40 top-20 h-[460px] w-[460px] rounded-full bg-volt/10 blur-[140px]" />
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <SectionHeading light eyebrow="Our Team" title="The people behind *ZERVV.*" />
+        <SectionHeading light title="The people behind *ZERVV.*" />
 
         <div ref={grid} className="mt-16 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ perspective: "1600px" }}>
           {TEAM.map((m) => (

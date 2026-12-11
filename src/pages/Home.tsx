@@ -279,7 +279,7 @@ export function Process() {
     <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32" id="process">
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-          <SectionHeading light eyebrow="Our Process" title="Simple, stress-free, *built* for momentum." />
+          <SectionHeading light title="Simple, stress-free, *built* for momentum." />
           <ProcessAnimation />
         </div>
         <div className="relative mt-20">

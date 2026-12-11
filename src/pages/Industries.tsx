@@ -47,7 +47,7 @@ export default function Industries() {
 
       <section className="bg-mint py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading eyebrow="Our approach" title="Industry-aware. *Outcome-obsessed.*" />
+          <SectionHeading title="Industry-aware. *Outcome-obsessed.*" />
           <div className="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
             {STEPS.map((s) => (
               <div key={s.n} className="group relative overflow-hidden rounded-[28px] bg-white p-9">

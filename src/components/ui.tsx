@@ -177,11 +177,11 @@ export function BrandImage({ src, alt, className, imgClass, reveal, zoom, eager 
 }
 
 /* ---------------- Section heading ---------------- */
-export function SectionHeading({ eyebrow, title, light, className, sub }: { eyebrow: string; title: string; light?: boolean; className?: string; sub?: string }) {
+export function SectionHeading({ eyebrow, title, light, className, sub }: { eyebrow?: string; title: string; light?: boolean; className?: string; sub?: string }) {
   return (
     <div className={cn("max-w-3xl", className)}>
-      <Eyebrow light={light}>{eyebrow}</Eyebrow>
-      <h2 className={cn("mt-5 text-[2rem] leading-[1.1] sm:text-[2.6rem] lg:text-[3.25rem]", light ? "text-white" : "text-ink")} data-split>
+      {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
+      <h2 className={cn(eyebrow && "mt-5", "text-[2rem] leading-[1.1] sm:text-[2.6rem] lg:text-[3.25rem]", light ? "text-white" : "text-ink")} data-split>
         <SplitText text={title} accentClass={light ? "text-volt" : ACCENT_MARK} />
       </h2>
       {sub && (

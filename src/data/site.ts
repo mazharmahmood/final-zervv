@@ -2,6 +2,7 @@ import { PHOTO_ARBAZ, PHOTO_AWAIS, PHOTO_USAMA } from "@/assets/team/photos";
 import { FITFOODIE_BOARD, FITFOODIE_PACK } from "@/assets/Projects/images";
 import srRentalsSocialMedia from "@/assets/graphic-design/08-sr-rentals-social-media.webp";
 import greenhouseSocialGrid from "@/assets/graphic-design/02-greenhouse-creative-social-grid.webp";
+import consultingFirmsImage from "@/assets/industries/consulting-firms.png";
 
 export { FITFOODIE_BOARD, FITFOODIE_PACK };
 
@@ -933,7 +934,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Long-Cycle Nurturing", description: "We create landing pages, lead magnets and follow-up sequences that keep prospects engaged, and track which content moves them toward a discovery call." },
     ],
     services: ["account-based-marketing", "lead-generation", "content-creation", "landing-pages-sales-funnels"],
-    image: IMG.strategist,
+    image: consultingFirmsImage,
   },
   {
     slug: "logistics",

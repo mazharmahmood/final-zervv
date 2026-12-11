@@ -57,9 +57,11 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
   return (
     <section ref={heroRef} className="grain relative isolate overflow-hidden bg-ink text-white">
       <div className="grid-lines absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.09] blur-[160px]" />
+      {!compactDescription && (
+        <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.09] blur-[160px]" />
+      )}
 
-      <div className={`relative mx-auto grid min-h-[min(780px,calc(100svh-76px))] max-w-[1440px] items-center px-5 pt-28 sm:px-8 lg:gap-8 lg:px-10 lg:pt-32 ${isPaidMedia ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
+      <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pt-28 sm:px-8 lg:gap-8 lg:px-10 lg:pt-32 ${compactDescription ? "min-h-[620px]" : "min-h-[min(780px,calc(100svh-76px))]"} ${isPaidMedia ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
         <div className="relative z-10 py-8 lg:py-14">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-aqua/65" data-hero-fade data-delay="0.1">
             <Link to="/" className="ulink hover:text-white">Home</Link>

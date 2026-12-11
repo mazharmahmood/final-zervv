@@ -1575,8 +1575,7 @@ function GoHighLevelSections() {
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-4xl">
-            <p className="eyebrow text-deep/55">GoHighLevel · All-in-one growth</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why GoHighLevel</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why GoHighLevel</h2>
             <p className="mt-5 text-lg leading-relaxed text-deep/75">
               GoHighLevel replaces a stack of separate tools with one system. It&apos;s especially strong for service businesses and agencies that rely on fast follow-up, appointment booking and repeat communication. Its built-in AI features can reply to leads, book calls and nurture contacts automatically.
             </p>
@@ -1595,8 +1594,7 @@ function GoHighLevelSections() {
       <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/60">GoHighLevel services</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
             <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
@@ -2316,7 +2314,6 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
                 <span className="text-white/30">/</span>
                 <span className="text-volt">{platform.name}</span>
               </nav>
-              <p className="eyebrow text-aqua/70">{platform.name} · Web development</p>
               <h1 className="mt-6 max-w-4xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
                 {webToolContent.tagline}
               </h1>
@@ -2443,15 +2440,15 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
 
       {webToolContent && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
-          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-            <h2 className="max-w-3xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+          <div className="mx-auto w-full max-w-[1080px] px-5 text-left sm:px-8">
+            <h2 className="max-w-4xl font-display text-3xl leading-tight text-ink sm:text-4xl">
               {webToolContent.whyHeading}
             </h2>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">
+            <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
               {webToolContent.why}
             </p>
 
-            <div className="mt-10 rounded-[24px] bg-mint p-6 sm:p-9">
+            <div className="mt-10 text-left">
               <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">What we deliver</h3>
               <ul className="mt-5 space-y-4">
                 {webToolContent.deliverables.map((item) => (
@@ -2531,14 +2528,14 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <GoHighLevelSections />
       ) : automationPage && platform.slug !== "zapier" && platform.slug !== "hubspot" ? (
         <AutomationPlatformSections platform={platform} page={automationPage} />
-      ) : pageCopy && platform.slug !== "linkedin-ads" && (
+      ) : pageCopy && platform.slug !== "linkedin-ads" && platform.slug !== "chatgpt-ads" && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
           <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10">
             <div>
-              <h2 className="max-w-xl text-[clamp(2.5rem,4.2vw,4.5rem)] font-normal leading-[1.08] tracking-[-0.035em] text-ink">
+              <h2 className="max-w-xl text-[clamp(2.5rem,6.5vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.035em] text-ink">
                 {PLATFORM_SECTION_COPY.intelligenceTitle}
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-deep/70">
+              <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-deep/70">
                 {PLATFORM_SECTION_COPY.intelligenceText}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">

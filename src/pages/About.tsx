@@ -1,7 +1,7 @@
 import { useSeo } from "@/lib/seo";
 import { FAQS, IMG, STATS } from "@/data/site";
 import { CTASection, PageHero } from "@/components/Sections";
-import { BrandImage, Button, Eyebrow, RollingNumber, SectionHeading, SplitText } from "@/components/ui";
+import { BrandImage, Button, RollingNumber, SectionHeading, SplitText } from "@/components/ui";
 import { FaqList } from "@/components/Cards";
 import { TeamSection } from "@/components/Team";
 import { LOGO } from "@/components/Logo";
@@ -21,7 +21,7 @@ export default function About() {
   return (
     <>
       <PageHero
-        eyebrow="About ZERVV"
+        eyebrow=""
         title={"Where service\nmeets *perfection.*"}
         text="We're a results-driven digital marketing and business support agency dedicated to helping businesses grow and scale."
         crumbs={[{ label: "Home", to: "/" }, { label: "About Us" }]}
@@ -32,14 +32,14 @@ export default function About() {
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:px-10">
           <div>
-            <Eyebrow>Our Story</Eyebrow>
+            <h2 className="font-display text-4xl leading-tight text-ink">Our Story</h2>
             <div className="mt-10 grid grid-cols-2 gap-4">
               <BrandImage src={IMG.agency} alt="Strategy session" className="aspect-[3/4] rounded-[24px]" reveal="up" />
               <BrandImage src={IMG.founder} alt="Business owner working" className="mt-12 aspect-[3/4] rounded-[24px]" reveal="up" />
             </div>
           </div>
           <div className="flex flex-col justify-center">
-            <p className="font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.25rem]" data-scrub-text>
+            <p className="font-display text-base leading-relaxed text-ink" data-scrub-text>
               <SplitText
                 mode="plain"
                 accentClass="accent-mark"
@@ -48,12 +48,12 @@ export default function About() {
             </p>
             <div className="mt-12 grid gap-6 sm:grid-cols-2" data-stagger>
               <div className="rounded-[24px] bg-mint p-7">
-                <p className="eyebrow text-[0.6rem] text-deep/60">Our mission</p>
-                <p className="mt-4 text-lg text-ink">Provide efficient, cost-effective solutions that make every business stand out and perform better online.</p>
+                <p className="font-display text-[28px] leading-tight text-ink">Our mission</p>
+                <p className="mt-4 text-base text-ink">Provide efficient, cost-effective solutions that make every business stand out and perform better online.</p>
               </div>
               <div className="rounded-[24px] bg-aqua p-7">
-                <p className="eyebrow text-[0.6rem] text-deep/60">Our vision</p>
-                <p className="mt-4 text-lg text-ink">Be the growth partner ambitious businesses trust to move faster — with service that meets perfection.</p>
+                <p className="font-display text-[28px] leading-tight text-ink">Our vision</p>
+                <p className="mt-4 text-base text-ink">Be the growth partner ambitious businesses trust to move faster — with service that meets perfection.</p>
               </div>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function About() {
       {/* Values */}
       <section className="bg-lavender py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <SectionHeading eyebrow="Our Values" title="Principles behind *every* project." />
+          <SectionHeading title="Principles behind *every* project." />
           <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
             {VALUES.map((v) => (
               <div key={v.title} className="group rounded-[28px] bg-white p-8 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2">
@@ -100,7 +100,7 @@ export default function About() {
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div>
-            <SectionHeading eyebrow="FAQs" title="Questions, *answered.*" />
+            <SectionHeading title="Questions, *answered.*" />
             <div className="mt-8" data-fade>
               <Button to="/contact" variant="dark">Ask us anything</Button>
             </div>

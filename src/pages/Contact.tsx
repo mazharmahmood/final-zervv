@@ -64,7 +64,7 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
+        eyebrow=""
         title={"Let's build\nwhat's *next.*"}
         text="Tell us where you want to go. We'll come back with a clear plan to get you there."
         crumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
@@ -189,7 +189,7 @@ export default function Contact() {
       <section className="bg-mint py-24 sm:py-32" id="faq">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div>
-            <SectionHeading eyebrow="FAQs" title="Frequently asked *questions.*" />
+            <SectionHeading title="Frequently asked *questions.*" />
             <a href={`mailto:${CONTACT.email}`} className="mt-8 inline-flex items-center gap-2 font-medium text-deep" data-fade>
               <span className="ulink">Still curious? Email us</span> <ArrowUpRight size={16} />
             </a>

@@ -1,18 +1,16 @@
-import { useRef } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
 import { INDUSTRIES, serviceBySlug, type Industry } from "@/data/site";
 import { CTASection } from "@/components/Sections";
 import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button } from "@/components/ui";
 
 export default function IndustryDetail({ industry }: { industry: Industry }) {
   useSeo(`${industry.name} Marketing & Support`, `${industry.tagline} ${industry.description}`);
   const Icon = INDUSTRY_ICONS[industry.slug];
   const services = industry.services.map(serviceBySlug).filter(Boolean) as NonNullable<ReturnType<typeof serviceBySlug>>[];
   const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
-  const serviceTrack = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -65,21 +63,19 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
           />
         </div>
 
-        <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-[1080px] px-5 text-left sm:px-8">
           <section aria-labelledby="industry-landscape-heading" className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
-            <Eyebrow>Industry perspective</Eyebrow>
-            <h2 id="industry-landscape-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+            <h2 id="industry-landscape-heading" className="font-display text-[40px] leading-tight text-ink sm:text-[56px]">
               Landscape &amp; trends
             </h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{industry.description}</p>
+            <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-deep/75">{industry.description}</p>
           </section>
 
           <section aria-labelledby="industry-help-heading" className="pt-10 sm:pt-12">
-            <Eyebrow>Our approach</Eyebrow>
-            <h2 id="industry-help-heading" className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+            <h2 id="industry-help-heading" className="font-display text-[40px] leading-tight text-ink sm:text-[56px]">
               How we can help you
             </h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">
+            <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-deep/75">
               {industry.helpText ?? `We shape marketing and support around the realities of ${industry.name.toLowerCase()}—connecting the right services to your goals and the challenges your team needs to solve.`}
             </p>
             <ul className="mt-5 space-y-3">
@@ -87,7 +83,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
                 ? industry.solutions.map((solution) => (
                     <li key={solution.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
-                      <span><strong className="font-semibold text-ink">{solution.title}:</strong> {solution.description}</span>
+                      <span><strong className="text-[26px] font-semibold text-ink">{solution.title}:</strong> {solution.description}</span>
                     </li>
                   ))
                 : industry.challenges.map((challenge) => (
@@ -105,32 +101,13 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>Services for {industry.name}</Eyebrow>
-              <h2 id="industry-services-heading" className="mt-4 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+              <h2 id="industry-services-heading" className="max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
                 The right services for your next stage.
               </h2>
             </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                aria-label="Scroll services left"
-                onClick={() => serviceTrack.current?.scrollBy({ left: -320, behavior: "smooth" })}
-                className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white"
-              >
-                <ChevronLeft size={19} />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll services right"
-                onClick={() => serviceTrack.current?.scrollBy({ left: 320, behavior: "smooth" })}
-                className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-white"
-              >
-                <ChevronRight size={19} />
-              </button>
-            </div>
           </div>
 
-          <div ref={serviceTrack} className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3">
+          <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3">
             {services.map((service, index) => {
               const ServiceIcon = SERVICE_ICONS[service.slug] ?? ArrowRight;
               return (

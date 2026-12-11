@@ -10,6 +10,7 @@ import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 import { WebDesignHeroAnimation } from "@/components/WebDesignHeroAnimation";
 import { MarketingPlanCTA } from "@/components/MarketingPlanCTA";
 import { GraphicDesignHomepage } from "@/components/GraphicDesignHomepage";
+import { ServiceProcessSection } from "@/components/ServiceProcessSection";
 
 const HERO_CONTENT: Record<Category["key"], { title: string; accent: string; imageAlt: string }> = {
   performance: {
@@ -76,10 +77,10 @@ export default function ServiceCategory({ category }: { category: Category }) {
       {category.key === "performance" && <PaidMediaTrustSection />}
 
       {category.key !== "graphic" && category.why && category.offerings && category.toolsNote && (
-        <section className="bg-white pb-20 sm:pb-28" aria-label={`${category.name} overview and approach`}>
+        <section className={`${category.key === "creative" ? "pt-16 sm:pt-20" : ""} bg-white pb-20 sm:pb-28`} aria-label={`${category.name} overview and approach`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             {category.key !== "graphic" && (
-              <section aria-labelledby={`${category.key}-perspective-heading`} className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
+              <section aria-labelledby={`${category.key}-perspective-heading`} className={`${category.key === "creative" ? "mt-0" : "mt-[clamp(4rem,7vw,6rem)]"} border-b border-ink/10 pb-10 sm:pb-12`}>
                 {category.key !== "creative" && <Eyebrow>{category.whyEyebrow ?? "Industry perspective"}</Eyebrow>}
                 <h2 id={`${category.key}-perspective-heading`} className={`${category.key === "creative" ? "mt-0" : "mt-4"} font-display text-3xl leading-tight text-ink sm:text-4xl`}>
                   {category.whyHeading ?? "Why design matters"}
@@ -247,6 +248,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
         </section>
       )}
 
+      {(category.key === "creative" || category.key === "graphic") && <ServiceProcessSection />}
       {category.key === "automation" ? (
         <MarketingPlanCTA
           title={"Get your free\nAI & Automation *plan.*"}

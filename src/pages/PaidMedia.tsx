@@ -139,11 +139,11 @@ export default function PaidMedia() {
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
-                  className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50 transition-[opacity,transform] duration-700 group-hover:scale-105 group-hover:opacity-0 group-focus-visible:opacity-0"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50 transition-[opacity,transform] duration-700 group-hover:scale-105 group-hover:opacity-70 group-focus-visible:opacity-70"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-deep/75 transition-colors duration-500 group-hover:bg-white group-focus-visible:bg-white"
+                  className="absolute inset-0 -z-10 bg-deep/75 transition-colors duration-500 group-hover:bg-white/75 group-focus-visible:bg-white/75"
                 />
                 <span className="absolute right-8 top-8 z-10 font-label text-xs text-aqua/70 transition-colors duration-500 group-hover:text-deep/60 group-focus-visible:text-deep/60">
                   0{index + 1}
@@ -174,7 +174,7 @@ export default function PaidMedia() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="rounded-[28px] bg-lavender p-6 sm:p-10 lg:p-14">
             <div data-fade>
-              <h2 className="font-sans text-[clamp(2rem,3.8vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.035em]">
+              <h2 className="font-display text-[clamp(2rem,3.8vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.035em]">
                 Strategy defines success
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-deep/75 sm:text-lg">
