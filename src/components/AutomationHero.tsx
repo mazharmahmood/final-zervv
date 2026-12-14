@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button } from "@/components/ui";
+import { Link } from "@/lib/router";
 
 const OUTPUTS = [
   "Lead captured, CRM updated",
@@ -68,7 +69,14 @@ export function AutomationHero({ description }: { description: string }) {
       <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.08] blur-[160px]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-10">
         <div>
-          <Eyebrow light>AI &amp; Automation</Eyebrow>
+          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-aqua/65">
+            <Link to="/" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+              <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+              Home
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">AI &amp; Automation</span>
+          </nav>
           <h1 className="mt-6 max-w-[760px] font-display text-[clamp(3.35rem,5.2vw,5.35rem)] leading-[0.94] tracking-[-0.045em]">
             Work smarter. Grow faster.
             <span className="mt-2 block text-volt">Let AI handle the busywork.</span>

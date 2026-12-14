@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
 import { INDUSTRIES, serviceBySlug, type Industry } from "@/data/site";
-import { CTASection } from "@/components/Sections";
 import { INDUSTRY_ICONS, SERVICE_ICONS } from "@/components/icons";
+import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
 import { Button } from "@/components/ui";
 
 export default function IndustryDetail({ industry }: { industry: Industry }) {
@@ -15,8 +15,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
   return (
     <>
       <section
-        className="grain relative overflow-x-clip bg-deep pt-32 text-white sm:pt-36"
-        style={{ paddingBottom: "calc(clamp(6rem, 20vw, 18rem) + 2rem)" }}
+        className="grain relative overflow-hidden bg-deep pt-20 pb-[8rem] text-white sm:pt-24 sm:pb-[12rem] lg:pb-[clamp(16rem,18vw,20rem)]"
       >
         <div className="grid-lines absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-32 top-20 h-[520px] w-[520px] rounded-full bg-volt/10 blur-[140px]" aria-hidden="true" />
@@ -36,10 +35,9 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
 
           <div className="mt-5 grid gap-8 border-b border-white/15 pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <h1 className="max-w-4xl text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="max-w-4xl text-[40px] leading-[1.04] sm:text-[52px] lg:text-[64px]">
                 {industry.heroTitle ?? `Digital growth for the ${industry.name} industry`}
               </h1>
-              <p className="mt-5 max-w-2xl text-lg text-aqua/80 sm:text-xl">{industry.tagline}</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:pb-1">
               <Button to="/contact" variant="volt">Free Strategy Call</Button>
@@ -47,14 +45,12 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             </div>
           </div>
 
+          <p className="mt-8 mb-8 max-w-3xl text-[18px] leading-relaxed text-aqua/80">{industry.tagline}</p>
         </div>
       </section>
 
-      <section className="flow-root bg-white pb-20 sm:pb-28">
-        <div
-          className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10"
-          style={{ marginTop: "calc(0rem - clamp(6rem, 20vw, 18rem))" }}
-        >
+      <section className="bg-white pb-20 sm:pb-28">
+        <div className="relative z-10 mx-auto -mt-[8rem] max-w-[1440px] px-5 sm:-mt-[12rem] sm:px-8 lg:-mt-[clamp(16rem,18vw,20rem)] lg:px-10">
           <img
             src={industry.image}
             alt={`${industry.name} industry`}
@@ -62,7 +58,6 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             className="aspect-[16/8] w-full rounded-[20px] object-cover shadow-[0_30px_90px_-28px_rgba(0,0,0,0.65)] sm:aspect-[7/3] sm:rounded-[28px]"
           />
         </div>
-
         <div className="mx-auto w-full max-w-[1080px] px-5 text-left sm:px-8">
           <section aria-labelledby="industry-landscape-heading" className="mt-[clamp(4rem,7vw,6rem)] border-b border-ink/10 pb-10 sm:pb-12">
             <h2 id="industry-landscape-heading" className="font-display text-[40px] leading-tight text-ink sm:text-[56px]">
@@ -81,13 +76,13 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             <ul className="mt-5 space-y-3">
               {industry.solutions
                 ? industry.solutions.map((solution) => (
-                    <li key={solution.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                    <li key={solution.title} className="flex items-start gap-3 text-[18px] leading-relaxed text-deep/80">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
-                      <span><strong className="text-[26px] font-semibold text-ink">{solution.title}:</strong> {solution.description}</span>
+                      <span><strong className="font-semibold text-ink">{solution.title}:</strong> {solution.description}</span>
                     </li>
                   ))
                 : industry.challenges.map((challenge) => (
-                    <li key={challenge} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                    <li key={challenge} className="flex items-start gap-3 text-[18px] leading-relaxed text-deep/80">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
                       {challenge}
                     </li>
@@ -123,7 +118,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
                     <span className="font-label text-xs text-deep/40">{String(index + 1).padStart(2, "0")}</span>
                   </span>
                   <span className="mt-auto pt-8 font-display text-xl leading-tight">{service.name}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-deep/65">{service.tagline}</span>
+                  <span className="mt-2 text-[18px] leading-relaxed text-deep/65">{service.tagline}</span>
                 </Link>
               );
             })}
@@ -149,10 +144,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
         </div>
       </section>
 
-      <CTASection
-        title={`Let's grow your\n${industry.name} *business.*`}
-        text={`Talk with ZERVV about a practical growth plan for your ${industry.name.toLowerCase()} business.`}
-      />
+      <PaidMediaConsultationCTA />
     </>
   );
 }

@@ -6,9 +6,9 @@ import { categoryPageSlug, platformSlug, type platformBySlug } from "@/data/site
 import { CTASection, PageHero } from "@/components/Sections";
 import { ServiceCard } from "@/components/Cards";
 import { Button, SectionHeading } from "@/components/ui";
-import { PaidMediaCreativeReel, type CreativeStory } from "@/components/PaidMediaCreativeReel";
+import { PaidMediaCreativeReel, type CreativeShowcaseItem, type CreativeStory } from "@/components/PaidMediaCreativeReel";
 import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
-import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
+import { PaidMediaTrustSection, PAID_MEDIA_AD_CLIENT_LOGOS } from "@/components/ClientLogoMarquee";
 import { LinkedInAudienceStats, LinkedInGrowthSection } from "@/components/LinkedInSections";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
 import { Logo } from "@/components/Logo";
@@ -467,6 +467,18 @@ const LINKEDIN_AD_POSTS: LinkedInAdPostData[] = [
     media: { type: "image", src: "/linkedin-ads/nova-engineering-projects.webp" },
   },
 ];
+
+const LINKEDIN_AD_SHOWCASE_ITEMS: CreativeShowcaseItem[] = LINKEDIN_AD_POSTS.map((post, index) => ({
+  type: post.media.type,
+  src: post.media.src,
+  label: post.clientName,
+  alt: post.alt,
+  ...(index < 2
+    ? { stackGroup: "left-stack", ...(index === 0 ? { shape: "stackNarrow" as const } : {}) }
+    : index === 2
+      ? { shape: "feature" as const }
+      : { stackGroup: "right-stack", ...(index === 3 ? { shape: "stackNarrow" as const } : {}) }),
+}));
 
 function LinkedInAdPost({ post, duplicate = false }: { post: typeof LINKEDIN_AD_POSTS[number]; duplicate?: boolean }) {
   return (
@@ -2432,7 +2444,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
           text={platform.category.description}
           crumbs={[
             { label: "Home", to: "/" },
-            { label: "Services", to: "/services" },
+            { label: "Services", to: `/services/${categoryPageSlug(platform.category.key)}` },
             { label: platform.name },
           ]}
         />
@@ -2505,8 +2517,14 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
       {platform.slug === "linkedin-ads" && <LinkedInGrowthSection />}
       {platform.category.key === "performance" && (
         <PaidMediaTrustSection
+          monochromeLogos={["chatgpt-ads", "linkedin-ads", "google-ads", "meta-ads", "tiktok-ads"].includes(platform.slug)}
+          additionalLogos={
+            ["chatgpt-ads", "linkedin-ads", "google-ads", "meta-ads", "tiktok-ads"].includes(platform.slug)
+              ? PAID_MEDIA_AD_CLIENT_LOGOS
+              : undefined
+          }
           trustCopy={
-            ["chatgpt-ads", "tiktok-ads", "meta-ads", "google-ads"].includes(platform.slug)
+            ["chatgpt-ads", "linkedin-ads", "tiktok-ads", "meta-ads", "google-ads"].includes(platform.slug)
               ? "zervv"
               : "mediacharge"
           }
@@ -2643,7 +2661,8 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <PaidMediaCreativeReel
           title="Scroll stoppers, built for LinkedIn"
           description="Every format the platform offers, produced in-house and tested weekly against your ICP."
-          stories={LINKEDIN_AD_POSTS}
+          showcaseItems={LINKEDIN_AD_SHOWCASE_ITEMS}
+          layout="agency"
         />
       )}
 

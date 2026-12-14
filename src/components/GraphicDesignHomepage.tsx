@@ -82,9 +82,10 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
         <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.08] blur-[160px]" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] w-full max-w-[1440px] flex-col justify-center px-5 py-10 sm:px-8 lg:px-10">
           <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
-            <Link to="/" className="transition-colors hover:text-white">Home</Link>
-            <span aria-hidden="true" className="text-white/35">/</span>
-            <Link to="/services" className="transition-colors hover:text-white">Services</Link>
+            <Link to="/" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+              <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+              Home
+            </Link>
             <span aria-hidden="true" className="text-white/35">/</span>
             <span className="text-volt">{category.name}</span>
           </nav>

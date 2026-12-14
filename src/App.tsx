@@ -11,7 +11,6 @@ import { PageTransition, type TransitionHandle } from "@/components/PageTransiti
 import { Cursor } from "@/components/Cursor";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
-import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import LandingFunnels from "@/pages/LandingFunnels";
 import ServiceCategory from "@/pages/ServiceCategory";
@@ -41,7 +40,7 @@ function renderPage(route: Route): ReactNode {
     case "paid-media":
       return <PaidMedia />;
     case "services": {
-      if (!b) return <Services />;
+      if (!b) return <NotFound />;
       if (b === "paid-media" && !c) return <PaidMedia />;
       if (b === "seo-geo" && !c) return <SeoGeo />;
       const category = !c ? categoryByPageSlug(b) : undefined;

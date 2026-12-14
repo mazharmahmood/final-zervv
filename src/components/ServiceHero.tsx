@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { gsap, prefersReducedMotion } from "@/lib/anim";
 import { Link } from "@/lib/router";
 
@@ -64,18 +64,14 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
       <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pt-24 sm:px-8 lg:min-h-[calc(100svh-76px)] lg:gap-8 lg:px-10 lg:pt-24 ${isPaidMedia ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
         <div className="relative z-10 py-8 lg:py-6">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-aqua/65" data-hero-fade data-delay="0.1">
-            <Link to="/" className="ulink hover:text-white">Home</Link>
-            <span className="text-white/30">/</span>
-            <Link to="/services" className="ulink hover:text-white">Services</Link>
+            <Link to="/" className="ulink inline-flex items-center gap-2 hover:text-white">
+              <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+              Home
+            </Link>
             <span className="text-white/30">/</span>
             <span className="text-volt">{category}</span>
           </nav>
 
-          {!isPaidMedia && showMeta && (
-            <div data-hero-fade data-delay="0.2">
-              <Eyebrow light>{category} · ZERVV Services</Eyebrow>
-            </div>
-          )}
           <h1 className={`mt-6 max-w-3xl leading-[0.98] tracking-[-0.035em] ${isPaidMedia ? "text-[clamp(2.8rem,5vw,5rem)] font-normal" : "text-[clamp(2.8rem,5.8vw,5.8rem)]"}`} data-hero data-delay="0.3">
             {title}
             <span className="mt-1 block text-volt">{accent}</span>

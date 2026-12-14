@@ -57,20 +57,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.paid-media-platform-letter,
-.paid-media-platform-linkedin {
-  color: #dff2f5;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  line-height: 1;
-}
-.paid-media-platform-letter {
-  font-size: 37px;
-}
-.paid-media-platform-linkedin {
-  font-size: 32px;
-  letter-spacing: -0.08em;
-}
 .paid-media-hero-label {
   position: absolute;
   top: 100%;
@@ -105,31 +91,6 @@
   color: rgba(223, 242, 245, 0.75);
   font-size: 10px;
 }
-.paid-media-hero-note {
-  position: absolute;
-  z-index: 1;
-  bottom: -32%;
-  left: 50%;
-  width: 230px;
-  padding: 14px 16px;
-  border: 1px solid rgba(223, 242, 245, 0.16);
-  background: rgba(9, 34, 40, 0.9);
-  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(12px);
-  transform: translateX(-50%);
-  animation: paid-media-float 6s ease-in-out infinite;
-}
-.paid-media-hero-note strong {
-  display: block;
-  margin-bottom: 4px;
-  color: #fff;
-  font-size: 14px;
-}
-.paid-media-hero-note span {
-  color: rgba(223, 242, 245, 0.68);
-  font-size: 12px;
-  line-height: 1.5;
-}
 @keyframes paid-media-orbit-spin {
   to { transform: rotate(360deg); }
 }
@@ -149,24 +110,13 @@
     width: 30px;
     height: 30px;
   }
-  .paid-media-platform-letter {
-    font-size: 32px;
-  }
-  .paid-media-platform-linkedin {
-    font-size: 28px;
-  }
   .paid-media-hero-label {
     font-size: 10px;
-  }
-  .paid-media-hero-note {
-    bottom: -40%;
-    width: min(220px, 70vw);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .paid-media-hero-orbit,
-  .paid-media-hero-face,
-  .paid-media-hero-note {
+  .paid-media-hero-face {
     animation: none;
   }
 }

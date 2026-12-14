@@ -162,6 +162,17 @@ export function Footer() {
 
   const socialLinks = [
     {
+      label: "Fiverr",
+      href: "https://www.fiverr.com/awais_nadeem?public_mode=true",
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+          <path d="M5.8 20v-9.5H3V7.3h2.8V6.1c0-2.8 1.7-4.4 4.7-4.4h2v3.1h-1.6c-1.4 0-1.9.5-1.9 1.6v.9h3.5v3.2H9V20H5.8Z" />
+          <path d="M14.4 7.3h3.2V20h-3.2z" />
+          <circle cx="16" cy="4.2" r="1.7" fill="#1fe607" />
+        </svg>
+      ),
+    },
+    {
       label: "LinkedIn",
       href: "https://www.linkedin.com/company/zervv-official",
       icon: (

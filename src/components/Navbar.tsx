@@ -13,7 +13,7 @@ type NavItem = { label: string; to: string; menu?: MenuKey };
 
 const NAV: NavItem[] = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services", menu: "services" },
+  { label: "Services", to: "/services/paid-media", menu: "services" },
   { label: "Industries", to: "/industries", menu: "industries" },
   { label: "Our Work", to: "/work" },
   { label: "Company", to: "/about", menu: "company" },
@@ -265,7 +265,7 @@ function ServicesMenu({ open }: { open: boolean }) {
         <div className="relative flex flex-col bg-aqua p-6">
           <p className="font-display text-xl text-ink">{active.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-deep/75">{active.description}</p>
-          <Link to={active.key === "support" ? "/services" : `/services/${categoryPageSlug(active.key)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-deep hover:text-ink">
+          <Link to={active.key === "support" ? "/" : `/services/${categoryPageSlug(active.key)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-deep hover:text-ink">
             <span className="ulink">{active.key === "support" ? "Explore services" : `Explore ${active.short}`}</span> <ArrowRight size={15} />
           </Link>
           <div className="brand-img mt-5 h-28 overflow-hidden rounded-2xl">
@@ -370,7 +370,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     { label: "Home", to: "/" },
     {
       label: "Services",
-      to: "/services",
+      to: "/services/paid-media",
       sub: CATEGORIES.filter((category) => category.key !== "support")
         .map((c) => ({ label: c.name, to: `/services/${categoryPageSlug(c.key)}` })),
     },

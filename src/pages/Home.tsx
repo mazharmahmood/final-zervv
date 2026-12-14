@@ -86,7 +86,7 @@ function Hero() {
               Creative thinking, digital strategy, and intelligent solutions to move your business forward.
             </p>
             <div className="mt-9 flex flex-wrap gap-3" data-hero-fade data-delay="1.05">
-              <Button to="/services" variant="volt">Explore Our Services</Button>
+              <Button to="/services/paid-media" variant="volt">Explore Our Services</Button>
               <Button to="/contact" variant="ghost">Let's Talk</Button>
             </div>
           </div>
@@ -143,7 +143,7 @@ function ServicesOverview() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading light eyebrow="Our services" title="Services that *grow with you.*" />
           <div data-fade>
-            <Button to="/services" variant="ghost">All Services</Button>
+            <Button to="/services/paid-media" variant="ghost">All Services</Button>
           </div>
         </div>
 

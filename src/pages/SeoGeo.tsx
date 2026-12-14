@@ -63,7 +63,7 @@ export default function SeoGeo() {
       <PageHero
         title={"Get found on Google.\n*Get recommended by AI.*"}
         text="Your customers no longer just search, they ask. ZERVV makes sure your brand shows up when they ask Google, ChatGPT, Perplexity or Gemini who to trust, in every market you serve."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: "SEO & GEO" }]}
+        crumbs={[{ label: "Home", to: "/" }, { label: "SEO & GEO" }]}
         visual={<SeoGeoOrbitAnimation />}
       >
         <div className="flex flex-wrap gap-3">

@@ -92,9 +92,10 @@ export default function LandingFunnels() {
         <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.09] blur-[160px]" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:px-10">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-aqua/65" data-hero-fade data-delay="0.1">
-            <Link to="/" className="ulink hover:text-white">Home</Link>
-            <span className="text-white/30">/</span>
-            <Link to={`/services/${categoryPageSlug("creative")}`} className="ulink hover:text-white">Services</Link>
+            <Link to="/" className="ulink inline-flex items-center gap-2 hover:text-white">
+              <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+              Home
+            </Link>
             <span className="text-white/30">/</span>
             <span className="text-volt">{service.name}</span>
           </nav>

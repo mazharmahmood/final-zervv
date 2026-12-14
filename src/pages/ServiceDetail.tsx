@@ -962,9 +962,10 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <div className="relative mx-auto grid min-h-[580px] max-w-[1440px] items-center px-5 sm:px-8 lg:min-h-[760px] lg:grid-cols-[1fr_0.85fr] lg:px-10">
             <div className="relative z-10 max-w-2xl pb-[44%] pt-4 sm:pb-[40%] lg:pb-0 lg:pt-0">
               <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-aqua/70 sm:mb-8" data-hero-fade data-delay="0.2">
-                <Link to="/" className="ulink hover:text-white">Home</Link>
-                <span className="text-white/30">/</span>
-                <Link to="/services" className="ulink hover:text-white">Services</Link>
+                <Link to="/" className="ulink inline-flex items-center gap-2 hover:text-white">
+                  <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
+                  Home
+                </Link>
                 <span className="text-white/30">/</span>
                 <span className="text-white">{service.name}</span>
               </nav>
@@ -986,7 +987,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           eyebrow={cat.key === "creative" || cat.key === "graphic" || isSeoContentService || hasResultsPath ? "" : cat.name}
           title={isAiAgents || isIndustrySpecificAI ? service.tagline : service.name}
           text={isAiAgents || isIndustrySpecificAI ? service.description : service.tagline}
-          crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
+          crumbs={[{ label: "Home", to: "/" }, { label: service.name }]}
           image={["ai-marketing", "marketing-automation", "ai-agents", "industry-specific-ai"].includes(service.slug) ? undefined : service.image}
           visual={
             service.slug === "ai-marketing"
@@ -1002,7 +1003,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         >
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get a Proposal</Button>
-            <Button to={cat.key === "support" ? "/services" : `/services/${categoryPageSlug(cat.key)}`} variant="ghost">
+            <Button to={cat.key === "support" ? "/" : `/services/${categoryPageSlug(cat.key)}`} variant="ghost">
               {cat.key === "support" ? "All services" : `More ${cat.short} Services`}
             </Button>
           </div>

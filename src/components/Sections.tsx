@@ -28,7 +28,12 @@ export function PageHero({ eyebrow, title, text, crumbs, image, visual, children
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/60" data-hero-fade data-delay="0.2">
             {crumbs.map((c, i) => (
               <span key={i} className="flex items-center gap-2">
-                {c.to ? <Link to={c.to} className="ulink hover:text-white">{c.label}</Link> : <span className="text-volt">{c.label}</span>}
+                {c.to ? (
+                  <Link to={c.to} className={cn("ulink hover:text-white", c.label === "Home" && "inline-flex items-center gap-2")}>
+                    {c.label === "Home" && <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />}
+                    {c.label}
+                  </Link>
+                ) : <span className="text-volt">{c.label}</span>}
                 {i < crumbs.length - 1 && <span className="text-white/30">/</span>}
               </span>
             ))}

@@ -1,7 +1,8 @@
 import { useSeo } from "@/lib/seo";
 import { INDUSTRIES } from "@/data/site";
-import { CTASection, PageHero } from "@/components/Sections";
+import { PageHero } from "@/components/Sections";
 import { IndustryCard } from "@/components/Cards";
+import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
 import { SectionHeading } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
@@ -60,7 +61,7 @@ export default function Industries() {
         </div>
       </section>
 
-      <CTASection title={"Let's talk about\nyour *industry.*"} />
+      <PaidMediaConsultationCTA />
     </>
   );
 }

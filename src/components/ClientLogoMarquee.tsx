@@ -1,12 +1,17 @@
 import basslineSessions from "@/assets/client-logos/bassline-sessions.webp";
+import careGardenUpdated from "@/assets/client-logos/care-garden-updated.jpg";
 import creatik from "@/assets/client-logos/creatik.webp";
 import reminderStyle from "@/assets/client-logos/reminder-style.webp";
 import resortDance from "@/assets/client-logos/resort-dance.webp";
+import servicezUpdated from "@/assets/client-logos/servicez-updated.jpg";
 import theVirtualz from "@/assets/client-logos/the-virtualz.webp";
 import uDivine from "@/assets/client-logos/u-divine.webp";
 import vervi from "@/assets/client-logos/vervi.webp";
+import wowGlobalWellnessUpdated from "@/assets/client-logos/wow-global-wellness-updated.jpg";
 
-const CLIENT_LOGOS = [
+type ClientLogo = { name: string; src: string };
+
+const CLIENT_LOGOS: ClientLogo[] = [
   { name: "Resort Dance", src: resortDance },
   { name: "The Virtualz", src: theVirtualz },
   { name: "U-Divine Enterprises", src: uDivine },
@@ -16,7 +21,19 @@ const CLIENT_LOGOS = [
   { name: "Vervi", src: vervi },
 ];
 
-export function ClientLogoMarquee() {
+export const PAID_MEDIA_AD_CLIENT_LOGOS: ClientLogo[] = [
+  { name: "W.O.W Global Wellness", src: wowGlobalWellnessUpdated },
+  { name: "Care Garden Assisted Living", src: careGardenUpdated },
+  { name: "Servicez", src: servicezUpdated },
+];
+
+export function ClientLogoMarquee({
+  logos = CLIENT_LOGOS,
+  monochrome = false,
+}: {
+  logos?: ClientLogo[];
+  monochrome?: boolean;
+}) {
   return (
     <div
       className="client-logo-marquee mt-14 lg:mt-20"
@@ -31,7 +48,7 @@ export function ClientLogoMarquee() {
             aria-label={duplicate ? undefined : "Client brands"}
             aria-hidden={duplicate || undefined}
           >
-            {CLIENT_LOGOS.map((logo) => (
+            {logos.map((logo) => (
               <div
                 key={logo.name}
                 className="flex min-w-0 flex-1 items-center justify-center px-2"
@@ -40,7 +57,7 @@ export function ClientLogoMarquee() {
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className="max-h-[68px] max-w-[190px] object-contain"
+                  className={`max-h-[68px] max-w-[190px] object-contain${monochrome ? " grayscale" : ""}`}
                 />
               </div>
             ))}
@@ -95,10 +112,16 @@ type LogoDisplay = "names-marquee" | "static-grid" | "image-marquee";
 export function PaidMediaTrustSection({
   logoDisplay = "names-marquee",
   trustCopy = "mediacharge",
+  additionalLogos = [],
+  monochromeLogos = false,
 }: {
   logoDisplay?: LogoDisplay;
   trustCopy?: "mediacharge" | "zervv";
+  additionalLogos?: ClientLogo[];
+  monochromeLogos?: boolean;
 }) {
+  const logos = [...CLIENT_LOGOS, ...additionalLogos];
+
   return (
     <section className="bg-white py-16 text-ink sm:py-20 lg:py-24" aria-label="Trusted by industry leaders">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
@@ -117,14 +140,19 @@ export function PaidMediaTrustSection({
         </h2>
         {logoDisplay === "static-grid" ? (
           <div className="mt-14 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:grid-cols-3 lg:mt-20 lg:grid-cols-6 lg:gap-x-10" role="list" aria-label="Client brands">
-            {CLIENT_LOGOS.map((logo) => (
+            {logos.map((logo) => (
               <div key={logo.name} className="flex h-20 items-center justify-center" role="listitem">
-                <img src={logo.src} alt={logo.name} className="max-h-[68px] max-w-[190px] object-contain" loading="lazy" />
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  className={`max-h-[68px] max-w-[190px] object-contain${monochromeLogos ? " grayscale" : ""}`}
+                  loading="lazy"
+                />
               </div>
             ))}
           </div>
         ) : logoDisplay === "image-marquee" ? (
-          <ClientLogoMarquee />
+          <ClientLogoMarquee logos={logos} monochrome={monochromeLogos} />
         ) : (
           <ClientNameMarquee />
         )}

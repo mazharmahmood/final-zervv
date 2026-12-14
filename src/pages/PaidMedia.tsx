@@ -121,7 +121,7 @@ export default function PaidMedia() {
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/70">
               No one-size-fits-all strategies. We build customized marketing plans around your objectives, selecting the right channels and KPIs to drive meaningful results.
             </p>
-            <Button to="/services" variant="outline-dark" icon={false} className="mt-7">
+            <Button to="/services/paid-media" variant="outline-dark" icon={false} className="mt-7">
               All services
             </Button>
           </div>
