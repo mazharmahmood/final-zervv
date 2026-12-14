@@ -114,7 +114,7 @@ export function MarketingPlanCTA({ title, text }: MarketingPlanCTAProps) {
                 </>
               )}
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-[1.65] text-aqua/75 sm:text-base">
+            <p className="mt-4 max-w-lg text-base leading-[1.65] text-aqua/75">
               {text ?? "In one call, a senior strategist looks at your targets and comes back with a plan you can use, whether you work with us or not."}
             </p>
           </div>

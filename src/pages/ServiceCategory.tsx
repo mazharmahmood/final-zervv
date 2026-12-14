@@ -155,8 +155,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
         <section className="bg-white py-20 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
             <div className="border-b border-ink/10 pb-10 sm:pb-12">
-              <Eyebrow>Why it matters now</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+              <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Why AI and automation matter now
               </h2>
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">
@@ -165,8 +164,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
             </div>
 
             <div className="pt-10 sm:pt-12">
-              <Eyebrow>Our approach</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">How we get there</h2>
+              <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">How we get there</h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {category.howTo.map((item, index) => {
                   const descriptions = [
@@ -181,8 +179,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
                       to={`/services/${item.slug}`}
                       className="group rounded-[24px] border border-ink/10 bg-mint/60 p-6 transition-colors hover:bg-mint sm:p-7"
                     >
-                      <Eyebrow>{String(index + 1).padStart(2, "0")} / AI service</Eyebrow>
-                      <h3 className="mt-4 font-display text-2xl text-ink">{item.name}</h3>
+                      <h3 className="font-display text-2xl text-ink">{item.name}</h3>
                       <p className="mt-3 leading-relaxed text-deep/75">{descriptions[index]}</p>
                       <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-deep">
                         Explore service <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -194,8 +191,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
             </div>
 
             <div className="mt-12 border-t border-ink/10 pt-10 sm:mt-14 sm:pt-12">
-              <Eyebrow>Platforms &amp; tools</Eyebrow>
-              <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">Where we build them</h2>
+              <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">Where we build them</h2>
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">
                 We build on proven platforms that connect with the tools you already use: Zapier, GoHighLevel, HubSpot and Klaviyo / Instantly. Every solution is tested, documented and handed over with training, so your team stays in control.
               </p>
@@ -208,8 +204,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
                     to={`/platforms/${platformPageSlug(category.key, platform.name)}`}
                     className="group rounded-[24px] border border-ink/10 bg-mint/50 p-6 transition-colors hover:bg-mint sm:p-7"
                   >
-                    <Eyebrow>AI &amp; Automation platform</Eyebrow>
-                    <h3 className="mt-4 font-display text-2xl text-ink">{platform.name}</h3>
+                    <h3 className="font-display text-2xl text-ink">{platform.name}</h3>
                     <p className="mt-3 leading-relaxed text-deep/75">{platform.details}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-deep">
                       Explore {platform.name}

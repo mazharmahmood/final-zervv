@@ -63,7 +63,7 @@ export function AutomationHero({ description }: { description: string }) {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-deep py-20 text-white sm:py-28 lg:py-32">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-deep px-0 py-24 text-white sm:py-28 lg:py-0 lg:pt-[76px]">
       <div className="grid-lines absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.08] blur-[160px]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-10">
@@ -82,7 +82,7 @@ export function AutomationHero({ description }: { description: string }) {
 
         <div
           ref={stageRef}
-          className="relative h-[420px] overflow-hidden rounded-[24px] border border-white/10 bg-ink/75 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.12)_1px,transparent_0)] bg-[length:22px_22px] p-4 shadow-[0_30px_90px_-40px_rgba(0,0,0,0.75)] sm:h-[400px] sm:rounded-[30px] sm:p-6"
+          className="relative h-[360px] overflow-hidden rounded-[24px] border border-white/10 bg-ink/75 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.12)_1px,transparent_0)] bg-[length:22px_22px] p-4 shadow-[0_30px_90px_-40px_rgba(0,0,0,0.75)] sm:h-[380px] sm:rounded-[30px] sm:p-6"
           aria-label="Animation of enquiries passing through ZERVV and becoming completed tasks"
         >
           <div ref={(element) => { chipsRef.current[0] = element; }} className="absolute left-[3%] top-[13%] z-10 flex max-w-[46%] items-center gap-2 rounded-lg border border-ink/10 border-l-4 border-l-volt bg-white px-3 py-2 text-[0.65rem] font-medium text-ink opacity-0 shadow-lg motion-reduce:opacity-100 sm:text-sm">

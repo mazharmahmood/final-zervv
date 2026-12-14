@@ -90,13 +90,6 @@ export default function PaidMedia() {
         variant="paid-media"
       />
 
-      <PaidMediaCreativeReel
-        title="Creatives that create demand"
-        description="From thought-leader ads to vertical video: the work that earns attention before buyers are in-market."
-        showcaseItems={PAID_MEDIA_SHOWCASE_ITEMS}
-        layout="agency"
-      />
-
       <PaidMediaTrustSection logoDisplay="image-marquee" trustCopy="zervv" />
 
       <section className="overflow-hidden border-y border-ink/10 bg-volt py-5">
@@ -111,6 +104,13 @@ export default function PaidMedia() {
           </div>
         </div>
       </section>
+
+      <PaidMediaCreativeReel
+        title="Creatives that create demand"
+        description="From thought-leader ads to vertical video: the work that earns attention before buyers are in-market."
+        showcaseItems={PAID_MEDIA_SHOWCASE_ITEMS}
+        layout="agency"
+      />
 
       <section className="bg-lavender py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">

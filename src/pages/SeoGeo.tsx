@@ -61,7 +61,6 @@ export default function SeoGeo() {
   return (
     <>
       <PageHero
-        eyebrow="SEO & GEO"
         title={"Get found on Google.\n*Get recommended by AI.*"}
         text="Your customers no longer just search, they ask. ZERVV makes sure your brand shows up when they ask Google, ChatGPT, Perplexity or Gemini who to trust, in every market you serve."
         crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: "SEO & GEO" }]}

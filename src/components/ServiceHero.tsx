@@ -61,8 +61,8 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
         <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.09] blur-[160px]" />
       )}
 
-      <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pt-28 sm:px-8 lg:gap-8 lg:px-10 lg:pt-32 ${compactDescription ? "min-h-[620px]" : "min-h-[min(780px,calc(100svh-76px))]"} ${isPaidMedia ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
-        <div className="relative z-10 py-8 lg:py-14">
+      <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pt-24 sm:px-8 lg:min-h-[calc(100svh-76px)] lg:gap-8 lg:px-10 lg:pt-24 ${isPaidMedia ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
+        <div className="relative z-10 py-8 lg:py-6">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-aqua/65" data-hero-fade data-delay="0.1">
             <Link to="/" className="ulink hover:text-white">Home</Link>
             <span className="text-white/30">/</span>
@@ -100,11 +100,11 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
         </div>
 
         {visual ? (
-          <div className={`relative mx-auto flex w-full max-w-[680px] items-center self-center py-8 ${isPaidMedia ? "min-h-[560px] sm:min-h-[640px] lg:min-h-[740px]" : "min-h-[390px] sm:min-h-[500px] lg:min-h-[640px]"} lg:max-w-none`} data-img-reveal="up">
+          <div className={`relative mx-auto flex w-full max-w-[680px] items-center self-center py-4 ${isPaidMedia ? "min-h-[420px] sm:min-h-[480px] lg:min-h-[min(58svh,560px)]" : "min-h-[350px] sm:min-h-[420px] lg:min-h-[min(58svh,560px)]"} lg:max-w-none`} data-img-reveal="up">
             {visual}
           </div>
         ) : image ? (
-          <div className={`relative mx-auto min-h-[390px] w-full max-w-[680px] self-end sm:min-h-[500px] lg:min-h-[640px] ${isPaidMedia ? "lg:max-w-none" : ""}`} data-img-reveal="up">
+          <div className={`relative mx-auto min-h-[350px] w-full max-w-[680px] self-end sm:min-h-[420px] lg:min-h-[min(58svh,560px)] ${isPaidMedia ? "lg:max-w-none" : ""}`} data-img-reveal="up">
             <div
               className={`absolute right-[8%] top-[7%] h-32 w-32 bg-volt/75 sm:h-48 sm:w-48 ${isPaidMedia ? "z-10" : ""}`}
               data-hero-depth={isPaidMedia ? "48" : "28"}

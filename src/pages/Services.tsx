@@ -174,7 +174,7 @@ export default function Services() {
             Specialist services, built around your goals.
           </h2>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => (
+            {SERVICES.filter((service) => service.category !== "support").map((s, i) => (
               <ServiceCard key={s.slug} s={s} index={i} />
             ))}
           </div>

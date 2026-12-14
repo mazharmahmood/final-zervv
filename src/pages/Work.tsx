@@ -24,8 +24,8 @@ export default function Work() {
 
       <section id="selected-work" className="bg-white pb-20 pt-10 sm:pb-28 sm:pt-12">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-          <div className="mb-12">
-            <h2 className="font-display text-[2rem] leading-[1.06] text-ink sm:text-[2.7rem] lg:text-[3.1rem]">
+          <div className="mb-12 text-center">
+            <h2 className="font-display text-[64px] leading-[1.06] text-ink">
               Work
             </h2>
           </div>

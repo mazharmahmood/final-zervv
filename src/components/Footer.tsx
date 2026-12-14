@@ -145,7 +145,7 @@ export function Footer() {
   };
 
   const cols = [
-    { title: "Services", links: CATEGORIES.map((c) => ({ label: c.name, to: `/services/${categoryPageSlug(c.key)}` })) },
+    { title: "Services", links: CATEGORIES.filter((category) => category.key !== "support").map((c) => ({ label: c.name, to: `/services/${categoryPageSlug(c.key)}` })) },
     { title: "Industries", links: INDUSTRIES.slice(0, 6).map((i) => ({ label: i.name, to: `/industries/${i.slug}` })) },
     {
       title: "Company",

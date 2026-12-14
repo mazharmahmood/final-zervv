@@ -1,7 +1,5 @@
 import type { Category } from "@/data/site";
 import affinityLogo from "@/assets/graphic-design-affinity.png";
-import logoDesignImage from "@/assets/Projects/fit-foodie-brand-identity.png";
-import additionalLogoImage from "@/assets/Projects/nature-nest-brand-identity.jpg";
 import virtualzLogoImage from "@/assets/Projects/the-virtualz-logo.jpg";
 import brandIdentityImage from "@/assets/Projects/suaad-fitbiz-brand-identity.jpg";
 import socialDesignImage from "@/assets/graphic-design/02-greenhouse-creative-social-grid.webp";
@@ -20,7 +18,7 @@ const DESIGN_TOOLS = [
 ] as const;
 
 const DESIGN_SERVICES = [
-  { title: "Logos", description: "A mark people recognise at a glance.", images: [logoDesignImage, additionalLogoImage, virtualzLogoImage] },
+  { title: "Logos", description: "A mark people recognise at a glance.", image: virtualzLogoImage },
   { title: "Brand identities", description: "Colour, type and rules that hold together everywhere.", image: brandIdentityImage },
   { title: "Social posts", description: "Visuals made to stop the scroll.", image: socialDesignImage },
   { title: "Packaging", description: "Boxes and labels that stand out on the shelf.", image: packagingDesignImage },
@@ -79,9 +77,11 @@ function ToolLogo({ kind }: { kind: (typeof DESIGN_TOOLS)[number]["logo"] }) {
 export function GraphicDesignHomepage({ category }: { category: Category }) {
   return (
     <div className="graphic-design-home">
-      <section className="graphic-design-home__hero overflow-hidden bg-ink text-white" aria-labelledby="graphic-design-home-title">
-        <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 pt-24 text-sm text-aqua/70 sm:pt-28">
+      <section className="graphic-design-home__hero grain relative isolate min-h-[100svh] overflow-hidden bg-ink pt-[76px] text-white" aria-labelledby="graphic-design-home-title">
+        <div className="grid-lines absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.08] blur-[160px]" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] w-full max-w-[1440px] flex-col justify-center px-5 py-10 sm:px-8 lg:px-10">
+          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true" className="text-white/35">/</span>
             <Link to="/services" className="transition-colors hover:text-white">Services</Link>
@@ -89,7 +89,7 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
             <span className="text-volt">{category.name}</span>
           </nav>
 
-          <header className="flex flex-wrap items-center gap-12 py-14 pb-20 sm:py-16 sm:pb-24">
+          <header className="flex flex-wrap items-center gap-10 py-4 sm:py-6 lg:gap-12">
             <div className="min-w-0 flex-[1_1_460px]">
               <h1 id="graphic-design-home-title" className="max-w-[720px] font-display text-[clamp(2.75rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
                 Design that makes your brand impossible to ignore.
@@ -168,7 +168,7 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
                     <img
                       src={service.image}
                       alt={`${service.title} design example`}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                      className={`h-full w-full ${service.title === "Print" ? "bg-[#0b2340] object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"}`}
                       loading="lazy"
                     />
                   )}
@@ -190,7 +190,7 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
           <h2 id="graphic-design-why-heading" className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">
             Why graphic design matters
           </h2>
-          <p className="mt-5 max-w-5xl text-lg leading-relaxed text-deep/75">{category.why}</p>
+          <p className="mt-5 max-w-5xl text-base leading-relaxed text-deep/75">{category.why}</p>
         </div>
       </section>
 
@@ -201,9 +201,9 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
           </h2>
           <ul className="mt-6 max-w-5xl space-y-4">
             {category.offerings?.map((offering) => (
-              <li key={offering.title} className="flex items-start gap-3 text-lg leading-relaxed text-deep/80">
+              <li key={offering.title} className="flex items-start gap-3 text-base leading-relaxed text-deep/80">
                 <span className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-volt" aria-hidden="true" />
-                <span><strong className="font-semibold text-ink">{offering.title}:</strong> {offering.description}</span>
+                <span><strong className="mr-1 inline-block font-sans text-[26px] font-semibold leading-tight text-ink">{offering.title}:</strong> {offering.description}</span>
               </li>
             ))}
           </ul>

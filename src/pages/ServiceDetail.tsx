@@ -831,6 +831,12 @@ export default function ServiceDetail({ service }: { service: Service }) {
     "ui-ux-design",
     "ecommerce-store",
     "content-creation",
+    "graphic-design-branding",
+    "social-media-design",
+    "brochures",
+    "logo-design",
+    "video-editing",
+    "advertising-creatives",
     "lead-generation",
     "account-based-marketing",
     "paid-advertising",
@@ -977,7 +983,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       ) : (
         <PageHero
-          eyebrow={cat.key === "creative" || isSeoContentService || hasResultsPath ? "" : cat.name}
+          eyebrow={cat.key === "creative" || cat.key === "graphic" || isSeoContentService || hasResultsPath ? "" : cat.name}
           title={isAiAgents || isIndustrySpecificAI ? service.tagline : service.name}
           text={isAiAgents || isIndustrySpecificAI ? service.description : service.tagline}
           crumbs={[{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }]}
@@ -996,7 +1002,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
         >
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get a Proposal</Button>
-            <Button to={`/services/${categoryPageSlug(cat.key)}`} variant="ghost">{`More ${cat.short} Services`}</Button>
+            <Button to={cat.key === "support" ? "/services" : `/services/${categoryPageSlug(cat.key)}`} variant="ghost">
+              {cat.key === "support" ? "All services" : `More ${cat.short} Services`}
+            </Button>
           </div>
         </PageHero>
       )}
@@ -1196,8 +1204,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {!isAiAgents && service.pageContent?.whyItMatters && (
         <section className={cat.key === "graphic" ? "border-t border-ink/10 bg-white py-20 sm:py-24" : "bg-mint py-16 sm:py-20"} aria-labelledby={`${service.slug}-why-heading`}>
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            {!isSeoContentService && !["ecommerce-store", "ui-ux-design"].includes(service.slug) && !hasResultsPath && <Eyebrow>{service.name}</Eyebrow>}
-            <h2 id={`${service.slug}-why-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+            {!isSeoContentService && cat.key !== "graphic" && !["ecommerce-store", "ui-ux-design"].includes(service.slug) && !hasResultsPath && <Eyebrow>{service.name}</Eyebrow>}
+            <h2 id={`${service.slug}-why-heading`} className={`${cat.key === "graphic" ? "" : "mt-4 "}font-display text-3xl leading-tight text-ink sm:text-4xl`}>
               Why it matters
             </h2>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-deep/75">{service.pageContent.whyItMatters}</p>
@@ -1269,8 +1277,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {service.pageContent?.process && !hasResultsPath && (
         <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-process-heading`}>
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <Eyebrow>Our process</Eyebrow>
-            <h2 id={`${service.slug}-process-heading`} className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+            {cat.key !== "graphic" && <Eyebrow>Our process</Eyebrow>}
+            <h2 id={`${service.slug}-process-heading`} className={`${cat.key === "graphic" ? "" : "mt-4 "}font-display text-3xl leading-tight text-ink sm:text-4xl`}>
               {service.category === "automation" ? "From opportunity to working solution." : "From first ideas to final files."}
             </h2>
             <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

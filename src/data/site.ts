@@ -1060,7 +1060,7 @@ const CATEGORY_PAGE_SLUGS: Record<Exclude<CategoryKey, "support">, string> = {
 export const categoryPageSlug = (key: CategoryKey) =>
   key === "support" ? "business-support" : CATEGORY_PAGE_SLUGS[key];
 export const categoryByPageSlug = (slug: string) =>
-  CATEGORIES.find((category) => categoryPageSlug(category.key) === slug);
+  CATEGORIES.find((category) => category.key !== "support" && categoryPageSlug(category.key) === slug);
 export const servicesIn = (key: CategoryKey) => SERVICES.filter((s) => s.category === key && s.showInCategory !== false);
 export const platformSlug = (platform: string) =>
   platform.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

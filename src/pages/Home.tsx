@@ -148,7 +148,7 @@ function ServicesOverview() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 lg:h-[600px] lg:flex-row" data-stagger>
-          {CATEGORIES.map((c, i) => {
+          {CATEGORIES.filter((category) => category.key !== "support").map((c, i) => {
             const on = active === i;
             const Icon = CATEGORY_ICONS[c.key];
             return (
@@ -251,7 +251,7 @@ export function WhyZervv() {
     <section className="relative bg-mint py-24 sm:py-32" id="why">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:px-10">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading eyebrow="Why Choose ZERVV" title="A growth partner, not *just* a vendor." sub="We remove the friction of hiring, training and managing — so you can focus on running your business." />
+          <SectionHeading eyebrow="Why Choose ZERVV" eyebrowClassName="text-ink" title="A growth partner, not *just* a vendor." sub="We remove the friction of hiring, training and managing — so you can focus on running your business." />
           <div className="mt-10 flex items-center gap-5" data-fade>
             <img src={LOGO.badge} alt="" className="h-16 w-16" />
             <p className="max-w-[16rem] text-sm text-deep/70">Every engagement starts with a free strategy call — no strings attached.</p>

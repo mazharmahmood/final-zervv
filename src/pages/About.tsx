@@ -83,7 +83,7 @@ export default function About() {
           <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
             {VALUES.map((v) => (
               <div key={v.title} className="group rounded-[28px] bg-white p-8 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint text-deep transition-colors duration-500 group-hover:bg-volt group-hover:text-ink">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-deep transition-colors duration-500 group-hover:bg-volt group-hover:text-ink">
                   <v.icon size={22} />
                 </span>
                 <h3 className="mt-10 text-2xl text-ink">{v.title}</h3>

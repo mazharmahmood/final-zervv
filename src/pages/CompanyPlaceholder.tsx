@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ClipboardList, Headphones } from "lucide-react";
+import { ClipboardList, Headphones } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ui";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
@@ -11,7 +11,7 @@ export function BlogPage() {
       <div className="relative mx-auto w-full max-w-[1440px] px-5 py-32 sm:px-8 lg:px-10">
         <h1 className="mt-6 max-w-3xl text-[clamp(3rem,7vw,6.5rem)] leading-[0.98]">The ZERVV Blog</h1>
         <p className="mt-6 max-w-xl text-lg text-aqua/75">Our latest marketing, AI and growth insights are coming soon.</p>
-        <Button to="/contact" variant="volt" className="mt-8">Talk to ZERVV <ArrowUpRight size={16} /></Button>
+        <Button to="/contact" variant="volt" className="mt-8">Talk to ZERVV</Button>
       </div>
     </section>
   );
@@ -34,7 +34,7 @@ export function CareersPage() {
               Join a team that values clear thinking, reliable delivery and meaningful growth for every client and colleague.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button to="#open-roles" variant="volt">View open roles <ArrowRight size={16} /></Button>
+              <Button to="#open-roles" variant="volt">View open roles</Button>
               <Button to="/contact" variant="ghost">Get in touch</Button>
             </div>
           </div>
@@ -136,7 +136,7 @@ export function CareersPage() {
             <Eyebrow>Interested in ZERVV?</Eyebrow>
             <p className="mt-3 max-w-2xl text-lg text-deep/75">Send us a message and our team will connect you with the right opportunity.</p>
           </div>
-          <Button to="/contact" variant="dark">Contact ZERVV <ArrowUpRight size={16} /></Button>
+          <Button to="/contact" variant="dark">Contact ZERVV</Button>
         </div>
       </section>
     </>

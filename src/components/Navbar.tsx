@@ -194,9 +194,18 @@ function ServicesMenu({ open }: { open: boolean }) {
         <div className="border-r border-ink/8 p-6">
           <ColHead>What outcome do you need?</ColHead>
           <ul className="space-y-1">
-            {CATEGORIES.map((c) => {
+            {CATEGORIES.filter((category) => category.key !== "support").map((c) => {
               const Icon = CATEGORY_ICONS[c.key];
               const on = c.key === cat;
+              const content = (
+                <>
+                  <span className="flex items-center gap-3">
+                    <Icon size={17} className={on ? "text-deep" : "text-deep/50"} />
+                    {c.name}
+                  </span>
+                  <ChevronRight size={16} className={cn("transition-transform duration-300", on ? "translate-x-0.5 text-deep" : "text-deep/30")} />
+                </>
+              );
               return (
                 <li key={c.key}>
                   <Link
@@ -208,11 +217,7 @@ function ServicesMenu({ open }: { open: boolean }) {
                       on ? "bg-mint text-ink" : "text-deep/80 hover:bg-mint/60",
                     )}
                   >
-                    <span className="flex items-center gap-3">
-                      <Icon size={17} className={on ? "text-deep" : "text-deep/50"} />
-                      {c.name}
-                    </span>
-                    <ChevronRight size={16} className={cn("transition-transform duration-300", on ? "translate-x-0.5 text-deep" : "text-deep/30")} />
+                    {content}
                   </Link>
                 </li>
               );
@@ -260,8 +265,8 @@ function ServicesMenu({ open }: { open: boolean }) {
         <div className="relative flex flex-col bg-aqua p-6">
           <p className="font-display text-xl text-ink">{active.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-deep/75">{active.description}</p>
-          <Link to={`/services/${categoryPageSlug(active.key)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-deep hover:text-ink">
-            <span className="ulink">Explore {active.short}</span> <ArrowRight size={15} />
+          <Link to={active.key === "support" ? "/services" : `/services/${categoryPageSlug(active.key)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-deep hover:text-ink">
+            <span className="ulink">{active.key === "support" ? "Explore services" : `Explore ${active.short}`}</span> <ArrowRight size={15} />
           </Link>
           <div className="brand-img mt-5 h-28 overflow-hidden rounded-2xl">
             <img key={active.key} src={active.image} alt="" className="h-full w-full object-cover" loading="lazy" />
@@ -363,7 +368,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [acc, setAcc] = useState<string | null>(null);
   const items: { label: string; to: string; sub?: { label: string; to: string }[] }[] = [
     { label: "Home", to: "/" },
-    { label: "Services", to: "/services", sub: CATEGORIES.map((c) => ({ label: c.name, to: `/services/${categoryPageSlug(c.key)}` })) },
+    {
+      label: "Services",
+      to: "/services",
+      sub: CATEGORIES.filter((category) => category.key !== "support")
+        .map((c) => ({ label: c.name, to: `/services/${categoryPageSlug(c.key)}` })),
+    },
     { label: "Industries", to: "/industries", sub: INDUSTRIES.map((i) => ({ label: i.name, to: `/industries/${i.slug}` })) },
     { label: "Our Work", to: "/work" },
     { label: "Company", to: "/about", sub: COMPANY.map((c) => ({ label: c.label, to: c.to })) },
