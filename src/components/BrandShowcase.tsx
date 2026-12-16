@@ -4,7 +4,7 @@ import { FITFOODIE_APPROACH, FITFOODIE_BOARD, FITFOODIE_DELIVERABLES, FITFOODIE_
 import { BrandImage, Button, Eyebrow } from "./ui";
 
 const OVERVIEW =
-  "Fit Foodie is a food brand identity design project focused on creating a vibrant, memorable, and appetizing visual identity. The concept combines playful typography, food-inspired elements, and bold colors to establish a distinctive brand personality that feels modern, energetic, and instantly recognizable.";
+  "Fit Foodie is a food brand identity design project focused on creating a vibrant, memorable and appetizing visual identity. The concept combines playful typography, food-inspired elements and bold colors to establish a distinctive brand personality that feels modern, energetic and instantly recognizable.";
 
 /**
  * Featured brand-identity case study, shown inside the Services page.

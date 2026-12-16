@@ -184,7 +184,7 @@ export default function PaidMedia() {
 
             <div className="mt-8 overflow-x-auto">
               <table className="w-full min-w-[700px] table-fixed text-left">
-                <caption className="sr-only">Comparison of lead generation, account-based marketing, and paid advertising</caption>
+                <caption className="sr-only">Comparison of lead generation, account-based marketing and paid advertising</caption>
                 <thead>
                   <tr className="border-b border-ink/15">
                     <th scope="col" className="w-[30%] pb-4 pr-5 font-normal"><span className="sr-only">Metric</span></th>

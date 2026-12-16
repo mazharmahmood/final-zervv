@@ -9,7 +9,18 @@ import { Button } from "@/components/ui";
 export default function IndustryDetail({ industry }: { industry: Industry }) {
   useSeo(`${industry.name} Marketing & Support`, `${industry.tagline} ${industry.description}`);
   const Icon = INDUSTRY_ICONS[industry.slug];
-  const services = industry.services.map(serviceBySlug).filter(Boolean) as NonNullable<ReturnType<typeof serviceBySlug>>[];
+  const services = industry.services.flatMap((slug) => {
+    if (slug === "web-design-development") {
+      return [{
+        slug,
+        name: "Web Design & Development",
+        tagline: "Fast, scalable websites engineered to convert.",
+        iconSlug: "web-design-development",
+      }];
+    }
+    const service = serviceBySlug(slug);
+    return service ? [{ ...service, iconSlug: service.slug }] : [];
+  });
   const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
 
   return (
@@ -104,7 +115,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
 
           <div className="no-scrollbar mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => {
-              const ServiceIcon = SERVICE_ICONS[service.slug] ?? ArrowRight;
+              const ServiceIcon = SERVICE_ICONS[service.iconSlug] ?? ArrowRight;
               return (
                 <Link
                   key={service.slug}

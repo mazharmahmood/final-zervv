@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Minus, Plus, X } from "lucide-react";
 import { Link, useNav } from "@/lib/router";
 import { lockScroll } from "@/lib/scroll";
-import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug, platformPageSlug, type CategoryKey } from "@/data/site";
+import { CATEGORIES, CONTACT, CONTACT_EMAIL_COMPOSE_URL, INDUSTRIES, categoryPageSlug, platformPageSlug, type CategoryKey } from "@/data/site";
 import { CATEGORY_ICONS, INDUSTRY_ICONS, SERVICE_ICONS } from "./icons";
 import { Logo, LOGO } from "./Logo";
 import { Button } from "./ui";
@@ -436,7 +436,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         <div className={cn("mt-10 space-y-6 transition-all delay-700 duration-700", open ? "opacity-100" : "opacity-0")}>
           <Button to="/contact" variant="volt" className="w-full justify-between pl-6">Book a Consultation</Button>
           <div className="flex flex-col gap-1 text-aqua/70">
-            <a href={`mailto:${CONTACT.email}`} className="hover:text-volt">{CONTACT.email}</a>
+            <a href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="cursor-pointer transition-colors duration-300 hover:text-volt">{CONTACT.email}</a>
             <a href={CONTACT.phoneHref} className="hover:text-volt">{CONTACT.phone}</a>
           </div>
         </div>

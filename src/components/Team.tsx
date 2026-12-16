@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Mail, Phone } from "lucide-react";
-import { CONTACT, TEAM, type TeamMember } from "@/data/site";
+import { CONTACT, CONTACT_EMAIL_COMPOSE_URL, TEAM, type TeamMember } from "@/data/site";
 import { gsap, prefersReducedMotion } from "@/lib/anim";
 import { SectionHeading } from "./ui";
 
@@ -167,7 +167,9 @@ function TeamCard({ m }: { m: TeamMember }) {
                 </div>
                 <div className={`mt-5 flex items-center gap-2 border-t border-white/10 pt-4 ${item}`} style={delay(5)}>
                   <a
-                    href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Attn: ${m.name}`)}`}
+                    href={CONTACT_EMAIL_COMPOSE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={`Email ${m.name}`}
                     className="grid h-10 w-10 place-items-center rounded-full bg-volt text-ink transition-colors duration-300 hover:bg-white"
                   >

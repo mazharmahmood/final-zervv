@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/Cards";
 import { WorkShowreel } from "@/components/WorkShowreel";
 
 export default function Work() {
-  useSeo("Our Work — Project Showcases", "Explore ZERVV's social media marketing, GoHighLevel, advertising creative, website, and support project showcases.");
+  useSeo("Our Work — Project Showcases", "Explore ZERVV's social media marketing, GoHighLevel, advertising creative, website and support project showcases.");
 
   return (
     <>

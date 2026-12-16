@@ -11,7 +11,7 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "lead-generation": Magnet,
   "paid-advertising": Target,
   "ui-ux-design": Palette,
-  "web-development": Code2,
+  "web-design-development": Code2,
   "ecommerce-store": ShoppingBag,
   "landing-pages-sales-funnels": Filter,
   "graphic-design-branding": Palette,

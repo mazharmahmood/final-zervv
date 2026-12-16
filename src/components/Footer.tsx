@@ -1,7 +1,7 @@
 import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@/lib/router";
 import { getLenis } from "@/lib/scroll";
-import { CATEGORIES, CONTACT, INDUSTRIES, categoryPageSlug } from "@/data/site";
+import { CATEGORIES, CONTACT, CONTACT_EMAIL_COMPOSE_URL, INDUSTRIES, categoryPageSlug } from "@/data/site";
 import lottleJaxonImage from "@/assets/reviews/lottle-jaxon.png";
 import odigetech95Image from "@/assets/reviews/odigetech95.png";
 import ericaburton100Image from "@/assets/reviews/ericaburton100.png";
@@ -18,7 +18,7 @@ const REVIEWS = [
     avatar: "L",
     avatarClass: "bg-[#ffd4d4]",
     avatarImage: lottleJaxonImage,
-    text: "Great experience working with Zervv! They understood the project scope right away, accurately matched our target industry and decision-maker criteria, and delivered strong lead generation results on time. Their communication was responsive throughout, making the whole process smooth from start to finish. Would definitely work with them again!",
+    text: "Great experience working with Zervv! They understood the project scope right away, accurately matched our target industry and decision-maker criteria and delivered strong lead generation results on time. Their communication was responsive throughout, making the whole process smooth from start to finish. Would definitely work with them again!",
   },
   {
     name: "odligletech95",
@@ -28,7 +28,7 @@ const REVIEWS = [
     avatar: "O",
     avatarClass: "bg-[#d7e0e8]",
     avatarImage: odigetech95Image,
-    text: "Great experience working with Zervv. He set up and launched the cold email campaign, provided clear performance reports, and has been very responsive throughout the process. He is continuing to monitor the campaign and follow-up sequence through completion. Communication has been professional and consistent.",
+    text: "Great experience working with Zervv. He set up and launched the cold email campaign, provided clear performance reports and has been very responsive throughout the process. He is continuing to monitor the campaign and follow-up sequence through completion. Communication has been professional and consistent.",
   },
   {
     name: "ericaburton100",
@@ -218,12 +218,12 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1.05fr_1.7fr] lg:gap-16">
           <div>
             <p className="max-w-[360px] text-base leading-relaxed text-deep/75 sm:text-lg">
-              Creative thinking, digital strategy, and intelligent solutions to move your business forward.
+              Creative thinking, digital strategy and intelligent solutions to move your business forward.
             </p>
             <div className="mt-8 space-y-3">
-              <Link to="/contact" className="group flex items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none text-ink hover:text-deep">
-                {CONTACT.email} <ArrowUpRight size={22} className="transition-transform duration-500 group-hover:rotate-45" />
-              </Link>
+              <a href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="group flex cursor-pointer items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none text-ink transition-colors duration-300 hover:text-deep">
+                {CONTACT.email} <ArrowUpRight size={22} className="transition-transform duration-500 group-hover:translate-x-1 group-hover:rotate-45" />
+              </a>
               <a href={CONTACT.phoneHref} className="ulink inline-block text-base text-deep/75 hover:text-deep">
                 {CONTACT.phone}
               </a>

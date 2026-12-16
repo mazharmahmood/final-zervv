@@ -1847,6 +1847,239 @@
   0%, 100% { filter: brightness(.98); }
   50% { filter: brightness(1.06); }
 }
+
+/* Careers hero */
+.career-hero {
+  min-height: 600px;
+  padding-bottom: 56px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(31, 230, 7, .055), transparent 38%),
+    linear-gradient(145deg, #071619 0%, #092228 52%, #071719 100%);
+}
+.career-hero-glow {
+  pointer-events: none;
+  background: rgba(31, 230, 7, .09);
+  opacity: .55;
+}
+.career-hero-content {
+  z-index: 1;
+}
+.career-hero-title span {
+  color: #1fe607;
+  text-shadow: 0 0 48px rgba(31, 230, 7, .12);
+}
+.career-hero-title {
+  font-size: clamp(44px, 5.2vw, 76px);
+}
+.career-hero-description {
+  text-wrap: pretty;
+  font-size: clamp(18px, 1.52vw, 22px);
+}
+.career-hero-rule {
+  display: block;
+  width: 52px;
+  height: 2px;
+  border-radius: 999px;
+  background: #1fe607;
+  box-shadow: 0 0 24px rgba(31, 230, 7, .55);
+}
+.career-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 29px;
+  border-radius: 999px;
+  padding: 5px 28px;
+  background: #1fe607;
+  color: #092228;
+  font-family: var(--font-label, inherit);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+}
+.career-values-title {
+  font-size: clamp(36px, 3.1vw, 45px);
+}
+.career-value-title {
+  font-size: clamp(22px, 1.95vw, 28px);
+}
+.career-value-description {
+  font-size: 18px;
+}
+.career-process-heading {
+  font-size: clamp(38px, 3.35vw, 48px);
+}
+.career-process-intro {
+  font-size: clamp(18px, 1.67vw, 24px);
+}
+.career-process-card-title {
+  font-size: 24px;
+}
+.career-process-card-description {
+  font-size: 14px;
+}
+.career-benefit-highlights > article {
+  min-width: 0;
+}
+.career-benefit-highlights h3 {
+  font-size: 24px;
+}
+.career-benefit-highlights p {
+  font-size: 18px;
+}
+.career-benefit-highlight-copy h3,
+.career-benefit-highlight-copy p {
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 350ms ease;
+}
+.career-benefit-highlight-copy h3 {
+  transform: translateY(3px);
+}
+.career-benefit-highlight-copy p {
+  opacity: .8;
+  transform: translateY(6px);
+}
+.career-benefit-highlight:hover .career-benefit-highlight-copy h3,
+.career-benefit-highlight:focus-within .career-benefit-highlight-copy h3,
+.career-benefit-highlight:hover .career-benefit-highlight-copy p,
+.career-benefit-highlight:focus-within .career-benefit-highlight-copy p {
+  opacity: 1;
+  transform: translateY(0);
+}
+.career-benefits-title {
+  font-size: clamp(42px, 4vw, 64px);
+}
+.career-benefits-intro {
+  font-size: 22px;
+}
+.career-application-card {
+  background: #0c3037;
+}
+.career-application-section {
+  background:
+    radial-gradient(ellipse at 18% 44%, rgb(31 230 7 / 4%), transparent 36%),
+    linear-gradient(130deg, #071719, #092228 55%, #071719);
+}
+.career-application-heading {
+  font-size: clamp(42px, 4vw, 52px);
+}
+.career-application-intro {
+  font-size: clamp(18px, 1.7vw, 22px);
+}
+.career-application-input {
+  min-height: 52px;
+  background: #071a1d;
+}
+.career-resume-upload:focus-within > span:nth-child(2) {
+  outline: 2px solid #1fe607;
+  outline-offset: 3px;
+}
+.career-application-submit {
+  min-height: 50px;
+}
+.career-role-meta {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(9 34 40 / 16%);
+  border-radius: 999px;
+  padding: 3px 14px;
+  color: rgb(9 34 40 / 72%);
+  font-size: .75rem;
+  line-height: 1;
+}
+.career-open-roles-empty {
+  border: 1px solid rgb(9 34 40 / 6%);
+}
+.career-values-grid {
+  border-top: 1px solid rgb(9 34 40 / 16%);
+}
+.career-value-card {
+  border-bottom: 1px solid rgb(9 34 40 / 16%);
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease,
+    box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.career-value-card:hover {
+  position: relative;
+  z-index: 1;
+  background-color: #fff;
+  box-shadow: 0 18px 36px -32px rgb(9 34 40 / 45%);
+}
+.career-value-card > span {
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms ease;
+}
+.career-value-card:hover > span {
+  transform: scale(1.08);
+}
+.career-process-card {
+  box-shadow: 0 16px 40px -32px rgb(0 0 0 / 65%);
+  transition:
+    transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.career-process-card:hover {
+  box-shadow: 0 18px 45px -26px rgb(31 230 7 / 22%);
+}
+@media (min-width: 640px) {
+  .career-values-grid {
+    border-top: 0;
+  }
+  .career-value-card:nth-child(even) {
+    border-left: 1px solid rgb(9 34 40 / 16%);
+    padding-left: 26px;
+  }
+  .career-value-card:nth-child(odd) {
+    padding-right: 22px;
+  }
+  .career-value-card:nth-child(n + 3) {
+    border-top: 1px solid rgb(9 34 40 / 16%);
+    padding-top: 26px;
+  }
+}
+@media (max-width: 1023px) {
+  .career-hero { min-height: 560px; }
+}
+@media (max-width: 639px) {
+  .career-hero { min-height: 540px; padding-bottom: 44px; }
+  .career-hero-content { padding-top: 7.5rem; }
+  .career-hero-title { font-size: clamp(42px, 11vw, 56px); }
+  .career-hero-description { font-size: 18px; line-height: 1.6; }
+  .career-values-title { font-size: 36px; }
+  .career-value-title { font-size: 23px; }
+  .career-value-description { font-size: 16px; }
+  .career-process-heading { font-size: 38px; }
+  .career-process-intro { font-size: 18px; }
+  .career-process-card-title { font-size: 20px; }
+  .career-benefit-highlights h3 { font-size: 20px; }
+  .career-benefit-highlights p { font-size: 16px; }
+  .career-application-heading { font-size: 42px; }
+  .career-application-intro { font-size: 18px; }
+  .career-benefits-title { font-size: 42px; }
+  .career-benefits-intro { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-value-card,
+  .career-value-card > span,
+  .career-process-card,
+  .career-benefit-highlight,
+  .career-benefit-highlight-copy h3,
+  .career-benefit-highlight-copy p {
+    transition: none;
+  }
+  .career-value-card:hover,
+  .career-value-card:hover > span,
+  .career-process-card:hover,
+  .career-benefit-highlight:hover {
+    transform: none;
+  }
+}
 .hover-block-card:hover .hover-block-spotlight,
 .hover-block-card:focus-visible .hover-block-spotlight {
   opacity: 1;
@@ -2633,7 +2866,7 @@ p { font-family: var(--font-sans); }
 .creative-showcase-description {
   margin: 1.15rem 0 0;
   color: #666;
-  font-size: clamp(0.98rem, 1.4vw, 1.125rem);
+  font-size: 20px;
   line-height: 1.55;
 }
 .creative-showcase-ctas {

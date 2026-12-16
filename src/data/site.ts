@@ -71,6 +71,8 @@ export const CONTACT = {
   // Optional: set to a form endpoint (e.g. Formspree / Make / Zapier webhook) to POST submissions.
   formEndpoint: "",
 };
+export const CONTACT_EMAIL_COMPOSE_URL =
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}`;
 
 export const STATS = [
   { value: 358, suffix: "K", label: "Hours of work" },
@@ -134,7 +136,7 @@ export const CATEGORIES: Category[] = [
     ],
     image: IMG.webDesign,
     whyHeading: "Why your website matters",
-    why: "Your website is often the first conversation a customer has with your brand, and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.",
+    why: "Your website is often the first conversation a customer has with your brand and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.",
     approachHeading: "How we get there",
     offerings: [
       { title: "UI/UX Design", description: "User-centred layouts and interfaces that look sharp and are easy to use on every device." },
@@ -174,7 +176,7 @@ export const CATEGORIES: Category[] = [
         tagline: "Flexible websites you can manage yourself",
         description: "ZERVV builds custom WordPress websites that are easy to update, built for SEO and ready to grow with your content and business.",
         whyHeading: "Why WordPress",
-        why: "WordPress powers a large share of the web for good reason. It's flexible, SEO-friendly and backed by thousands of plugins and integrations. It's a strong fit for businesses that publish regular content, such as blogs, news, service pages or resources, and want full control without relying on a developer for every change.",
+        why: "WordPress powers a large share of the web for good reason. It's flexible, SEO-friendly and backed by thousands of plugins and integrations. It's a strong fit for businesses that publish regular content, such as blogs, news, service pages or resources and want full control without relying on a developer for every change.",
         deliverables: [
           { title: "Custom WordPress Design", description: "Unique, responsive themes built with Elementor or custom code, tailored to your brand rather than a generic template." },
           { title: "SEO & Performance", description: "Fast load times, clean structure, on-page SEO setup and security hardening to help you rank and stay protected." },
@@ -199,7 +201,7 @@ export const CATEGORIES: Category[] = [
       { name: "Video Editing", slug: "video-editing" },
     ],
     image: IMG.branding,
-    why: "People judge a brand in seconds, and most of that judgement is visual. Inconsistent colours, low-quality graphics or a dated logo make even a great business look untrustworthy. Strong, consistent design builds recognition, signals quality and helps every ad, post and product stand out in a crowded feed or on a busy shelf.",
+    why: "People judge a brand in seconds and most of that judgement is visual. Inconsistent colours, low-quality graphics or a dated logo make even a great business look untrustworthy. Strong, consistent design builds recognition, signals quality and helps every ad, post and product stand out in a crowded feed or on a busy shelf.",
     offerings: [
       { title: "Branding", description: "Complete visual identities that make your business recognisable everywhere." },
       { title: "Logo Design", description: "Memorable, versatile logos that capture who you are." },
@@ -266,7 +268,7 @@ export const CATEGORIES: Category[] = [
         tagline: "Collaborative design, built for screens",
         description: "ZERVV uses Figma to design websites, apps, social content and digital brand systems you can review, comment on and approve in real time.",
         whyHeading: "Why Figma",
-        why: "Figma runs in the browser, so you can see work in progress, leave comments directly on the design and approve changes without back-and-forth emails. It's the industry standard for digital and UI design, and its shared components keep large design projects consistent.",
+        why: "Figma runs in the browser, so you can see work in progress, leave comments directly on the design and approve changes without back-and-forth emails. It's the industry standard for digital and UI design and its shared components keep large design projects consistent.",
         deliverables: [
           { title: "Website & App Designs", description: "Page layouts, UI screens and clickable prototypes ready for development." },
           { title: "Design Systems", description: "Reusable components, colour and type styles that keep every screen and asset on brand." },
@@ -406,16 +408,6 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    slug: "web-development",
-    name: "Web Development",
-    category: "creative",
-    showInCategory: false,
-    tagline: "Fast, scalable websites engineered to convert.",
-    description: "Custom, responsive websites built for speed, SEO and conversion — easy for your team to manage and ready to grow with your business.",
-    deliverables: ["UX strategy & wireframes", "Custom design & development", "CMS setup (WordPress, Shopify, Webflow)", "Speed & technical SEO", "Analytics & tracking setup"],
-    image: IMG.webDesign,
-  },
-  {
     slug: "landing-pages-sales-funnels",
     name: "Landing Pages & Sales Funnels",
     category: "creative",
@@ -429,7 +421,7 @@ export const SERVICES: Service[] = [
       deliverables: [
         { title: "Campaign Landing Pages", description: "Focused pages with persuasive copy, strong visuals and clear calls to action, matched to your ads." },
         { title: "Complete Sales Funnels", description: "Opt-in pages, sales pages, upsells, order forms and thank-you pages connected into one smooth journey." },
-        { title: "Testing & Tracking", description: "A/B tests, pixel and analytics setup, and CRM integration so you know exactly what converts and what to improve." },
+        { title: "Testing & Tracking", description: "A/B tests, pixel and analytics setup and CRM integration so you know exactly what converts and what to improve." },
       ],
     },
   },
@@ -476,7 +468,7 @@ export const SERVICES: Service[] = [
     deliverables: ["Social content templates", "Post and story design", "Campaign creative", "Format and size optimization", "Brand consistency"],
     image: IMG.social,
     pageContent: {
-      whyItMatters: "Social feeds move fast, and you have about a second to earn attention. Generic or inconsistent graphics get scrolled past, while a recognisable visual style builds familiarity with every post. Good social design also makes complex messages easy to understand at a glance.",
+      whyItMatters: "Social feeds move fast and you have about a second to earn attention. Generic or inconsistent graphics get scrolled past, while a recognisable visual style builds familiarity with every post. Good social design also makes complex messages easy to understand at a glance.",
       deliverablesHeading: "What we deliver",
       deliverables: [
         { title: "Feed Posts & Carousels", description: "Single posts and swipeable carousels that educate, promote and drive saves and shares." },
@@ -532,7 +524,7 @@ export const SERVICES: Service[] = [
     deliverables: ["Discovery and positioning", "Concept development", "Logo refinement", "Primary and secondary marks", "Brand usage guidelines"],
     image: IMG.branding,
     pageContent: {
-      whyItMatters: "Your logo is the face of your brand and often the first thing people remember. A strong logo is simple, distinctive and flexible enough to look sharp in colour, black and white, and at any size. A weak or generic one makes your business blend in.",
+      whyItMatters: "Your logo is the face of your brand and often the first thing people remember. A strong logo is simple, distinctive and flexible enough to look sharp in colour, black and white and at any size. A weak or generic one makes your business blend in.",
       deliverablesHeading: "What you get",
       deliverables: [
         { title: "Logo files", description: "Primary logo, secondary versions and icon/submark." },
@@ -634,7 +626,7 @@ export const SERVICES: Service[] = [
     deliverables: ["Website & Chat Agents", "Lead Qualification & Booking", "Voice AI Agents", "Multi-Channel Messaging"],
     image: IMG.saas,
     pageContent: {
-      whyItMatters: "Leads go cold fast. If an enquiry waits hours for a reply, it often goes to a competitor. AI agents respond in seconds, any time of day, and handle routine conversations so your team can focus on high-value calls and closing deals.",
+      whyItMatters: "Leads go cold fast. If an enquiry waits hours for a reply, it often goes to a competitor. AI agents respond in seconds, any time of day and handle routine conversations so your team can focus on high-value calls and closing deals.",
       deliverablesHeading: "What we deliver",
       deliverables: [
         { title: "Website & Chat Agents", description: "AI chat assistants trained on your services, prices and FAQs that answer visitors accurately." },
@@ -682,7 +674,7 @@ export const SERVICES: Service[] = [
       whyItMatters: "Publishing random blog posts doesn't grow a business. Content works when it targets what buyers actually search for and ask AI, at every stage from first research to final decision. Done consistently, organic content keeps bringing in leads month after month, without paying for every click.",
       deliverablesHeading: "What we deliver",
       deliverables: [
-        { title: "Keyword & Question Research", description: "We find the searches and AI prompts your buyers use, and the gaps your competitors haven't covered." },
+        { title: "Keyword & Question Research", description: "We find the searches and AI prompts your buyers use and the gaps your competitors haven't covered." },
         { title: "Content Strategy & Calendar", description: "Topic clusters, pillar pages and a publishing plan mapped to your services and sales funnel." },
         { title: "SEO & AI-Ready Writing", description: "Clear, expert articles, service pages, FAQs and comparison guides structured so Google ranks them and AI tools can quote them." },
         { title: "Repurposing Across Channels", description: "Each piece turned into social posts, short videos and email content to extend its reach." },
@@ -829,7 +821,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Trust-Building Content", description: "We create doctor explainer videos, educational social posts and patient-friendly graphics that answer common questions and position your team as the experts." },
       { title: "Frictionless Booking", description: "We design clear service pages and appointment funnels, then track every booking back to its source so you can see which campaigns fill your schedule." },
     ],
-    services: ["lead-generation", "web-development", "customer-support", "administrative-support"],
+    services: ["lead-generation", "web-design-development", "customer-support", "administrative-support"],
     image: IMG.healthcare,
   },
   {
@@ -843,7 +835,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: "Performance Advertising", description: "We run and scale Meta, TikTok and Google Shopping campaigns with constant creative testing, focused on return on ad spend rather than vanity clicks." },
       { title: "Scroll-Stopping Creative", description: "We produce UGC-style videos, product reels, unboxing content and ad graphics built to sell on short-form platforms." },
-      { title: "Store Conversion & Retention", description: "We improve product pages, checkout flow and email/SMS journeys to lift conversion rate and average order value, and track customer lifetime value by channel." },
+      { title: "Store Conversion & Retention", description: "We improve product pages, checkout flow and email/SMS journeys to lift conversion rate and average order value and track customer lifetime value by channel." },
     ],
     services: ["ai-marketing", "marketing-automation", "paid-advertising", "content-creation"],
     image: IMG.ecommerce,
@@ -853,7 +845,7 @@ export const INDUSTRIES: Industry[] = [
     name: "SaaS & Technology",
     heroTitle: "Digital marketing for the SaaS & Technology industry",
     tagline: "ZERVV helps software companies and tech brands turn complex products into clear stories that drive sign-ups, demos and recurring revenue.",
-    description: "Software markets are crowded, and AI tools are launching faster than buyers can evaluate them. Customer acquisition costs keep climbing while buyers expect free trials, product demos and peer reviews before they talk to sales. Growth now depends on product-led funnels, sharp positioning and content that educates. Tech companies that win communicate value in seconds and measure every step from first click to paid subscription.",
+    description: "Software markets are crowded and AI tools are launching faster than buyers can evaluate them. Customer acquisition costs keep climbing while buyers expect free trials, product demos and peer reviews before they talk to sales. Growth now depends on product-led funnels, sharp positioning and content that educates. Tech companies that win communicate value in seconds and measure every step from first click to paid subscription.",
     helpText: "ZERVV helps SaaS and tech teams generate qualified pipeline and lower the cost of every new customer.",
     challenges: ["Long, complex buying journeys", "Low trial-to-paid conversion", "Explaining technical value simply"],
     solutions: [
@@ -873,7 +865,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: "Search Visibility for Specialist Services", description: "We use SEO and targeted search ads to put your firm in front of clients looking for your specific services in your region." },
       { title: "Thought Leadership Content", description: "We turn your knowledge into LinkedIn posts, short expert videos, articles and branded graphics that build authority with decision-makers." },
-      { title: "Consultation Funnels", description: "We design clear service pages and booking flows for consultations, and track which channels bring in your most valuable client enquiries." },
+      { title: "Consultation Funnels", description: "We design clear service pages and booking flows for consultations and track which channels bring in your most valuable client enquiries." },
     ],
     services: ["lead-generation", "graphic-design-branding", "administrative-support", "business-operations-support"],
     image: IMG.professional,
@@ -891,7 +883,7 @@ export const INDUSTRIES: Industry[] = [
       { title: "Overflow Campaign Management", description: "We support your team with social media management, ad setup and campaign execution during busy periods or new client onboarding." },
       { title: "Scalable Delivery", description: "We work in your tools and workflows with clear turnaround times, so you can sell more retainers with confidence and protect your margins." },
     ],
-    services: ["paid-advertising", "web-development", "graphic-design-branding", "content-creation"],
+    services: ["paid-advertising", "web-design-development", "graphic-design-branding", "content-creation"],
     image: IMG.agency,
   },
   {
@@ -899,7 +891,7 @@ export const INDUSTRIES: Industry[] = [
     name: "Education",
     heroTitle: "Digital marketing for the Education industry",
     tagline: "ZERVV helps schools, universities, academies and e-learning platforms attract the right students and grow enrolments year after year.",
-    description: "Students and parents now choose schools the way they choose any major purchase: by searching, comparing and watching. Online courses, international options and bootcamps have widened the field, and Gen Z judges an institution by its social feed as much as its prospectus. Enrolment cycles are seasonal and competitive, so institutions need to be visible at the exact moment families start researching. Those that grow show real student life, clear outcomes and an easy path from enquiry to application.",
+    description: "Students and parents now choose schools the way they choose any major purchase: by searching, comparing and watching. Online courses, international options and bootcamps have widened the field and Gen Z judges an institution by its social feed as much as its prospectus. Enrolment cycles are seasonal and competitive, so institutions need to be visible at the exact moment families start researching. Those that grow show real student life, clear outcomes and an easy path from enquiry to application.",
     helpText: "ZERVV builds enrolment campaigns that reach students where they spend their time and guide them all the way to application.",
     challenges: ["Reaching students and parents online", "Converting interest into enrolments", "Keeping learners engaged"],
     solutions: [
@@ -915,15 +907,15 @@ export const INDUSTRIES: Industry[] = [
     name: "Startups & Small Businesses",
     heroTitle: "Digital marketing for Startups & Small Businesses",
     tagline: "ZERVV gives founders and small business owners big-brand marketing on a budget that makes sense.",
-    description: "Small businesses compete with established brands that have bigger budgets and full marketing teams. Founders wear many hats and rarely have time to post daily, edit videos or manage ads. Yet social platforms and local search give small brands a real chance to stand out with authentic content and smart targeting. The businesses that grow focus on a few channels that work, track every dollar spent, and stay consistent.",
+    description: "Small businesses compete with established brands that have bigger budgets and full marketing teams. Founders wear many hats and rarely have time to post daily, edit videos or manage ads. Yet social platforms and local search give small brands a real chance to stand out with authentic content and smart targeting. The businesses that grow focus on a few channels that work, track every dollar spent and stay consistent.",
     helpText: "ZERVV handles your marketing end to end, so you can focus on running and growing the business.",
     challenges: ["Limited time and budget", "Wearing too many hats", "Building a brand from scratch"],
     solutions: [
       { title: "Brand Foundations", description: "We create your logo, visual identity, social media templates and launch graphics so your business looks credible from day one." },
       { title: "Consistent Social Presence", description: "We plan, design and publish content and short-form videos across the platforms your customers use, building an audience month after month." },
-      { title: "Budget-Smart Growth", description: "We run small, focused ad campaigns and local SEO, test what works, and scale only the channels that bring real customers." },
+      { title: "Budget-Smart Growth", description: "We run small, focused ad campaigns and local SEO, test what works and scale only the channels that bring real customers." },
     ],
-    services: ["graphic-design-branding", "web-development", "lead-generation", "business-operations-support"],
+    services: ["graphic-design-branding", "web-design-development", "lead-generation", "business-operations-support"],
     image: IMG.startup,
   },
   {
@@ -931,13 +923,13 @@ export const INDUSTRIES: Industry[] = [
     name: "Food & Beverage",
     heroTitle: "Digital marketing for the Food & Beverage industry",
     tagline: "ZERVV helps restaurants, cafés, cloud kitchens and food brands fill tables, boost orders and build a loyal following.",
-    description: "People now decide where to eat by scrolling. Food videos on TikTok and Instagram drive cravings, and delivery apps put dozens of competitors one tap away. Diners check Google ratings and photos before they visit, and a single viral reel can fill a restaurant for weeks. Commission-heavy delivery platforms are also pushing brands to win more direct orders. Food businesses that thrive treat social content as their storefront.",
-    helpText: "ZERVV makes your food look as good on screen as it tastes, and turns that attention into footfall and orders.",
+    description: "People now decide where to eat by scrolling. Food videos on TikTok and Instagram drive cravings and delivery apps put dozens of competitors one tap away. Diners check Google ratings and photos before they visit and a single viral reel can fill a restaurant for weeks. Commission-heavy delivery platforms are also pushing brands to win more direct orders. Food businesses that thrive treat social content as their storefront.",
+    helpText: "ZERVV makes your food look as good on screen as it tastes and turns that attention into footfall and orders.",
     challenges: ["Standing out in crowded local feeds", "Turning social attention into orders", "Building direct customer loyalty"],
     solutions: [
       { title: "Crave-Worthy Content", description: "We produce food reels, behind-the-kitchen videos, menu graphics and promo creatives designed to go viral and make people hungry." },
       { title: "Local Discovery", description: "We optimise your Google Business Profile, manage reviews and run location-based ads to reach diners near you at mealtimes." },
-      { title: "Direct Orders & Loyalty", description: "We promote direct ordering, offers and loyalty campaigns, and track which posts and ads drive bookings and orders." },
+      { title: "Direct Orders & Loyalty", description: "We promote direct ordering, offers and loyalty campaigns and track which posts and ads drive bookings and orders." },
     ],
     services: ["content-creation", "paid-advertising", "lead-generation", "ai-marketing"],
     image: IMG.unboxing,
@@ -947,7 +939,7 @@ export const INDUSTRIES: Industry[] = [
     name: "HR & Recruiting",
     heroTitle: "Digital marketing for the HR & Recruiting industry",
     tagline: "ZERVV helps recruitment agencies, staffing firms and HR tech companies attract top candidates and win more hiring clients.",
-    description: "Recruiting is a two-sided market: firms must win employers and candidates at the same time. Talent has more choice than ever, remote work has widened competition, and job boards are crowded with near-identical listings. Candidates research employers on LinkedIn and social media before they apply, while hiring managers look for recruiters with a proven track record in their niche. Agencies that stand out build a recognisable brand and a steady pipeline on both sides.",
+    description: "Recruiting is a two-sided market: firms must win employers and candidates at the same time. Talent has more choice than ever, remote work has widened competition and job boards are crowded with near-identical listings. Candidates research employers on LinkedIn and social media before they apply, while hiring managers look for recruiters with a proven track record in their niche. Agencies that stand out build a recognisable brand and a steady pipeline on both sides.",
     helpText: "ZERVV builds your brand with employers and candidates alike, so the right people find you first.",
     challenges: ["Attracting candidates and hiring clients", "Standing out in crowded job listings", "Demonstrating recruiting experience"],
     solutions: [
@@ -969,7 +961,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: "Authority Building", description: "We turn your frameworks and client wins into LinkedIn content, short video insights and case-study graphics that demonstrate results to decision-makers." },
       { title: "Targeted Outreach & Ads", description: "We run account-focused LinkedIn and search campaigns aimed at the industries, company sizes and job titles you want to work with." },
-      { title: "Long-Cycle Nurturing", description: "We create landing pages, lead magnets and follow-up sequences that keep prospects engaged, and track which content moves them toward a discovery call." },
+      { title: "Long-Cycle Nurturing", description: "We create landing pages, lead magnets and follow-up sequences that keep prospects engaged and track which content moves them toward a discovery call." },
     ],
     services: ["account-based-marketing", "lead-generation", "content-creation", "landing-pages-sales-funnels"],
     image: consultingFirmsImage,
@@ -985,9 +977,9 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: "B2B Lead Generation", description: "We run LinkedIn and Google campaigns and SEO targeted at the industries, routes and regions you serve, reaching procurement and supply-chain managers." },
       { title: "Credibility Content", description: "We produce fleet and warehouse videos, service explainers and branded graphics that show your capacity, reliability and coverage." },
-      { title: "Quote Request Funnels", description: "We optimise service pages and quote request forms, and track each enquiry to its source so you can focus spend on the channels that win contracts." },
+      { title: "Quote Request Funnels", description: "We optimise service pages and quote request forms and track each enquiry to its source so you can focus spend on the channels that win contracts." },
     ],
-    services: ["lead-generation", "paid-advertising", "web-development", "landing-pages-sales-funnels"],
+    services: ["lead-generation", "paid-advertising", "web-design-development", "landing-pages-sales-funnels"],
     image: IMG.tower,
   },
 ];
@@ -1009,7 +1001,7 @@ export const REASONS = [
 ];
 
 export const PROMISES = [
-  { quote: "You'll always know what's being done, what results are coming in, and how your campaigns are performing.", label: "Transparent reporting" },
+  { quote: "You'll always know what's being done, what results are coming in and how your campaigns are performing.", label: "Transparent reporting" },
   { quote: "No messy hiring process or long-term commitments — fully managed solutions that get you up and running fast.", label: "Fully managed" },
   { quote: "From day one, we focus on delivering measurable results and maintaining clear communication with you.", label: "Results first" },
   { quote: "Start with a short-term project to see how we work, then scale services as your business grows.", label: "Flexible engagement" },
@@ -1031,9 +1023,9 @@ export type Project = {
    shared privately during consultations. Replace with approved case studies. */
 export const PROJECTS: Project[] = [
   { slug: "social-media-marketing", title: "Social Media Marketing", industry: "Social Media", category: "creative", services: ["Content Creation", "Social Media Design"], summary: "A cohesive social content system built around clear brand voice and consistent publishing.", image: srRentalsSocialMedia },
-  { slug: "go-high-level", title: "GoHighLevel", industry: "CRM & Automation", category: "automation", services: ["GoHighLevel Setup", "CRM Automation", "Sales Funnels"], summary: "A connected CRM and automation system for capturing, organizing, and following up with leads.", image: IMG.dataLaptop },
+  { slug: "go-high-level", title: "GoHighLevel", industry: "CRM & Automation", category: "automation", services: ["GoHighLevel Setup", "CRM Automation", "Sales Funnels"], summary: "A connected CRM and automation system for capturing, organizing and following up with leads.", image: IMG.dataLaptop },
   { slug: "advertising-creatives", title: "Advertising Creatives", industry: "Advertising", category: "performance", services: ["Advertising Creatives", "Performance Marketing"], summary: "Campaign-ready creative assets designed to communicate offers clearly across paid channels.", image: "/paid-media/proplan-engineering-campaign.webp" },
-  { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
+  { slug: "saas-website-rebuild", title: "SaaS Website Rebuild", industry: "SaaS & Technology", category: "creative", services: ["Web Design & Development", "Landing Pages"], summary: "A conversion-first website and trial funnel designed to explain complex value simply.", image: IMG.devs },
   { slug: "clinic-patient-journey", title: "Clinic Patient Journey", industry: "Healthcare", category: "support", services: ["Customer Support", "Admin Support"], summary: "Dedicated support specialists and booking workflows that keep the front desk calm.", image: IMG.clinic },
   { slug: "course-launch-campaign", title: "Course Launch Campaign", industry: "Education", category: "performance", services: ["Social Media", "Performance Marketing"], summary: "Launch content, paid social and email sequences to drive course enrolments.", image: IMG.kid },
 ];
@@ -1043,7 +1035,7 @@ export const FAQS = [
   { q: "How does the process work when I hire ZERVV?", a: "You start by booking a free strategy call to discuss your goals and requirements. Based on your needs, we assign a dedicated expert or team. You don't have to deal with recruitment, training or management — we take care of everything while keeping you updated every step of the way." },
   { q: "Can I try your services before committing long term?", a: "Yes. You can start with a short-term or trial project to see how we work and evaluate the results. Once you're satisfied, you can continue long-term or scale services as needed." },
   { q: "How do you maintain quality and accountability?", a: "Through transparent communication and regular progress updates. We set clear goals for each project and continuously track performance, so you always know what's being done and how it's performing." },
-  { q: "What are your pricing options?", a: "Pricing is flexible and depends on the service and project scope. We offer packages designed to fit different business sizes and budgets, and provide a clear estimate during our consultation." },
+  { q: "What are your pricing options?", a: "Pricing is flexible and depends on the service and project scope. We offer packages designed to fit different business sizes and budgets and provide a clear estimate during our consultation." },
   { q: "How do you onboard new clients?", a: "We begin with a discovery session to understand your business in depth, then create a personalized strategy, set timelines and start executing — focusing on measurable results and clear communication from day one." },
 ];
 
@@ -1117,13 +1109,13 @@ export type ProjectDetail = {
 
 export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   "go-high-level": {
-    overview: "A practical GoHighLevel setup that brings lead capture, contact management, pipeline visibility, and follow-up automation into one connected workspace.",
+    overview: "A practical GoHighLevel setup that brings lead capture, contact management, pipeline visibility and follow-up automation into one connected workspace.",
     challenge: "Lead details and conversations were spread across disconnected tools, making it difficult to see the next action and keep follow-up consistent.",
     goals: ["Bring contacts and conversations into one CRM", "Make lead stages and ownership clear", "Create reliable follow-up workflows for new enquiries"],
     approach: [
-      { title: "Workflow mapping", text: "Mapped enquiry sources, qualification needs, pipeline stages, and handoffs before configuring the account." },
-      { title: "CRM setup", text: "Organized contacts, pipelines, calendars, and forms so the team can manage leads from one workspace." },
-      { title: "Automation build", text: "Connected forms to appropriate email and SMS follow-ups, reminders, and task assignments." },
+      { title: "Workflow mapping", text: "Mapped enquiry sources, qualification needs, pipeline stages and handoffs before configuring the account." },
+      { title: "CRM setup", text: "Organized contacts, pipelines, calendars and forms so the team can manage leads from one workspace." },
+      { title: "Automation build", text: "Connected forms to appropriate email and SMS follow-ups, reminders and task assignments." },
       { title: "Testing & handover", text: "Tested the end-to-end journey and documented the workflows for ongoing team use." },
     ],
     deliverables: ["GoHighLevel account configuration", "CRM pipeline and contact organization", "Lead capture forms and landing pages", "Email and SMS follow-up workflows", "Appointment and task reminders", "Workflow testing and handover notes"],
@@ -1132,13 +1124,13 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   },
   "advertising-creatives": {
     overview: "A coordinated set of paid advertising creatives designed to make the offer easy to understand and give campaigns a consistent visual direction.",
-    challenge: "Campaign assets need to work across placements and formats while staying recognizable, clear, and aligned with the brand.",
+    challenge: "Campaign assets need to work across placements and formats while staying recognizable, clear and aligned with the brand.",
     goals: ["Build a consistent visual direction for campaign assets", "Adapt creative for key digital placements", "Make the offer and next step easy to understand"],
     approach: [
-      { title: "Creative direction", text: "Reviewed the offer, audience, channel requirements, and existing brand assets to set a clear direction." },
+      { title: "Creative direction", text: "Reviewed the offer, audience, channel requirements and existing brand assets to set a clear direction." },
       { title: "Concept development", text: "Developed visual concepts and messaging variations to communicate the campaign proposition." },
       { title: "Production", text: "Created adaptable static and motion-ready assets for selected advertising placements." },
-      { title: "Review & delivery", text: "Checked each asset for legibility, consistency, and format requirements before handoff." },
+      { title: "Review & delivery", text: "Checked each asset for legibility, consistency and format requirements before handoff." },
     ],
     deliverables: ["Campaign creative direction", "Ad concepts and copy variations", "Static advertising assets", "Placement-ready creative adaptations", "Brand consistency review", "Final export files"],
     serviceSlugs: ["advertising-creatives", "paid-advertising", "content-creation"],
@@ -1155,7 +1147,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       { title: "Trial funnel", text: "Created dedicated landing pages and onboarding emails to support new sign-ups." },
     ],
     deliverables: ["Messaging & sitemap", "UX wireframes", "Custom website design", "CMS development", "Trial landing pages", "Analytics & event tracking"],
-    serviceSlugs: ["web-development", "landing-pages-sales-funnels", "content-creation", "marketing-automation"],
+    serviceSlugs: ["ui-ux-design", "landing-pages-sales-funnels", "content-creation", "marketing-automation"],
     gallery: [IMG.saas, IMG.webDesign],
   },
   "clinic-patient-journey": {
@@ -1173,12 +1165,12 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
     gallery: [IMG.healthcare, IMG.support],
   },
   "social-media-marketing": {
-    overview: "A social media content system that combines a clear visual direction, audience-relevant posts, and a consistent publishing rhythm across social channels.",
+    overview: "A social media content system that combines a clear visual direction, audience-relevant posts and a consistent publishing rhythm across social channels.",
     challenge: "Irregular posting and disconnected creative made it harder to maintain a recognizable presence and keep content aligned with the brand.",
     goals: ["Create a consistent and recognizable social presence", "Plan useful content for the intended audience", "Make publishing and ongoing content production easier to manage"],
     approach: [
-      { title: "Social strategy", text: "Reviewed the brand, audience, and channel priorities to establish content themes and a practical publishing plan." },
-      { title: "Content planning", text: "Built a balanced calendar of educational, community, and promotional posts around the agreed themes." },
+      { title: "Social strategy", text: "Reviewed the brand, audience and channel priorities to establish content themes and a practical publishing plan." },
+      { title: "Content planning", text: "Built a balanced calendar of educational, community and promotional posts around the agreed themes." },
       { title: "Creative production", text: "Designed platform-appropriate posts and reusable formats with a consistent visual language." },
       { title: "Publishing & review", text: "Prepared content for publishing and used ongoing review to guide future topics and creative." },
     ],
@@ -1188,7 +1180,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   },
   "course-launch-campaign": {
     overview: "A multi-channel launch campaign for an online course — combining launch content, paid social and email sequences to build interest and drive enrolments.",
-    challenge: "The course had a strong curriculum but a small audience, and needed to generate awareness and enrolments within a fixed launch window.",
+    challenge: "The course had a strong curriculum but a small audience and needed to generate awareness and enrolments within a fixed launch window.",
     goals: ["Build awareness ahead of launch", "Grow a waitlist of interested learners", "Convert the waitlist into enrolments"],
     approach: [
       { title: "Launch strategy", text: "Planned the pre-launch, launch and close phases with clear messaging for each." },

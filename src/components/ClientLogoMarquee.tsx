@@ -128,12 +128,12 @@ export function PaidMediaTrustSection({
         <h2 className="max-w-[1360px] font-display text-[clamp(2.2rem,4vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.035em] text-black">
           {trustCopy === "zervv" ? (
             <>
-              20+ industry leaders, high-growth startups, and publicly listed{" "}
+              20+ industry leaders, high-growth startups and publicly listed{" "}
               <span className="text-black/25">companies trust Zervv.</span>
             </>
           ) : (
             <>
-              50+ industry leaders, high-growth startups, and publicly listed{" "}
+              50+ industry leaders, high-growth startups and publicly listed{" "}
               <span className="text-black/25">companies trust Mediacharge.</span>
             </>
           )}

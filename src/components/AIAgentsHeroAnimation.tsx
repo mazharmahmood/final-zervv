@@ -64,7 +64,7 @@ export function AIAgentsHeroAnimation() {
   }, []);
 
   return (
-    <div className="ai-agents-chat" role="img" aria-label="Animated AI agent conversations across website chat, WhatsApp, and phone">
+    <div className="ai-agents-chat" role="img" aria-label="Animated AI agent conversations across website chat, WhatsApp and phone">
       <div className="ai-agents-chat-header" aria-hidden="true">
         <span className="ai-agents-channel">{activeConversation.channel}</span>
         <span>Sample chat</span>

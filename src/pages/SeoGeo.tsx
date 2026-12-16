@@ -24,7 +24,7 @@ const HOW_AI_CHOOSES = [
   {
     number: "01",
     title: "AI relies on a small set of trusted sources",
-    text: "For each question, AI tools pull from only a handful of pages. We make sure your brand is featured, and described accurately, on the pages that matter most in your industry.",
+    text: "For each question, AI tools pull from only a handful of pages. We make sure your brand is featured and described accurately, on the pages that matter most in your industry.",
   },
   {
     number: "02",
@@ -40,7 +40,7 @@ const HOW_AI_CHOOSES = [
 
 const TRACKING_ITEMS = [
   { title: "AI prompt tracking", text: "Buyer questions for your services and locations, tested every month." },
-  { title: "Citation monitoring", text: "Which sources mention you and your competitors, and where new opportunities exist." },
+  { title: "Citation monitoring", text: "Which sources mention you and your competitors and where new opportunities exist." },
   { title: "Google performance", text: "Keyword rankings, organic traffic and Google Business Profile insights." },
   { title: "Leads & revenue", text: "Enquiries, calls and sales generated from organic search and AI referrals." },
 ];
@@ -82,7 +82,7 @@ export default function SeoGeo() {
             </div>
             <div className="lg:mt-5" data-fade>
               <p className="text-[clamp(1.125rem,1.45vw,1.375rem)] leading-[1.65] text-deep/75">
-                Open ChatGPT or Google's AI Mode and type the question your customers ask, such as <strong className="text-ink">"Who is the best [your service] in [your city]?"</strong> Look at which brands get named. If yours isn't one of them, those customers are being sent straight to your competitors, and you never even see the lost lead.
+                Open ChatGPT or Google's AI Mode and type the question your customers ask, such as <strong className="text-ink">"Who is the best [your service] in [your city]?"</strong> Look at which brands get named. If yours isn't one of them, those customers are being sent straight to your competitors and you never even see the lost lead.
               </p>
               <p className="mt-6 text-[clamp(1.125rem,1.45vw,1.375rem)] font-medium leading-[1.55] text-ink">
                 That's why we start every project with a free AI visibility check.
@@ -163,7 +163,7 @@ export default function SeoGeo() {
             Your first 90 days with us
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-deep/70 sm:text-lg">
-            A clear SEO and GEO program that starts with an audit, builds the technical and content foundation, earns stronger signals, and turns visibility into growth.
+            A clear SEO and GEO program that starts with an audit, builds the technical and content foundation, earns stronger signals and turns visibility into growth.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button to="/contact" variant="dark">Free Strategy Call</Button>

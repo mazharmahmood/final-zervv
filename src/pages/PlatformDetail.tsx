@@ -1931,7 +1931,7 @@ function KlaviyoInstantlyReportDemo() {
   ] as const;
 
   return (
-    <div className="klaviyo-instantly-report-demo grid min-h-40 grid-cols-3 items-center gap-2 rounded-2xl bg-[#09272c] p-4 text-center" role="img" aria-label="Illustrative email campaign metrics for opens, replies, and meetings">
+    <div className="klaviyo-instantly-report-demo grid min-h-40 grid-cols-3 items-center gap-2 rounded-2xl bg-[#09272c] p-4 text-center" role="img" aria-label="Illustrative email campaign metrics for opens, replies and meetings">
       {reportMetrics.map(({ key, label, color }) => (
         <div key={key} className="rounded-xl bg-white/[0.05] p-3">
           <span className={`block font-display text-xl font-extrabold tabular-nums sm:text-2xl ${color}`}>{metrics[key].toLocaleString("en-US")}</span>
@@ -2581,7 +2581,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
               </h2>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-deep/70">
                 AI turns search data into decisions: who is worth bidding for,
-                what to say, and where the money goes. Four drivers, all live in
+                what to say and where the money goes. Four drivers, all live in
                 our accounts.
               </p>
             </div>

@@ -191,7 +191,7 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
           <h2 id="graphic-design-why-heading" className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">
             Why graphic design matters
           </h2>
-          <p className="mt-5 max-w-5xl text-base leading-relaxed text-deep/75">{category.why}</p>
+          <p className="mt-5 max-w-5xl text-[20px] leading-relaxed text-deep/75">{category.why}</p>
         </div>
       </section>
 
@@ -202,9 +202,9 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
           </h2>
           <ul className="mt-6 max-w-5xl space-y-4">
             {category.offerings?.map((offering) => (
-              <li key={offering.title} className="flex items-start gap-3 text-base leading-relaxed text-deep/80">
+              <li key={offering.title} className="flex items-start gap-3 text-[20px] leading-relaxed text-deep/80">
                 <span className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-volt" aria-hidden="true" />
-                <span><strong className="mr-1 inline-block font-sans text-[26px] font-semibold leading-tight text-ink">{offering.title}:</strong> {offering.description}</span>
+                <span><strong className="mr-1 inline-block font-sans text-[20px] font-semibold leading-tight text-ink">{offering.title}:</strong> {offering.description}</span>
               </li>
             ))}
           </ul>

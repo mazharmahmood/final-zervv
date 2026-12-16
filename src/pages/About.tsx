@@ -12,7 +12,7 @@ import { cn } from "@/utils/cn";
 const VALUES = [
   { icon: Sparkles, title: "Proactive", text: "Tech-savvy self-starters who anticipate needs instead of waiting for instructions." },
   { icon: Eye, title: "Transparent", text: "Clear goals, honest reporting and regular updates — you always know where things stand." },
-  { icon: Compass, title: "Strategic", text: "Every action is tied to a plan, and every plan is tied to measurable business outcomes." },
+  { icon: Compass, title: "Strategic", text: "Every action is tied to a plan and every plan is tied to measurable business outcomes." },
   { icon: Handshake, title: "Flexible", text: "Engagements that adapt to your size, budget and pace — and scale as you grow." },
 ];
 

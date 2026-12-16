@@ -18,7 +18,7 @@ import { cn } from "@/utils/cn";
 export default function Home() {
   useSeo(
     "ZERVV — Building Smarter Strategies. Accelerating Business Growth.",
-    "Creative thinking, digital strategy, and intelligent solutions to move your business forward. Performance marketing, web development, automation and business support.",
+    "Creative thinking, digital strategy and intelligent solutions to move your business forward. Performance marketing, web development, automation and business support.",
   );
   return (
     <>
@@ -83,7 +83,7 @@ function Hero() {
         <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-lg">
             <p className="text-lg text-aqua/80 sm:text-xl" data-hero-fade data-delay="0.9">
-              Creative thinking, digital strategy, and intelligent solutions to move your business forward.
+              Creative thinking, digital strategy and intelligent solutions to move your business forward.
             </p>
             <div className="mt-9 flex flex-wrap gap-3" data-hero-fade data-delay="1.05">
               <Button to="/services/paid-media" variant="volt">Explore Our Services</Button>

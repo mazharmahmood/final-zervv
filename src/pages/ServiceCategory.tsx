@@ -85,7 +85,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
                 <h2 id={`${category.key}-perspective-heading`} className={`${category.key === "creative" ? "mt-0" : "mt-4"} font-display text-3xl leading-tight text-ink sm:text-4xl`}>
                   {category.whyHeading ?? "Why design matters"}
                 </h2>
-                <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">{category.why}</p>
+                <p className={`mt-4 max-w-3xl leading-relaxed text-deep/75 ${category.key === "creative" ? "text-[20px]" : ""}`}>{category.why}</p>
               </section>
             )}
 
@@ -96,7 +96,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
               </h2>
               <ul className="mt-5 space-y-3">
                 {category.offerings.map((offering) => (
-                  <li key={offering.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
+                  <li key={offering.title} className={`flex items-start gap-3 leading-relaxed text-deep/80 ${category.key === "creative" ? "text-[20px]" : ""}`}>
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
                     <span><strong className="font-semibold text-ink">{offering.title}:</strong> {offering.description}</span>
                   </li>
@@ -197,7 +197,7 @@ export default function ServiceCategory({ category }: { category: Category }) {
               </p>
               <div className="mt-8 grid max-w-2xl gap-4">
                 {[
-                  { name: "Klaviyo / Instantly", details: "Customer email and SMS flows, personalized outreach, and organized reply management." },
+                  { name: "Klaviyo / Instantly", details: "Customer email and SMS flows, personalized outreach and organized reply management." },
                 ].map((platform) => (
                   <Link
                     key={platform.name}

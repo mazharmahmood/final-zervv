@@ -41,7 +41,7 @@ const PAID_MEDIA_TIMELINES: Record<PaidMediaServiceSlug, PaidMediaTimeline> = {
       { period: "Month 2", title: "Optimize", description: "Compare channel and creative performance, improve targeting and shift spend toward results." },
       { period: "Month 3+", title: "Scale", description: "Grow winning campaigns into new audiences and markets with ongoing testing and reporting." },
     ],
-    timeCommitment: "Your time: one kickoff workshop, weekly 30-minute reviews, and timely feedback on campaign creative.",
+    timeCommitment: "Your time: one kickoff workshop, weekly 30-minute reviews and timely feedback on campaign creative.",
   },
   "account-based-marketing": {
     intro: "Turn a focused list of high-value accounts into coordinated engagement and measurable pipeline.",
@@ -421,7 +421,7 @@ export function LeadQualificationFunnel() {
         ref={cardRef}
         className="lead-funnel-card"
         role="img"
-        aria-label="Lead qualification funnel: Search, Social, and AI answers flow into AI qualification before qualified leads become sales calls."
+        aria-label="Lead qualification funnel: Search, Social and AI answers flow into AI qualification before qualified leads become sales calls."
       >
         <div className="funnel-stage">
           <i className="funnel-ghost g1" />
@@ -764,7 +764,7 @@ function AccountProgressAnimation() {
         ref={cardRef}
         className="abm-animation-card"
         role="img"
-        aria-label="LinkedIn, Search, and Display reach target companies. Each buying committee progresses from warming up to sales-ready as the named-account pipeline grows."
+        aria-label="LinkedIn, Search and Display reach target companies. Each buying committee progresses from warming up to sales-ready as the named-account pipeline grows."
       >
         <div className="abm-animation-stage">
           <div className="abm-animation-content">
@@ -906,11 +906,11 @@ export default function ServiceDetail({ service }: { service: Service }) {
           },
           {
             title: "You're struggling with unqualified leads",
-            text: "Stop wasting time on poor-fit prospects. Focus on targeted, researched, and qualified leads that match your ideal customer profile.",
+            text: "Stop wasting time on poor-fit prospects. Focus on targeted, researched and qualified leads that match your ideal customer profile.",
           },
           {
             title: "You're ready to expand into new markets",
-            text: "Reach new industries, locations, and decision-makers with scalable lead generation strategies that support your business growth.",
+            text: "Reach new industries, locations and decision-makers with scalable lead generation strategies that support your business growth.",
           },
         ],
       }
@@ -1194,8 +1194,8 @@ export default function ServiceDetail({ service }: { service: Service }) {
               <h2 id="website-strategy-heading" className="font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Why your website matters
               </h2>
-              <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
-                Your website is often the first conversation a customer has with your brand, and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.
+              <p className="mt-5 max-w-4xl text-[20px] leading-relaxed text-deep/75">
+                Your website is often the first conversation a customer has with your brand and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.
               </p>
             </div>
           </div>
@@ -1478,7 +1478,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </h2>
               <p className="mt-7 max-w-2xl font-sans text-base leading-[1.7] text-deep/75 sm:text-lg">
                 {isLeadGeneration
-                  ? "Anyone can fill a form. We build the engine that fills your calendar: capture across search, social and AI, qualify with AI the second a lead arrives, convert with pages built for the click, and hand sales only what they want to call."
+                  ? "Anyone can fill a form. We build the engine that fills your calendar: capture across search, social and AI, qualify with AI the second a lead arrives, convert with pages built for the click and hand sales only what they want to call."
                   : service.description}
               </p>
             </div>

@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { useSeo } from "@/lib/seo";
-import { Link } from "@/lib/router";
-import { CATEGORIES, CONTACT, FAQS, servicesIn } from "@/data/site";
+import { CATEGORIES, CONTACT, CONTACT_EMAIL_COMPOSE_URL, FAQS, servicesIn } from "@/data/site";
 import { PageHero } from "@/components/Sections";
 import { FaqList } from "@/components/Cards";
 import { Button, Eyebrow, SectionHeading } from "@/components/ui";
@@ -80,11 +79,17 @@ export default function Contact() {
               <img src={LOGO.emblem} alt="" className="absolute -bottom-8 -right-8 h-40 w-auto opacity-10" />
               <div className="relative">
                 <Eyebrow light>Reach us directly</Eyebrow>
-                <a href={`mailto:${CONTACT.email}`} className="group mt-8 flex items-center gap-4">
+                <a
+                  href={CONTACT_EMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Email ${CONTACT.email}`}
+                  className="group mt-8 flex cursor-pointer items-center gap-4"
+                >
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-volt text-ink"><Mail size={18} /></span>
                   <span>
                     <span className="block text-sm text-aqua/60">Email</span>
-                    <span className="font-display text-xl group-hover:text-volt sm:text-2xl">{CONTACT.email}</span>
+                    <span className="font-display text-xl transition-colors duration-300 group-hover:text-volt sm:text-2xl">{CONTACT.email}</span>
                   </span>
                 </a>
                 <a href={CONTACT.phoneHref} className="group mt-6 flex items-center gap-4">
@@ -121,7 +126,12 @@ export default function Contact() {
                 <p className="mt-4 max-w-md text-lg text-deep/70">
                   {CONTACT.formEndpoint
                     ? "Your message has been sent. Our team will get back to you shortly."
-                    : "Your email app should now be open with your message ready to send. If it didn't open, email us directly at " + CONTACT.email + "."}
+                    : (
+                      <>
+                        Your email app should now be open with your message ready to send. If it didn't open, email us directly at{" "}
+                        <a className="cursor-pointer underline transition-colors duration-300 hover:text-deep" href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">{CONTACT.email}</a>.
+                      </>
+                    )}
                 </p>
                 <div className="mt-8">
                   <Button variant="dark" onClick={() => setStatus("idle")}>Send another message</Button>
@@ -178,7 +188,7 @@ export default function Contact() {
                 {status === "error" && (
                   <p className="text-sm font-medium text-deep sm:col-span-2">
                     Something went wrong. Please email us at{" "}
-                    <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+                    <a className="cursor-pointer underline transition-colors duration-300 hover:text-deep/70" href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">{CONTACT.email}</a>.
                   </p>
                 )}
               </form>
@@ -191,15 +201,17 @@ export default function Contact() {
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:px-10">
           <div>
             <SectionHeading title="Frequently asked *questions.*" />
-            <Link
-              to="/contact"
+            <a
+              href={CONTACT_EMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group mt-8 inline-flex items-center gap-2 cursor-pointer font-medium text-deep"
-              aria-label="Open the ZERVV contact form"
+              aria-label="Compose an email to ZERVV in Gmail"
               data-fade
             >
               <span className="ulink">Still curious? Email us</span>
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
-            </Link>
+            </a>
           </div>
           <FaqList items={FAQS} />
         </div>

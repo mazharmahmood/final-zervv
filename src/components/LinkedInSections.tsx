@@ -16,7 +16,7 @@ export function LinkedInAudienceStats() {
           Your whole buying committee is on LinkedIn.
         </h2>
         <p className="mt-5 max-w-4xl text-base leading-relaxed text-deep/75 sm:text-lg">
-          No other platform lets you reach decision-makers by role, seniority, industry and company, and keep reaching them until they are ready to buy.
+          No other platform lets you reach decision-makers by role, seniority, industry and company and keep reaching them until they are ready to buy.
         </p>
         <div className="mt-14 grid gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-y-0">
           {LINKEDIN_AUDIENCE_STATS.map((stat, index) => (
