@@ -15,9 +15,15 @@ import {
 import { Button, Eyebrow } from "@/components/ui";
 import { Logo } from "@/components/Logo";
 import { useSeo } from "@/lib/seo";
-import { Link } from "@/lib/router";
+import { useNav } from "@/lib/router";
+import { scrollToId } from "@/lib/scroll";
 import { CONTACT, CONTACT_EMAIL_COMPOSE_URL, IMG, TEAM } from "@/data/site";
 import { cn } from "@/utils/cn";
+
+const OPEN_POSITION = {
+  title: "Lead Generation & Business Development Specialist",
+  categories: ["Marketing", "Sales & Business Development"],
+};
 
 export function BlogPage() {
   useSeo("ZERVV Blog", "Insights on digital marketing, web design, AI and business growth from ZERVV.");
@@ -35,13 +41,15 @@ export function BlogPage() {
 
 export function CareersPage() {
   useSeo("Careers at ZERVV", "Explore opportunities to build smarter strategies and meaningful careers with ZERVV.");
+  const { route } = useNav();
   const [applicationStatus, setApplicationStatus] = useState<"idle" | "sending" | "sent" | "error" | "draft">("idle");
   const [applicationError, setApplicationError] = useState("");
   const [resumeName, setResumeName] = useState("");
-  const [position, setPosition] = useState("");
+  const [position, setPosition] = useState(() => route.query.get("position") || "");
   const [positionFilter, setPositionFilter] = useState("All Positions");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [newsletterMessage, setNewsletterMessage] = useState("");
+  const hasOpenPosition = positionFilter === "All Positions" || OPEN_POSITION.categories.includes(positionFilter);
 
   const submitApplication = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -53,18 +61,20 @@ export function CareersPage() {
     const linkedin = String(data.get("linkedin") || "").trim();
     const resume = data.get("resume");
 
-    if (!firstName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !applyingFor || !linkedin) {
+    if (!firstName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !applyingFor) {
       setApplicationError("Please complete all required fields and enter a valid email address.");
       setApplicationStatus("error");
       return;
     }
-    try {
-      const profileUrl = new URL(/^https?:\/\//i.test(linkedin) ? linkedin : `https://${linkedin}`);
-      if (!["http:", "https:"].includes(profileUrl.protocol)) throw new Error("Invalid profile URL");
-    } catch {
-      setApplicationError("Please enter a valid LinkedIn profile URL.");
-      setApplicationStatus("error");
-      return;
+    if (linkedin) {
+      try {
+        const profileUrl = new URL(/^https?:\/\//i.test(linkedin) ? linkedin : `https://${linkedin}`);
+        if (!["http:", "https:"].includes(profileUrl.protocol)) throw new Error("Invalid profile URL");
+      } catch {
+        setApplicationError("Please enter a valid LinkedIn profile URL.");
+        setApplicationStatus("error");
+        return;
+      }
     }
     if (!(resume instanceof File) || resume.size === 0) {
       setApplicationError("Please select your CV or resume.");
@@ -87,7 +97,7 @@ export function CareersPage() {
       setApplicationError("");
       setApplicationStatus("draft");
       const subject = `ZERVV application: ${applyingFor} — ${firstName}`;
-      const body = `First name: ${firstName}\nDesired position: ${applyingFor}\nLinkedIn: ${linkedin}\nEmail: ${email}\n\nPlease attach the selected CV (${resume.name}) before sending.`;
+      const body = `First name: ${firstName}\nDesired position: ${applyingFor}\nLinkedIn: ${linkedin || "Not provided"}\nEmail: ${email}\n\nPlease attach the selected CV (${resume.name}) before sending.`;
       window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -296,7 +306,7 @@ export function CareersPage() {
               <form onSubmit={submitApplication} noValidate>
                 <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
                   <label className="block text-sm font-medium text-aqua/85">
-                    First Name
+                    First Name *
                     <input
                       name="firstName"
                       type="text"
@@ -320,12 +330,11 @@ export function CareersPage() {
                     />
                   </label>
                   <label className="block text-sm font-medium text-aqua/85">
-                    LinkedIn URL *
+                    LinkedIn URL (Optional)
                     <input
                       name="linkedin"
                       type="url"
                       autoComplete="url"
-                      required
                       placeholder="e.g. linkedin.com/in/yourname"
                       className="career-application-input mt-2 w-full rounded-md border border-white/[0.08] px-4 py-3 text-white outline-none transition-colors placeholder:text-white/40 focus:border-volt"
                     />
@@ -361,7 +370,7 @@ export function CareersPage() {
                   <button
                     type="submit"
                     disabled={applicationStatus === "sending"}
-                    className="career-application-submit w-full rounded-md bg-volt px-5 py-3.5 font-semibold text-ink transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-70"
+                    className="career-application-submit w-full rounded-md bg-volt px-5 py-3.5 font-semibold text-ink disabled:cursor-wait disabled:opacity-70"
                   >
                     {applicationStatus === "sending" ? "Sending…" : "Send Application"}
                   </button>
@@ -412,23 +421,57 @@ export function CareersPage() {
               ))}
             </nav>
 
-            <article className="career-open-roles-empty flex min-h-[310px] flex-col justify-between rounded-xl bg-white p-6 shadow-[0_12px_35px_-25px_rgba(9,34,40,0.28)] sm:p-8 lg:p-9" data-fade>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="career-role-meta">General application</span>
-                  <span className="career-role-meta">ZERVV</span>
+            {hasOpenPosition ? (
+              <article className="career-open-roles-empty rounded-xl bg-white p-6 shadow-[0_12px_35px_-25px_rgba(9,34,40,0.28)] sm:p-8 lg:p-9" data-fade>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="career-role-meta">100% On-site</span>
+                    <span className="career-role-meta">Full Time</span>
+                    <span className="career-role-meta">Multan</span>
+                  </div>
+                  <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight">
+                    {OPEN_POSITION.title}
+                  </h3>
+                  <p className="mt-3 max-w-3xl leading-relaxed text-deep/70">
+                    Join ZERVV and help build our pipeline through thoughtful lead generation and business development.
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-deep/65">
+                    1–2 years of experience · 7:00 PM–4:00 AM · Immediate joiners preferred.
+                  </p>
                 </div>
-                <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight">
-                  {positionFilter === "All Positions" ? "No open roles at the moment" : `No current ${positionFilter} openings`}
-                </h3>
-                <p className="mt-3 max-w-3xl leading-relaxed text-deep/70">
-                  We don&apos;t have a published vacancy right now, but we&apos;re always happy to hear from talented people. Send us a general application and tell us how you could contribute to ZERVV.
-                </p>
-              </div>
-              <div className="mt-8 flex justify-end">
-                <Button to="#apply" variant="volt">Submit Your CV</Button>
-              </div>
-            </article>
+                <div className="mt-8 flex justify-end">
+                  <Button to="/careers/lead-generation-business-development-specialist" variant="volt" className="career-see-positions">
+                    See positions
+                  </Button>
+                </div>
+              </article>
+            ) : (
+              <article className="career-open-roles-empty flex min-h-[310px] flex-col justify-between rounded-xl bg-white p-6 shadow-[0_12px_35px_-25px_rgba(9,34,40,0.28)] sm:p-8 lg:p-9" data-fade>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="career-role-meta">General application</span>
+                    <span className="career-role-meta">ZERVV</span>
+                  </div>
+                  <h3 className="mt-5 text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight">
+                    No current {positionFilter} openings
+                  </h3>
+                  <p className="mt-3 max-w-3xl leading-relaxed text-deep/70">
+                    We don&apos;t have a published vacancy in this category right now, but we&apos;re always happy to hear from talented people. Send us a general application and tell us how you could contribute to ZERVV.
+                  </p>
+                </div>
+                <div className="mt-8 flex justify-end">
+                  <Button
+                    variant="volt"
+                    onClick={() => {
+                      setPosition("General application");
+                      scrollToId("apply");
+                    }}
+                  >
+                    Submit Your CV
+                  </Button>
+                </div>
+              </article>
+            )}
           </div>
         </div>
       </section>

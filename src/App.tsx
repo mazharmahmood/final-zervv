@@ -25,6 +25,7 @@ import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
 import Skills from "@/pages/Skills";
 import { BlogPage, CareersPage } from "@/pages/CompanyPlaceholder";
+import CareerPositionPage from "@/pages/CareerPosition";
 
 function renderPage(route: Route): ReactNode {
   const [a, b, c] = route.segments;
@@ -36,7 +37,10 @@ function renderPage(route: Route): ReactNode {
     case "blog":
       return <BlogPage />;
     case "careers":
-      return <CareersPage />;
+      if (!b) return <CareersPage />;
+      return b === "lead-generation-business-development-specialist" && !c
+        ? <CareerPositionPage />
+        : <NotFound />;
     case "paid-media":
       return <PaidMedia />;
     case "services": {
@@ -212,7 +216,7 @@ export default function App() {
             {renderPage(route)}
           </PageShell>
         </main>
-        <ReviewRibbon />
+        {route.path !== "/careers/lead-generation-business-development-specialist" && <ReviewRibbon />}
         <Footer />
       </div>
     </NavContext.Provider>

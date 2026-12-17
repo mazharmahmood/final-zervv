@@ -1978,6 +1978,31 @@
 }
 .career-application-submit {
   min-height: 50px;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.career-application-submit:hover:not(:disabled) {
+  background-color: #fff;
+  color: #092228;
+}
+.career-see-positions {
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.btn.career-see-positions:hover::before {
+  display: none;
+}
+.btn.career-see-positions .btn-label span {
+  transition: none;
+}
+.btn.career-see-positions:hover .btn-label span,
+.btn.career-see-positions:focus-visible .btn-label span,
+.btn.career-see-positions:hover .btn-icon,
+.btn.career-see-positions:focus-visible .btn-icon {
+  transform: none;
+}
+.career-see-positions:hover,
+.career-see-positions:focus-visible {
+  background-color: #fff;
+  color: #092228;
 }
 .career-role-meta {
   display: inline-flex;

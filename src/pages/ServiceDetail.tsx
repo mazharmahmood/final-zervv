@@ -1331,7 +1331,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       )}
 
       {service.slug === "logo-design" && (
-        <section className="bg-mint py-16 sm:py-20" aria-labelledby="logo-design-showcase-heading">
+        <section className="bg-[#F3F4F5] py-16 sm:py-20" aria-labelledby="logo-design-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-10">
               <Eyebrow>Logo design portfolio</Eyebrow>
@@ -1341,18 +1341,18 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
               {LOGO_DESIGN_PROJECTS.map((project) => (
-                <figure key={project.client} className="group rounded-[24px] bg-white p-3">
-                  <div className="aspect-[4/3] overflow-hidden rounded-[16px] bg-deep">
+                <figure key={project.client} className="group rounded-[24px] border border-ink/10 bg-white p-3 shadow-sm transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
+                  <div className="aspect-[4/3] overflow-hidden rounded-[16px]" style={{ backgroundColor: project.canvasColor }}>
                     <img
                       src={project.image}
                       alt={`${project.client} logo design`}
                       loading="lazy"
+                      style={{ mixBlendMode: project.blendMode ?? "normal" }}
                       className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   </div>
-                  <figcaption className="px-2 pb-2 pt-4">
-                    <p className="eyebrow text-[0.55rem] text-deep/50">{project.industry}</p>
-                    <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
+                  <figcaption className="border-t border-ink/15 px-2 pb-2 pt-4">
+                    <h3 className="text-lg text-ink">{project.client}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>
                   </figcaption>
                 </figure>
