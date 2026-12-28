@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, BarChart3, Bell, Bookmark, ChartPie, Database, Diamond, Eye, Heart, Mail, MessageCircle, MoreHorizontal, Network, Play, Radar, Repeat2, Search, Send, ShoppingCart, Sparkles, Target, ThumbsUp, UsersRound, Workflow, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { Link } from "@/lib/router";
@@ -10,8 +10,11 @@ import { PaidMediaCreativeReel, type CreativeShowcaseItem, type CreativeStory } 
 import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA";
 import { PaidMediaTrustSection, PAID_MEDIA_AD_CLIENT_LOGOS } from "@/components/ClientLogoMarquee";
 import { LinkedInAudienceStats, LinkedInGrowthSection } from "@/components/LinkedInSections";
+import { CustomCodeHeroAnimation } from "@/components/CustomCodeHeroAnimation";
+import { WordPressHeroAnimation } from "@/components/WordPressHeroAnimation";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
 import { Logo } from "@/components/Logo";
+import theVirtualzLogo from "@/assets/client-logos/the-virtualz.webp";
 
 type Platform = NonNullable<ReturnType<typeof platformBySlug>>;
 
@@ -367,7 +370,7 @@ function MetaAdsHero({ platform }: { platform: Platform }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
-            <Button to="/contact" variant="ghost">Get in touch</Button>
+            <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
           </div>
         </div>
         <div className="relative z-10 w-full">
@@ -437,6 +440,16 @@ const LINKEDIN_AD_POSTS: LinkedInAdPostData[] = [
     media: { type: "image", src: "/linkedin-ads/growthedge-performance-marketing.webp" },
   },
   {
+    title: "The Virtualz mission",
+    clientName: "The Virtualz",
+    logoMonogram: "V",
+    followers: "9.4K",
+    reactions: 472,
+    intro: "Connecting businesses with dependable virtual professionals.",
+    alt: "The Virtualz mission slide about dependable virtual professionals",
+    media: { type: "image", src: "/linkedin-ads/the-virtualz-mission.png" },
+  },
+  {
     title: "PrimeRealty real estate marketing",
     clientName: "PrimeRealty",
     logoMonogram: "P",
@@ -455,6 +468,16 @@ const LINKEDIN_AD_POSTS: LinkedInAdPostData[] = [
     intro: "Turn more product browsers into buyers with focused campaigns.",
     alt: "ShopVerse ad creative about converting ecommerce browsers into buyers",
     media: { type: "image", src: "/linkedin-ads/shopverse-ecommerce.webp" },
+  },
+  {
+    title: "The Virtualz dedicated VA",
+    clientName: "The Virtualz",
+    logoMonogram: "V",
+    followers: "9.4K",
+    reactions: 518,
+    intro: "One dedicated virtual assistant matched to your business.",
+    alt: "The Virtualz about slide about a dedicated matched virtual assistant",
+    media: { type: "image", src: "/linkedin-ads/the-virtualz-about.png" },
   },
   {
     title: "Nova Engineering project marketing",
@@ -484,7 +507,21 @@ function LinkedInAdPost({ post, duplicate = false }: { post: typeof LINKEDIN_AD_
   return (
     <article className="linkedin-feed-slide flex flex-col bg-white text-ink" aria-hidden={duplicate || undefined}>
       <div className="flex shrink-0 items-center gap-2.5 px-3 pt-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-volt via-[#16d44e] to-[#0b7759] text-[0.58rem] font-bold text-white shadow-sm ring-1 ring-volt/60" aria-hidden="true">{post.logoMonogram}</span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-ink/10 bg-white shadow-sm" aria-label={`${post.clientName} company logo`} role="img">
+          {post.clientName === "GrowthEdge" ? (
+            <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+              <rect width="40" height="40" rx="8" fill="#092228" />
+              <path d="M20 8a12 12 0 1 0 10.4 18H20v-5h15.5A16 16 0 1 1 20 4v4Z" fill="#1fe607" />
+              <circle cx="20" cy="20" r="3.5" fill="#fff" />
+            </svg>
+          ) : post.clientName === "The Virtualz" ? (
+            <img src={theVirtualzLogo} alt="" className="h-full w-full object-contain p-1" aria-hidden="true" />
+          ) : (
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-volt to-[#08745a] text-[0.58rem] font-bold text-white">
+              {post.logoMonogram}
+            </span>
+          )}
+        </span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[0.69rem] font-semibold">{post.clientName}</span>
           <span className="block truncate text-[0.53rem] text-ink/55">{post.followers} followers · Sponsored</span>
@@ -608,7 +645,7 @@ function LinkedInAdsHero({ platform }: { platform: Platform }) {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-aqua/75 sm:text-xl">{pageCopy.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
-            <Button to="/contact" variant="ghost">Get in touch</Button>
+            <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
           </div>
         </div>
         <div className="relative z-10 w-full">
@@ -802,6 +839,223 @@ function ChatGPTPromptSection() {
         <p className={`chatgpt-prompt-result ${showResult ? "chatgpt-prompt-result-on" : ""}`}>
           Keyword: <strong>0 signals</strong> <span aria-hidden="true">|</span> Prompt: <strong>4 signals</strong> — far more intent to answer.
         </p>
+      </div>
+    </section>
+  );
+}
+
+function GoogleAdsHero({ platform }: { platform: Platform }) {
+  const pageCopy = PLATFORM_PAGE_COPY[platform.slug];
+  const windowRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [skeleton, setSkeleton] = useState(false);
+  const [visibleItems, setVisibleItems] = useState(0);
+  const [headlineHit, setHeadlineHit] = useState(false);
+  const [cursor, setCursor] = useState({ x: 700, y: 650, visible: false });
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setQuery(pageCopy.previewQuery);
+      setVisibleItems(7);
+      return;
+    }
+
+    let cancelled = false;
+    let loopTimer = 0;
+    const timers = new Set<number>();
+    const wait = (ms: number) => new Promise<void>((resolve) => {
+      const timer = window.setTimeout(() => {
+        timers.delete(timer);
+        resolve();
+      }, ms);
+      timers.add(timer);
+    });
+
+    const play = async () => {
+      while (!cancelled) {
+        setQuery("");
+        setLoading(false);
+        setSkeleton(false);
+        setVisibleItems(0);
+        setHeadlineHit(false);
+        setCursor({ x: 700, y: 650, visible: false });
+
+        await wait(300);
+        for (let index = 1; index <= pageCopy.previewQuery.length; index++) {
+          if (cancelled) return;
+          setQuery(pageCopy.previewQuery.slice(0, index));
+          await wait(65);
+        }
+        await wait(350);
+        if (cancelled) return;
+        setLoading(true);
+        setSkeleton(true);
+        await wait(1100);
+        setSkeleton(false);
+        setLoading(false);
+
+        for (let index = 1; index <= 7; index++) {
+          if (cancelled) return;
+          setVisibleItems(index);
+          await wait(220);
+        }
+
+        await wait(700);
+        const win = windowRef.current?.getBoundingClientRect();
+        const title = titleRef.current?.getBoundingClientRect();
+        if (win && title) {
+          setCursor({
+            x: title.left - win.left + title.width * 0.55,
+            y: title.top - win.top + title.height * 0.6,
+            visible: true,
+          });
+        }
+        await wait(1100);
+        if (cancelled) return;
+        setHeadlineHit(true);
+        await wait(2800);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        loopTimer = window.setTimeout(play, 0);
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    if (windowRef.current) observer.observe(windowRef.current);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(loopTimer);
+      timers.forEach((timer) => window.clearTimeout(timer));
+      observer.disconnect();
+    };
+  }, [pageCopy.previewQuery]);
+
+  const google = (
+    <span className="google-hero-logo" aria-label="Google">
+      <span className="text-[#4285f4]">G</span>
+      <span className="text-[#ea4335]">o</span>
+      <span className="text-[#fbbc05]">o</span>
+      <span className="text-[#4285f4]">g</span>
+      <span className="text-[#34a853]">l</span>
+      <span className="text-[#ea4335]">e</span>
+    </span>
+  );
+
+  return (
+    <section className="google-ads-hero grain">
+      <style>{`
+        .google-ads-hero {
+          min-height: min(780px, calc(100svh - 76px));
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          gap: clamp(32px, 5vw, 72px);
+          align-items: center;
+          overflow: hidden;
+          background:
+            linear-gradient(rgba(223,242,245,.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(223,242,245,.035) 1px, transparent 1px),
+            #092228;
+          background-size: 110px 110px;
+          color: #fff;
+          padding: 120px max(24px, calc((100% - 1440px)/2)) 80px;
+        }
+        .google-hero-copy { position:relative; z-index:2; max-width:720px; }
+        .google-hero-copy nav { margin-bottom:40px; color:rgba(223,242,245,.65); font-size:14px; }
+        .google-hero-copy h1 { margin:0; max-width:800px; font-family:var(--font-display); font-size:clamp(2.8rem,5vw,5.5rem); font-weight:400; line-height:1.05; letter-spacing:-.04em; }
+        .google-hero-copy h1 span { display:block; color:var(--color-volt); }
+        .google-hero-copy p { max-width:620px; margin:28px 0 0; font-family:var(--font-sans); font-size:clamp(1.05rem,1.4vw,1.35rem); line-height:1.65; color:rgba(223,242,245,.72); }
+        .google-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+        .google-hero-window {
+          position:relative; justify-self:end; width:100%; max-width:760px; overflow:hidden;
+          border-radius:30px; background:#fff; color:#092228;
+          box-shadow:0 30px 80px rgba(0,0,0,.35);
+        }
+        .google-hero-bar { display:flex; align-items:center; gap:8px; height:52px; padding:0 22px; background:#e6f5f8; }
+        .google-hero-bar i { width:10px; height:10px; border-radius:50%; background:#bccdd1; }
+        .google-hero-url { min-width:55%; margin-left:8px; padding:7px 16px; border-radius:999px; background:#fff; color:#092228; font-size:13px; }
+        .google-hero-loading { height:3px; width:100%; background:var(--color-volt); transform:scaleX(0); transform-origin:left; transition:transform .8s ease-out; }
+        .google-hero-loading.is-loading { transform:scaleX(1); }
+        .google-hero-body { min-height:520px; padding:30px 36px 36px; }
+        .google-hero-search { display:flex; align-items:center; gap:18px; }
+        .google-hero-logo { display:inline-flex; min-width:150px; font-family:var(--font-display); font-size:28px; font-weight:500; letter-spacing:-.04em; }
+        .google-hero-field { flex:1; display:flex; align-items:center; min-height:54px; gap:10px; padding:12px 18px; border-radius:999px; box-shadow:0 2px 12px rgba(9,34,40,.16); white-space:nowrap; overflow:hidden; }
+        .google-hero-field em { margin-left:auto; border-left:1px solid #dfe6e7; padding-left:12px; font-size:13px; font-style:normal; color:#092228; }
+        .google-hero-results { position:relative; margin-top:24px; }
+        .google-hero-skeleton { position:absolute; inset:0; z-index:2; opacity:0; pointer-events:none; transition:opacity .25s; }
+        .google-hero-skeleton.is-visible { opacity:1; }
+        .google-hero-skeleton i { display:block; height:12px; margin-bottom:14px; border-radius:8px; background:linear-gradient(90deg,#eef2f3 25%,#dde6e8 50%,#eef2f3 75%) 0 0/200% 100%; animation:google-skeleton 1.1s linear infinite; }
+        .google-hero-skeleton i:nth-child(2), .google-hero-skeleton i:nth-child(5) { width:70%; }
+        @keyframes google-skeleton { to { background-position:-200% 0; } }
+        .google-hero-result { opacity:0; transform:translateY(18px); transition:opacity .45s, transform .55s cubic-bezier(.2,.9,.25,1.1); }
+        .google-hero-result.is-visible { opacity:1; transform:none; }
+        .google-hero-meta { font-size:12px; color:#557078; }
+        .google-hero-site { margin-top:6px; font-size:14px; color:#092228; }
+        .google-hero-result-title { max-width:600px; margin:8px 0 8px; font-family:var(--font-display); font-size:clamp(22px,2.2vw,30px); line-height:1.25; color:#092228; }
+        .google-hero-result-title.is-hit { color:#1a0dab; text-decoration:underline; }
+        .google-hero-desc { max-width:640px; margin:0 0 14px; font-size:15px; line-height:1.55; color:#557078; }
+        .google-hero-link { display:flex; justify-content:space-between; max-width:640px; padding:11px 0; border-top:1px solid #e5e9ea; font-size:14px; }
+        .google-hero-badge { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:9px 14px; border-radius:999px; background:#e9f9e8; font-size:13px; }
+        .google-hero-badge::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--color-volt); }
+        .google-hero-cursor { position:absolute; z-index:5; width:22px; opacity:0; transition:transform 1s cubic-bezier(.4,0,.2,1), opacity .3s; pointer-events:none; }
+        @media (max-width:1000px) { .google-ads-hero { grid-template-columns:1fr; } .google-hero-window { justify-self:center; } }
+        @media (max-width:560px) { .google-ads-hero { padding:110px 20px 60px; } .google-hero-body { min-height:470px; padding:24px 18px; } .google-hero-logo { min-width:120px; } .google-hero-field em { display:none; } }
+        @media (prefers-reduced-motion:reduce) { .google-ads-hero * { animation:none!important; transition:none!important; } }
+      `}</style>
+
+      <div className="google-hero-copy">
+        <nav aria-label="Breadcrumb">
+          <Link to="/">Home</Link> / <Link to={`/services/${categoryPageSlug(platform.category.key)}`}>{platform.category.short}</Link> / <b className="text-volt">Google Ads</b>
+        </nav>
+        <h1>Hire a Google Ads <span>Powerhouse.</span></h1>
+        <p>{pageCopy.description}</p>
+        <div className="google-hero-actions">
+          <Button to="/contact" variant="volt">Free Strategy Call</Button>
+          <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore Paid Media</Button>
+        </div>
+      </div>
+
+      <div ref={windowRef} className="google-hero-window" role="img" aria-label="Animated Google search ad preview for ZERVV performance marketing">
+        <div className="google-hero-bar">
+          <i /><i /><i />
+          <div className="google-hero-url">search: {query}</div>
+        </div>
+        <div className={`google-hero-loading ${loading ? "is-loading" : ""}`} />
+        <div className="google-hero-body">
+          <div className="google-hero-search">
+            {google}
+            <div className="google-hero-field"><Search size={16} /> <span>{query}</span><em>Google Ads</em></div>
+          </div>
+          <div className="google-hero-results">
+            <div className={`google-hero-skeleton ${skeleton ? "is-visible" : ""}`} aria-hidden="true">
+              {Array.from({ length: 7 }, (_, index) => <i key={index} />)}
+            </div>
+            <div className={`google-hero-result google-hero-meta ${visibleItems >= 1 ? "is-visible" : ""}`}>Sponsored • ZERVV</div>
+            <div className={`google-hero-result google-hero-site ${visibleItems >= 2 ? "is-visible" : ""}`}>zervv.com › Paid Media</div>
+            <h2 ref={titleRef} className={`google-hero-result google-hero-result-title ${visibleItems >= 3 ? "is-visible" : ""} ${headlineHit ? "is-hit" : ""}`}>
+              {pageCopy.previewTitle}
+            </h2>
+            <p className={`google-hero-result google-hero-desc ${visibleItems >= 4 ? "is-visible" : ""}`}>{pageCopy.previewText}</p>
+            {pageCopy.previewHighlights.map((highlight, index) => (
+              <div key={highlight} className={`google-hero-result google-hero-link ${visibleItems >= 5 + index ? "is-visible" : ""}`}>
+                {highlight}<ArrowUpRight size={15} />
+              </div>
+            ))}
+            <div className={`google-hero-result google-hero-badge ${visibleItems >= 7 ? "is-visible" : ""}`}>Built around your business goals</div>
+          </div>
+        </div>
+        <svg
+          className="google-hero-cursor"
+          viewBox="0 0 20 24"
+          aria-hidden="true"
+          style={{ opacity: cursor.visible ? 1 : 0, transform: `translate(${cursor.x}px, ${cursor.y}px)` }}
+        >
+          <path d="M2 1v18l5-4 3 8 4-2-3-7h7z" fill="#111" stroke="#fff" strokeWidth="1.5" />
+        </svg>
       </div>
     </section>
   );
@@ -2297,7 +2551,9 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
 
   return (
     <>
-      {platform.slug === "meta-ads" ? (
+      {platform.slug === "google-ads" ? (
+        <GoogleAdsHero platform={platform} />
+      ) : platform.slug === "meta-ads" ? (
         <MetaAdsHero platform={platform} />
       ) : platform.slug === "chatgpt-ads" ? (
         <ChatGPTAdsHero platform={platform} />
@@ -2317,16 +2573,18 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <section className="grain relative isolate overflow-hidden bg-ink text-white">
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
-          <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20">
-            <div className="relative z-10 max-w-4xl">
+          <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20 ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "min-h-[calc(100svh-76px)] gap-8 lg:grid-cols-[1.05fr_0.95fr]" : "min-h-[min(740px,calc(100svh-76px))]"}`}>
+            <div className={`relative z-10 ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "max-w-3xl" : "max-w-4xl"}`}>
               <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
                 <Link to="/" className="ulink hover:text-white">Home</Link>
                 <span className="text-white/30">/</span>
-                <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">{platform.category.short}</Link>
+                <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">
+                  {platform.slug === "custom-code" || platform.slug === "wordpress" ? "Web" : platform.category.short}
+                </Link>
                 <span className="text-white/30">/</span>
                 <span className="text-volt">{platform.name}</span>
               </nav>
-              <h1 className="mt-6 max-w-4xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
+              <h1 className={`mt-6 text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em] ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "max-w-[620px]" : "max-w-4xl"}`}>
                 {webToolContent.tagline}
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
@@ -2335,6 +2593,42 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button to="/contact" variant="volt">Free Strategy Call</Button>
                 <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore Web services</Button>
+              </div>
+            </div>
+            {platform.slug === "custom-code" && (
+              <div className="relative z-10 flex min-h-[350px] items-center justify-center sm:min-h-[420px] lg:min-h-[min(58svh,560px)]" data-img-reveal="up">
+                <CustomCodeHeroAnimation />
+              </div>
+            )}
+            {platform.slug === "wordpress" && (
+              <div className="relative z-10 flex min-h-[350px] items-center justify-center sm:min-h-[420px] lg:min-h-[min(58svh,560px)]" data-img-reveal="up">
+                <WordPressHeroAnimation />
+              </div>
+            )}
+          </div>
+        </section>
+      ) : designToolContent ? (
+        <section className="grain relative isolate overflow-hidden bg-ink text-white">
+          <div className="grid-lines absolute inset-0" aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
+          <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20">
+            <div className="relative z-10 max-w-4xl">
+              <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
+                <Link to="/" className="ulink hover:text-white">Home</Link>
+                <span className="text-white/30">/</span>
+                <Link to={`/services/${categoryPageSlug(platform.category.key)}`} className="ulink hover:text-white">
+                  Services
+                </Link>
+              </nav>
+              <h1 className="mt-6 text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em] max-w-4xl">
+                {designToolContent.tagline}
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-aqua/75 sm:text-xl">
+                {platform.category.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button to="/contact" variant="volt">Free Strategy Call</Button>
+                <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore Graphic Design services</Button>
               </div>
             </div>
           </div>
@@ -2439,7 +2733,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         </section>
       ) : (
         <PageHero
-          eyebrow={`${platform.category.name} platform`}
+          eyebrow={platform.category.key === "graphic" ? undefined : `${platform.category.name} platform`}
           title={platform.name}
           text={platform.category.description}
           crumbs={[
@@ -2452,24 +2746,25 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
 
       {webToolContent && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
-          <div className="mx-auto w-full max-w-[1080px] px-5 text-left sm:px-8">
-            <h2 className="max-w-4xl font-display text-3xl leading-tight text-ink sm:text-4xl">
-              {webToolContent.whyHeading}
-            </h2>
-            <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
-              {webToolContent.why}
-            </p>
+          <div className="mx-auto w-full max-w-[1440px] px-5 text-left sm:px-8 lg:px-10">
+            <div className="max-w-[820px]">
+              <h2 className="max-w-4xl font-display text-3xl leading-tight text-ink sm:text-4xl">
+                {webToolContent.whyHeading}
+              </h2>
+              <p className="mt-5 max-w-4xl text-lg leading-relaxed text-deep/75">
+                {webToolContent.why}
+              </p>
 
-            <div className="mt-10 text-left">
-              <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">What we deliver</h3>
-              <ul className="mt-5 space-y-4">
-                {webToolContent.deliverables.map((item) => (
-                  <li key={item.title} className="flex items-start gap-3 leading-relaxed text-deep/80">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
-                    <span><strong className="font-semibold text-ink">{item.title}:</strong> {item.description}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-10 text-left">
+                <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">What we deliver</h3>
+                <ul className="mt-5 space-y-4">
+                  {webToolContent.deliverables.map((item) => (
+                    <li key={item.title} className="leading-relaxed text-deep/80">
+                      <strong className="text-[20px] font-semibold text-ink">{item.title}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -2482,7 +2777,6 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
       {designToolContent && (
         <section className="bg-white py-20 sm:py-28 lg:py-32">
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
-            <p className="eyebrow text-deep/55">{platform.name}</p>
             <h2 className="mt-5 max-w-3xl font-display text-3xl leading-tight text-ink sm:text-4xl">
               {designToolContent.tagline}
             </h2>
@@ -2558,7 +2852,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button to="/contact" variant="dark">Free Strategy Call</Button>
-                <Button to="/contact" variant="outline-dark">Get in touch</Button>
+                <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
               </div>
             </div>
             <PlatformNetworkGraphic />
@@ -2587,7 +2881,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/contact" variant="dark">Free Strategy Call</Button>
-              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
             </div>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
               {GOOGLE_ADS_AI_DRIVERS.map(({ icon: Icon, title, description }) => (

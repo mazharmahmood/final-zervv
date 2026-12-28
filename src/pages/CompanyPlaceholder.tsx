@@ -1,58 +1,195 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   BadgeDollarSign,
   ArrowUpRight,
+  ArrowRight,
+  Bot,
   BriefcaseBusiness,
+  CalendarDays,
   CheckCircle2,
   Coins,
+  Globe2,
   Lightbulb,
+  Mail,
+  Megaphone,
   MonitorUp,
+  Palette,
+  PenTool,
+  Search,
   ShieldCheck,
+  ShoppingCart,
+  Share2,
   Sparkles,
   Target,
   Upload,
+  Users,
+  type LucideIcon,
 } from "lucide-react";
-import { Button, Eyebrow } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { Logo } from "@/components/Logo";
 import { useSeo } from "@/lib/seo";
-import { useNav } from "@/lib/router";
+import { Link, useNav } from "@/lib/router";
 import { scrollToId } from "@/lib/scroll";
-import { CONTACT, CONTACT_EMAIL_COMPOSE_URL, IMG, TEAM } from "@/data/site";
+import { CONTACT_EMAIL_COMPOSE_URL, IMG, TEAM } from "@/data/site";
+import { readFileAsDataUrl, submitForm } from "@/lib/formSubmission";
 import { cn } from "@/utils/cn";
+import blogTeamMeeting from "@/assets/careers/team-meeting.webp";
+import blogTeamStanding from "@/assets/careers/team-standing.webp";
+import blogOfficeTeam from "@/assets/careers/office-team.webp";
+import blogWorking from "@/assets/careers/working.webp";
+import blogQuote from "@/assets/careers/quote.webp";
+import blogGraphics from "@/assets/graphic-design/02-greenhouse-creative-social-grid.webp";
+import blogBranding from "@/assets/Projects/suaad-fitbiz-brand-identity.jpg";
+import blogAnalytics from "@/assets/careers/zervv-hiring-lead-generation.png";
+import blogSocial from "@/assets/graphic-design/08-sr-rentals-social-media.webp";
+import blogWeb from "@/assets/wordpress.jpg";
 
 const OPEN_POSITION = {
   title: "Lead Generation & Business Development Specialist",
   categories: ["Marketing", "Sales & Business Development"],
 };
 
+export type BlogPost = {
+  slug: string;
+  category: string;
+  date: string;
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+  accent: string;
+  featuredImage: string;
+};
+
+export const BLOG_POSTS: BlogPost[] = [
+  { slug: "proven-lead-generation-strategies-2027", category: "Lead Generation", date: "Jan 15, 2027", title: "Proven Lead Generation Strategies for 2027", description: "Attract high-quality customers and grow your sales.", Icon: Target, accent: "text-[#35a6ff]", featuredImage: blogTeamMeeting },
+  { slug: "social-media-marketing-that-builds-demand", category: "Social Media Marketing", date: "Jan 16, 2027", title: "Social Media Marketing That Builds Demand", description: "Build brand awareness and turn followers into customers.", Icon: Share2, accent: "text-[#ff4ea3]", featuredImage: blogSocial },
+  { slug: "email-sms-marketing-automation", category: "Email & SMS Marketing", date: "Jan 17, 2027", title: "Email & SMS Marketing Automation", description: "Boost customer retention with smart automation.", Icon: Mail, accent: "text-[#65a3ff]", featuredImage: blogWorking },
+  { slug: "high-converting-websites-funnels", category: "Web Development", date: "Jan 18, 2027", title: "High-Converting Websites & Funnels", description: "Turn visitors into loyal customers.", Icon: Globe2, accent: "text-[#67a7ff]", featuredImage: blogWeb },
+  { slug: "ecommerce-marketing-strategies", category: "E-commerce Marketing", date: "Jan 19, 2027", title: "E-commerce Marketing Strategies", description: "Increase online sales and strengthen loyalty.", Icon: ShoppingCart, accent: "text-[#f4aa3c]", featuredImage: blogOfficeTeam },
+  { slug: "graphic-design-trends-2027", category: "Graphic Design", date: "Jan 20, 2027", title: "Graphic Design Trends for 2027", description: "Build a strong brand identity with impactful design.", Icon: Palette, accent: "text-[#ff9e62]", featuredImage: blogGraphics },
+  { slug: "paid-advertising-strategies", category: "Paid Advertising", date: "Jan 21, 2027", title: "Paid Advertising Strategies", description: "Get more leads with smart ad campaigns.", Icon: Megaphone, accent: "text-[#69a4ff]", featuredImage: blogAnalytics },
+  { slug: "seo-strategies-to-boost-rankings", category: "SEO", date: "Jan 22, 2027", title: "SEO Strategies to Boost Rankings", description: "Drive organic traffic and build authority.", Icon: Search, accent: "text-[#66aaff]", featuredImage: blogTeamStanding },
+  { slug: "content-marketing-strategies", category: "Content Marketing", date: "Jan 23, 2027", title: "Content Marketing Strategies", description: "Build trust and long-term customer relationships.", Icon: PenTool, accent: "text-[#f8b34b]", featuredImage: blogBranding },
+  { slug: "how-ai-marketing-can-grow-your-business", category: "AI Marketing", date: "Jan 24, 2027", title: "How AI Marketing Can Grow Your Business", description: "Work smarter with AI-powered marketing tools.", Icon: Bot, accent: "text-[#66aaff]", featuredImage: blogQuote },
+];
+
 export function BlogPage() {
   useSeo("ZERVV Blog", "Insights on digital marketing, web design, AI and business growth from ZERVV.");
   return (
-    <section className="grain flex min-h-[100svh] items-center overflow-hidden bg-deep text-white">
-      <div className="grid-lines absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto w-full max-w-[1440px] px-5 py-32 sm:px-8 lg:px-10">
-        <h1 className="mt-6 max-w-3xl text-[clamp(3rem,7vw,6.5rem)] leading-[0.98]">The ZERVV Blog</h1>
-        <p className="mt-6 max-w-xl text-lg text-aqua/75">Our latest marketing, AI and growth insights are coming soon.</p>
-        <Button to="/contact" variant="volt" className="mt-8">Talk to ZERVV</Button>
-      </div>
-    </section>
+    <div className="bg-[#091820] text-white">
+      <section className="grain relative isolate min-h-[410px] overflow-hidden border-b border-white/5">
+        <div className="grid-lines absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-[#092228]" />
+        <div className="pointer-events-none absolute -right-[12%] top-[-55%] h-[520px] w-[520px] rounded-full bg-volt/[0.10] blur-[150px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-[10%] bottom-[-70%] h-[480px] w-[480px] rounded-full bg-deep/60 blur-[150px]" aria-hidden="true" />
+
+        <div className="relative mx-auto flex min-h-[410px] max-w-[1440px] items-center justify-center px-5 text-center sm:px-8 lg:px-10">
+          <div className="relative z-20 py-20 lg:py-10">
+            <h1 className="select-none font-normal leading-none tracking-[-0.04em] text-[clamp(3rem,5vw,5.2rem)]">
+              ZERVV <span className="select-none text-volt">Blog</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-[520px] text-lg leading-snug text-aqua/85 sm:text-xl">
+              Discover 10 proven marketing strategies to grow your business in 2027.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-10">
+        <section className="grid grid-cols-1 gap-5 py-8 md:grid-cols-2 lg:grid-cols-3" aria-label="Latest blog articles">
+          {BLOG_POSTS.map(({ slug, category, date, title, description, Icon, accent }) => (
+            <article key={title} className="group overflow-hidden rounded-[16px] border border-aqua/15 bg-[#0d2a36] transition-all duration-300 hover:-translate-y-1 hover:border-volt/50">
+              <div className="relative grid h-[210px] place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(75,151,211,0.35),transparent_23%),linear-gradient(135deg,#b4c3c9_0%,#dce4e6_55%,#8eaec0_100%)]">
+                <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,0.16)_20%,rgba(255,255,255,0.16)_22%,transparent_22%)]" />
+                <div className="relative grid h-[112px] w-[112px] place-items-center rounded-full border border-ink/10 bg-white/35 shadow-[0_24px_40px_rgba(9,24,32,0.18)]">
+                  <Icon size={62} strokeWidth={1.45} className={accent} />
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-aqua/20 px-3 py-1.5 text-[11px] font-medium text-aqua/90">{category}</span>
+                  <span className="flex items-center gap-1.5 rounded-full border border-aqua/20 px-3 py-1.5 text-[11px] text-aqua/70">
+                    <CalendarDays size={12} /> {date}
+                  </span>
+                </div>
+
+                <h2 className="mt-5 text-[21px] font-semibold leading-[1.25] text-white">{title}</h2>
+                <p className="mt-4 min-h-[72px] text-sm leading-[1.65] text-aqua/75">{description}</p>
+                <div className="mt-5 flex items-center gap-3">
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-volt text-xs font-bold text-ink">Z</div>
+                  <div>
+                    <p className="text-sm font-semibold text-white">ZERVV Team</p>
+                    <p className="text-xs text-aqua/50">Marketing insight</p>
+                  </div>
+                </div>
+                <Link to={`/blog/${slug}`} className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-volt">
+                  Read More <ArrowRight size={12} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
+
+      </main>
+
+      <section className="bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8" aria-labelledby="blog-consultation-title">
+        <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[22px] bg-ink px-5 py-16 text-center text-white sm:rounded-[28px] sm:px-8 sm:py-20 lg:min-h-[420px] lg:py-24">
+          <div className="absolute inset-0" aria-hidden="true">
+            <div className="absolute -left-[8%] -top-[34%] h-[150%] w-[16%] -rotate-[18deg] bg-deep/90" />
+            <div className="absolute left-[8%] -top-[40%] h-[145%] w-[12%] rotate-[12deg] bg-volt/20" />
+            <div className="absolute right-[3%] -top-[38%] h-[150%] w-[15%] -rotate-[14deg] bg-deep/85" />
+            <div className="absolute -bottom-[48%] right-[16%] h-[130%] w-[11%] rotate-[18deg] bg-volt/15" />
+            <div className="absolute -bottom-[44%] left-[17%] h-[120%] w-[9%] -rotate-[16deg] bg-deep/80" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(223,242,245,0.12),transparent_58%)]" />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-4xl">
+            <div className="mb-7 flex justify-center -space-x-2" aria-hidden="true">
+              {TEAM.slice(0, 3).map((member) => (
+                <img
+                  key={member.name}
+                  src={member.photo}
+                  alt=""
+                  className="h-11 w-11 rounded-full border-2 border-ink object-cover object-top sm:h-14 sm:w-14"
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <h2 id="blog-consultation-title" className="text-[clamp(2rem,4vw,3.5rem)] font-normal leading-[1.12] tracking-[-0.03em]">
+              Get your free initial consultation
+            </h2>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-white/75 sm:text-lg">
+              During the initial consultation, we challenge your approach to determine whether ZERVV can be a valuable partner for your growth.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button to="/contact" variant="light">Free Strategy Call</Button>
+              <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
 export function CareersPage() {
   useSeo("Careers at ZERVV", "Explore opportunities to build smarter strategies and meaningful careers with ZERVV.");
   const { route } = useNav();
-  const [applicationStatus, setApplicationStatus] = useState<"idle" | "sending" | "sent" | "error" | "draft">("idle");
+  const [applicationStatus, setApplicationStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [applicationError, setApplicationError] = useState("");
   const [resumeName, setResumeName] = useState("");
   const [position, setPosition] = useState(() => route.query.get("position") || "");
   const [positionFilter, setPositionFilter] = useState("All Positions");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [newsletterMessage, setNewsletterMessage] = useState("");
+  const applicationSubmitting = useRef(false);
+  const newsletterSubmitting = useRef(false);
   const hasOpenPosition = positionFilter === "All Positions" || OPEN_POSITION.categories.includes(positionFilter);
 
   const submitApplication = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (applicationSubmitting.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const firstName = String(data.get("firstName") || "").trim();
@@ -93,61 +230,57 @@ export function CareersPage() {
       return;
     }
 
-    if (!CONTACT.formEndpoint) {
-      setApplicationError("");
-      setApplicationStatus("draft");
-      const subject = `ZERVV application: ${applyingFor} — ${firstName}`;
-      const body = `First name: ${firstName}\nDesired position: ${applyingFor}\nLinkedIn: ${linkedin || "Not provided"}\nEmail: ${email}\n\nPlease attach the selected CV (${resume.name}) before sending.`;
-      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
+    applicationSubmitting.current = true;
     setApplicationStatus("sending");
     setApplicationError("");
     try {
-      const response = await fetch(CONTACT.formEndpoint, { method: "POST", body: data });
-      if (!response.ok) throw new Error("Submission failed");
+      const fileData = await readFileAsDataUrl(resume);
+      await submitForm({
+        formType: "application",
+        firstName,
+        position: applyingFor,
+        linkedin,
+        email,
+        fileName: resume.name,
+        fileData,
+      });
       setApplicationStatus("sent");
       form.reset();
       setResumeName("");
       setPosition("");
-    } catch {
+    } catch (error) {
       setApplicationStatus("error");
-      setApplicationError("We couldn't send your application. Please try again or email our team directly.");
+      const details = error instanceof Error ? ` ${error.message}` : "";
+      setApplicationError(`We couldn't send your application.${details} Please try again or email our team directly.`);
+    } finally {
+      applicationSubmitting.current = false;
     }
   };
 
   const submitNewsletter = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (newsletterSubmitting.current) return;
     const form = event.currentTarget;
-    const data = new FormData(form);
-    const email = String(data.get("newsletterEmail") || "").trim();
+    const email = String(new FormData(form).get("newsletterEmail") || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setNewsletterStatus("error");
       setNewsletterMessage("Please enter a valid email address.");
       return;
     }
+    newsletterSubmitting.current = true;
     setNewsletterStatus("sending");
     setNewsletterMessage("");
     try {
-      if (!CONTACT.formEndpoint) {
-        window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("ZERVV newsletter subscription")}&body=${encodeURIComponent(`Please add ${email} to ZERVV updates.`)}`;
-        setNewsletterStatus("idle");
-        setNewsletterMessage("Your email app has been opened to confirm your subscription.");
-        return;
-      }
-      const response = await fetch(CONTACT.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "newsletter", email }),
-      });
-      if (!response.ok) throw new Error("Subscription failed");
+      await submitForm({ formType: "newsletter", email });
       setNewsletterStatus("sent");
       setNewsletterMessage("You’re subscribed to ZERVV updates.");
       form.reset();
-    } catch {
+    } catch (error) {
       setNewsletterStatus("error");
-      setNewsletterMessage("We couldn't subscribe you right now. Please try again.");
+      const details = error instanceof Error ? ` ${error.message}` : "";
+      setNewsletterMessage(`We couldn't subscribe you right now.${details} Please try again.`);
+    } finally {
+      newsletterSubmitting.current = false;
     }
   };
   return (
@@ -381,11 +514,6 @@ export function CareersPage() {
                     <a href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer" className="cursor-pointer underline text-volt">Email ZERVV</a>
                   </p>
                 )}
-                {applicationStatus === "draft" && (
-                  <p className="mt-5 text-sm text-aqua/75">
-                    Your email draft is open. Please attach the selected CV and send it to complete your application.
-                  </p>
-                )}
               </form>
             )}
           </div>
@@ -481,7 +609,6 @@ export function CareersPage() {
           <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-deep px-6 py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div className="absolute -right-24 -top-28 h-64 w-64 rounded-full bg-volt/10 blur-[70px]" aria-hidden="true" />
             <div className="relative max-w-xl">
-              <Eyebrow light>ZERVV updates</Eyebrow>
               <h2 className="mt-4 text-[clamp(2rem,4vw,3.75rem)] leading-[1.05]">Stay Connected with ZERVV</h2>
               <p className="mt-4 text-aqua/65">Get updates about our team, opportunities, company news and the latest developments at ZERVV.</p>
             </div>

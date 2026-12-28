@@ -1,13 +1,11 @@
 import { useSeo } from "@/lib/seo";
-import { FAQS, IMG, STATS } from "@/data/site";
+import { FAQS, IMG } from "@/data/site";
 import { CTASection, PageHero } from "@/components/Sections";
-import { BrandImage, Button, RollingNumber, SectionHeading, SplitText } from "@/components/ui";
+import { BrandImage, Button, SectionHeading, SplitText } from "@/components/ui";
 import { FaqList } from "@/components/Cards";
-import { TeamSection } from "@/components/Team";
-import { LOGO } from "@/components/Logo";
+import { AboutInquiryForm } from "@/components/AboutInquiryForm";
 import { Process } from "./Home";
 import { Compass, Eye, Handshake, Sparkles } from "lucide-react";
-import { cn } from "@/utils/cn";
 
 const VALUES = [
   { icon: Sparkles, title: "Proactive", text: "Tech-savvy self-starters who anticipate needs instead of waiting for instructions." },
@@ -60,22 +58,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="relative overflow-hidden bg-deep py-20 text-white">
-        <div className="grid-lines absolute inset-0" />
-        <img src={LOGO.emblem} alt="" className="absolute -left-10 top-1/2 h-72 w-auto -translate-y-1/2 opacity-[0.06]" />
-        <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 sm:grid-cols-3 sm:px-8 lg:px-10">
-          {STATS.map((s, i) => (
-            <div key={s.label} className={cn("border-white/10 sm:pl-10", i > 0 && "sm:border-l")} data-fade data-delay={i * 0.1}>
-              <p className="font-display text-6xl lg:text-7xl">
-                <RollingNumber value={s.value} suffix={s.suffix} />
-              </p>
-              <p className="eyebrow mt-4 text-[0.62rem] text-aqua/60">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Values */}
       <section className="bg-lavender py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
@@ -94,8 +76,8 @@ export default function About() {
         </div>
       </section>
 
-      <TeamSection />
       <Process />
+      <AboutInquiryForm />
 
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:px-10">

@@ -139,11 +139,11 @@ export default function ServiceCategory({ category }: { category: Category }) {
                       </div>
                       <p className="mt-5 max-w-3xl leading-relaxed text-deep/75">{category.toolsNote}</p>
                     </>
-                  ) : (
+                  ) : category.key !== "graphic" ? (
                     <p className="mt-4 max-w-3xl leading-relaxed text-deep/75">
                       We use industry-standard tools to deliver professional, print-ready and platform-ready files: {category.platforms.join(", ")}. {category.toolsNote}
                     </p>
-                  )}
+                  ) : null}
                 </div>
               )}
             </section>
@@ -249,7 +249,16 @@ export default function ServiceCategory({ category }: { category: Category }) {
           title={"Get your free\nAI & Automation *plan.*"}
           text="Book a free strategy call with a ZERVV specialist. We'll review your current tools and workflows, then give you a practical AI and automation plan you can act on, whether you work with us or not."
         />
-      ) : (category.key === "creative" || category.key === "graphic") && <MarketingPlanCTA />}
+      ) : (category.key === "creative" || category.key === "graphic") && (
+        <MarketingPlanCTA
+          title={category.key === "creative"
+            ? "Get your free\nwebsite *quote.*"
+            : "Get Your Free\nCreative *Growth Plan.*"}
+          text={category.key === "creative"
+            ? "Tell us about your website goals and get a clear, tailored quote from a ZERVV specialist."
+            : undefined}
+        />
+      )}
       {category.key !== "creative" && category.key !== "graphic" && category.key !== "automation" && <CTASection />}
     </>
   );

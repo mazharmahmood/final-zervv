@@ -256,7 +256,7 @@ function AgencyCreativeShowcase({
             <p className="creative-showcase-description">{description}</p>
             <div className="creative-showcase-ctas">
               <Button to="/contact" variant="dark">Free Strategy Call</Button>
-              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
             </div>
           </div>
           <div className="creative-showcase-controls" aria-label="Creative showcase controls">
@@ -394,7 +394,7 @@ function StandardCreativeReel({
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-deep/75 sm:text-lg">{description}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button to="/contact" variant="dark">Free Strategy Call</Button>
-              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
             </div>
           </div>
 

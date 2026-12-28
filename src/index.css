@@ -2606,13 +2606,6 @@ p { font-family: var(--font-sans); }
 .sw-i { display: inline-block; will-change: transform; }
 .sw-plain { display: inline; }
 
-@keyframes process-flow {
-  to { stroke-dashoffset: -40; }
-}
-@keyframes process-node {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
 .search-network-spoke {
   opacity: 0;
   animation: search-network-spokes 8.5s ease-in-out infinite;
@@ -2668,15 +2661,7 @@ p { font-family: var(--font-sans); }
   0% { opacity: 0.75; transform: scale(0.72); }
   100% { opacity: 0; transform: scale(1.9); }
 }
-.process-flow-path {
-  stroke: rgba(223, 242, 245, 0.28);
-  stroke-width: 2;
-  stroke-dasharray: 8 12;
-  animation: process-flow 2.4s linear infinite;
-}
-.process-node { animation: process-node 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .process-flow-path, .process-node,
   .search-network-flow, .search-network-spoke, .search-network-node,
   .search-network-core, .search-network-core-ripple { animation: none; }
   .search-network-node { transform: none; }
@@ -2740,9 +2725,9 @@ p { font-family: var(--font-sans); }
 .btn-volt::before { background: #ffffff; }
 .btn-volt .btn-icon { background: var(--color-ink); color: var(--color-volt); }
 
-.btn-light { background: #ffffff; color: #111827; }
-.btn-light::before { background: var(--color-volt); }
-.btn-light .btn-icon { background: #111827; color: #ffffff; }
+.btn-light { background: var(--color-volt); color: var(--color-ink); }
+.btn-light::before { background: #ffffff; }
+.btn-light .btn-icon { background: var(--color-ink); color: var(--color-volt); }
 
 .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 .btn-ghost::before { background: var(--color-volt); }
@@ -2812,6 +2797,7 @@ p { font-family: var(--font-sans); }
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 @keyframes footer-review-scroll-right {
   from { transform: translateX(-50%); }
@@ -3421,7 +3407,7 @@ body::-webkit-scrollbar,
   object-fit: contain;
 }
 .graphic-design-orbit__tile span {
-  max-width: 80px;
+  display: none;
 }
 .graphic-design-orbit__core {
   position: absolute;

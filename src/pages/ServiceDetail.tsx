@@ -18,6 +18,8 @@ import { IndustrySpecificAIHeroAnimation } from "@/components/IndustrySpecificAI
 import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
 import { PaidMediaTrustSection } from "@/components/ClientLogoMarquee";
 import { ServiceProcessSection } from "@/components/ServiceProcessSection";
+import ninayuunLogo from "@/assets/industries/ecommerce/ninayuun.svg";
+import hiveFoodsGroupLogo from "@/assets/industries/food-beverage/hive-foods-group.webp";
 
 type PaidMediaServiceSlug = "lead-generation" | "paid-advertising" | "account-based-marketing";
 type TimelinePhase = { period: string; title: string; description: string };
@@ -478,6 +480,266 @@ const ABM_REMAINING_START = 9;
 const ABM_REMAINING_ROW_GAP = 1.6;
 const ABM_COMMITTEE_STEP = 0.6;
 const ABM_READY_DELAY = 1.35;
+
+function PerformanceMarketingAnimation() {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    const stage = card.querySelector<HTMLElement>(".performance-animation-stage");
+    const content = card.querySelector<HTMLElement>(".performance-animation-content");
+    const revenuePath = card.querySelector<SVGPathElement>(".performance-revenue");
+    const spendPath = card.querySelector<SVGPathElement>(".performance-spend");
+    const areaPath = card.querySelector<SVGPathElement>(".performance-area");
+    const point = card.querySelector<SVGCircleElement>(".performance-point");
+    const ring = card.querySelector<SVGCircleElement>(".performance-point-ring");
+    const tip = card.querySelector<SVGGElement>(".performance-tip");
+    const bars = Array.from(card.querySelectorAll<HTMLElement>(".performance-allocation-fill"));
+    const values = Array.from(card.querySelectorAll<HTMLElement>(".performance-allocation-value"));
+    const roas = card.querySelector<HTMLElement>(".performance-roas");
+    const cpa = card.querySelector<HTMLElement>(".performance-cpa");
+    const calls = card.querySelector<HTMLElement>(".performance-calls");
+    const chips = Array.from(card.querySelectorAll<HTMLElement>(".performance-chip"));
+
+    if (!stage || !content || !revenuePath || !spendPath || !areaPath || !point || !ring || !tip) return;
+
+    const fit = () => {
+      stage.style.transform = `scale(${card.clientWidth / 850})`;
+    };
+    const resizeObserver = new ResizeObserver(fit);
+    resizeObserver.observe(card);
+    fit();
+
+    const loop = 10.6;
+    const allocations = [
+      { from: 34, to: 46 },
+      { from: 33, to: 34 },
+      { from: 33, to: 20 },
+    ];
+    const smooth = (value: number) => value * value * (3 - 2 * value);
+    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    let time = 0;
+    let last = 0;
+    let frame = 0;
+    let observer: IntersectionObserver | undefined;
+
+    const line = (curve: (u: number) => number, progress: number) => {
+      const steps = 60;
+      let path = "";
+      let lastX = 30;
+      let lastY = 350;
+      for (let index = 0; index <= progress * (steps - 1); index++) {
+        const u = index / (steps - 1);
+        const x = 30 + u * 670;
+        const y = 350 - curve(u) * 260;
+        path += `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)} `;
+        lastX = x;
+        lastY = y;
+      }
+      return { path, x: lastX, y: lastY };
+    };
+
+    const revenue = (u: number) => 0.2 + 0.72 * Math.pow(u, 1.5) + 0.028 * u * Math.sin(u * 17);
+    const spend = (u: number) => 0.22 + 0.16 * u + 0.012 * Math.sin(u * 11);
+
+    const render = (t: number) => {
+      const progress = smooth(clamp((t - 0.5) / 5.8));
+      const revenueLine = line(revenue, progress);
+      const spendLine = line(spend, progress);
+      revenuePath.setAttribute("d", revenueLine.path);
+      spendPath.setAttribute("d", spendLine.path);
+      areaPath.setAttribute("d", `${revenueLine.path}L${revenueLine.x.toFixed(1)} 350L30 350Z`);
+      point.setAttribute("cx", revenueLine.x.toFixed(1));
+      point.setAttribute("cy", revenueLine.y.toFixed(1));
+      ring.setAttribute("cx", revenueLine.x.toFixed(1));
+      ring.setAttribute("cy", revenueLine.y.toFixed(1));
+      ring.setAttribute("r", String(14 + 4 * Math.sin(t * 5)));
+
+      if (roas) roas.textContent = `${(1 + 3.8 * progress).toFixed(1)}x`;
+      if (cpa) cpa.textContent = `$${Math.round(48 - 27 * progress)}`;
+      if (calls) calls.textContent = String(Math.round(126 * progress));
+      tip.setAttribute("opacity", progress > 0.985 ? "1" : "0");
+      tip.setAttribute("transform", `translate(${revenueLine.x - 118} ${revenueLine.y - 20})`);
+      chips.forEach((chip) => chip.classList.toggle("is-active", progress > 0.985));
+
+      const allocationProgress = smooth(clamp((t - 3) / 2.6));
+      allocations.forEach((allocation, index) => {
+        const value = allocation.from + (allocation.to - allocation.from) * allocationProgress;
+        if (bars[index]) bars[index].style.width = `${(value / 60) * 100}%`;
+        if (values[index]) values[index].textContent = `${Math.round(value)}%`;
+      });
+
+      let opacity = 1;
+      if (t >= 8.9) opacity = Math.max(0.12, 1 - (t - 8.9) / 0.7);
+      else if (t < 0.5) opacity = 0.12 + 0.88 * (t / 0.5);
+      content.style.opacity = opacity.toFixed(3);
+    };
+
+    const tick = (now: number) => {
+      time = (time + Math.min(0.05, (now - last) / 1000)) % loop;
+      last = now;
+      render(time);
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      render(8.8);
+    } else {
+      observer = new IntersectionObserver(([entry]) => entry.isIntersecting ? start() : stop(), { threshold: 0.1 });
+      observer.observe(card);
+    }
+
+    return () => {
+      stop();
+      resizeObserver.disconnect();
+      observer?.disconnect();
+    };
+  }, []);
+
+  return (
+    <>
+      <style>{`
+        .performance-animation-card {
+          position: relative;
+          width: 100%;
+          max-width: 700px;
+          aspect-ratio: 850 / 914;
+          overflow: hidden;
+          border-radius: 30px;
+          background:
+            radial-gradient(ellipse at 50% 88%, rgba(31, 230, 7, .16), transparent 58%),
+            linear-gradient(180deg, #092228 0%, #0c3640 68%, #123d3b 100%);
+          color: #fff;
+          box-shadow: 0 30px 90px rgba(9, 34, 40, .2);
+        }
+        .performance-animation-stage {
+          position: absolute;
+          inset: 0 auto auto 0;
+          width: 850px;
+          height: 914px;
+          transform-origin: 0 0;
+          font-family: var(--font-sans, "Satoshi", sans-serif);
+        }
+        .performance-animation-content { position: absolute; inset: 0; }
+        .performance-dashboard-title { position: absolute; left: 60px; top: 22px; font-size: 18px; font-weight: 600; }
+        .performance-live {
+          position: absolute; right: 60px; top: 24px; display:flex; align-items:center; gap:8px;
+          font-size:13px; color:rgba(223,242,245,.75);
+        }
+        .performance-live i { width:8px; height:8px; border-radius:50%; background:var(--color-volt); animation:performance-blink 1.4s ease-in-out infinite; }
+        @keyframes performance-blink { 50% { opacity:.25; } }
+        .performance-kpi {
+          position:absolute; top:64px; width:230px; height:126px; border-radius:20px;
+          border:1px solid rgba(223,242,245,.18); background:rgba(223,242,245,.09); padding:22px;
+          backdrop-filter:blur(12px);
+        }
+        .performance-kpi small { display:block; font-size:14px; color:rgba(223,242,245,.68); }
+        .performance-kpi b { display:block; margin-top:14px; font-size:46px; line-height:1; letter-spacing:-.03em; }
+        .performance-chip {
+          position:absolute; right:16px; top:16px; padding:5px 10px; border-radius:999px;
+          background:rgba(31,230,7,.16); color:#74ff5e; font-size:12px; font-weight:600; opacity:0; transition:opacity .4s;
+        }
+        .performance-chip.is-active { opacity:1; }
+        .performance-panel {
+          position:absolute; left:60px; width:730px; border:1px solid rgba(223,242,245,.18);
+          border-radius:24px; background:rgba(223,242,245,.09); backdrop-filter:blur(12px);
+        }
+        .performance-chart { top:215px; height:390px; }
+        .performance-chart-title { position:absolute; left:28px; top:24px; font-size:17px; font-weight:600; }
+        .performance-legend {
+          position:absolute; right:28px; top:27px; display:flex; gap:18px; font-size:13px; color:rgba(223,242,245,.65);
+        }
+        .performance-legend span:first-child::before,
+        .performance-legend span:last-child::before {
+          content:""; display:inline-block; width:14px; height:3px; margin-right:7px; vertical-align:middle;
+        }
+        .performance-legend span:first-child::before { background:var(--color-volt); }
+        .performance-legend span:last-child::before { background:rgba(223,242,245,.6); }
+        .performance-allocation { top:630px; height:222px; }
+        .performance-alloc-title { position:absolute; left:28px; top:24px; font-size:17px; font-weight:600; }
+        .performance-auto { position:absolute; right:28px; top:26px; display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(223,242,245,.7); }
+        .performance-auto i { width:8px; height:8px; border-radius:50%; background:var(--color-volt); animation:performance-blink 1.4s ease-in-out infinite; }
+        .performance-allocation-row { position:absolute; left:28px; right:28px; height:36px; display:flex; align-items:center; }
+        .performance-allocation-row em { width:162px; font-size:16px; font-style:normal; font-weight:600; }
+        .performance-track { width:360px; height:10px; overflow:hidden; border-radius:999px; background:rgba(223,242,245,.12); }
+        .performance-allocation-fill { display:block; height:100%; width:0; border-radius:inherit; background:var(--color-volt); }
+        .performance-allocation-value { width:64px; text-align:right; font-size:16px; font-weight:600; }
+        @media (max-width:640px) { .performance-animation-card { border-radius:24px; } }
+      `}</style>
+      <div
+        ref={cardRef}
+        className="performance-animation-card"
+        role="img"
+        aria-label="Campaign performance dashboard showing revenue, ROAS, cost per acquisition and qualified calls improving."
+      >
+        <div className="performance-animation-stage">
+          <div className="performance-animation-content">
+            <div className="performance-dashboard-title">Campaign performance</div>
+            <div className="performance-live"><i /> Live</div>
+            <div className="performance-kpi" style={{ left: 60 }}>
+              <small>ROAS</small><b className="performance-roas">1.0x</b><span className="performance-chip">+380%</span>
+            </div>
+            <div className="performance-kpi" style={{ left: 310 }}>
+              <small>Cost per acquisition</small><b className="performance-cpa">$48</b><span className="performance-chip">−56%</span>
+            </div>
+            <div className="performance-kpi" style={{ left: 560 }}>
+              <small>Qualified calls</small><b className="performance-calls">0</b><span className="performance-chip">+126</span>
+            </div>
+            <div className="performance-panel performance-chart">
+              <div className="performance-chart-title">Revenue vs. ad spend</div>
+              <div className="performance-legend"><span>Revenue</span><span>Ad spend</span></div>
+              <svg width="730" height="390" viewBox="0 0 730 390" style={{ position: "absolute", inset: 0, overflow: "visible" }} aria-hidden="true">
+                <defs>
+                  <linearGradient id="performance-area-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#1fe607" stopOpacity=".38" />
+                    <stop offset="1" stopColor="#1fe607" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(223,242,245,.08)"><path d="M30 90H700M30 155H700M30 220H700M30 285H700M30 350H700" /></g>
+                <g fill="rgba(223,242,245,.55)" fontSize="12" textAnchor="middle"><text x="70" y="376">Week 1</text><text x="260" y="376">Week 2</text><text x="450" y="376">Week 3</text><text x="640" y="376">Week 4</text></g>
+                <path className="performance-area" fill="url(#performance-area-gradient)" />
+                <path className="performance-spend" fill="none" stroke="rgba(223,242,245,.6)" strokeWidth="2" strokeDasharray="4 6" />
+                <path className="performance-revenue" fill="none" stroke="#1fe607" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 8px rgba(31,230,7,.6))" }} />
+                <circle className="performance-point-ring" r="14" fill="#1fe607" opacity=".25" />
+                <circle className="performance-point" r="7" fill="#1fe607" />
+                <g className="performance-tip" opacity="0">
+                  <rect x="0" y="0" width="96" height="32" rx="16" fill="#fff" />
+                  <text x="48" y="21" textAnchor="middle" fontSize="14" fontWeight="600" fill="#092228">+312%</text>
+                </g>
+              </svg>
+            </div>
+            <div className="performance-panel performance-allocation">
+              <div className="performance-alloc-title">Budget allocation</div>
+              <div className="performance-auto"><i /> Auto-optimizing</div>
+              {[
+                ["Google Ads", 78],
+                ["Meta Ads", 124],
+                ["LinkedIn Ads", 170],
+              ].map(([name, top]) => (
+                <div className="performance-allocation-row" style={{ top }} key={String(name)}>
+                  <em>{name}</em>
+                  <div className="performance-track"><span className="performance-allocation-fill" /></div>
+                  <span className="performance-allocation-value">33%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
 
 function AccountProgressAnimation() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -977,7 +1239,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3" data-hero-fade data-delay="0.5">
                 <Button to="/contact" variant="volt">Free Strategy Call</Button>
-                <Button to="/contact" variant="ghost">Get in touch</Button>
+                <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
               </div>
             </div>
           </div>
@@ -1192,11 +1454,41 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="border-t border-ink/10 pt-10 sm:pt-12">
               <h2 id="website-strategy-heading" className="font-display text-3xl leading-tight text-ink sm:text-4xl">
-                Why your website matters
+                {service.slug === "ecommerce-store" ? "Turn Browsers into Buyers" : "Why your website matters"}
               </h2>
               <p className="mt-5 max-w-4xl text-[20px] leading-relaxed text-deep/75">
                 Your website is often the first conversation a customer has with your brand and they decide within seconds whether to stay. A slow, outdated or confusing site quietly loses leads every day, even when your ads and social media are working. A well-built website does the opposite: it builds trust, answers questions and guides visitors to take action.
               </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.slug === "ecommerce-store" && (
+        <section className="border-t border-ink/10 bg-white py-16 text-ink sm:py-20" aria-labelledby="created-stores-heading">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <h2 id="created-stores-heading" className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+              Stores that we have created
+            </h2>
+            <div className="mt-10 grid items-center gap-6 sm:grid-cols-2">
+              <a
+                href="https://ninayuun.ch/collections/all-products"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Ninayuun"
+                className="grid min-h-40 place-items-center rounded-[24px] border-2 border-volt/80 bg-white px-10 py-8 shadow-[0_16px_40px_-28px_rgba(31,230,7,0.45)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-volt hover:shadow-[0_20px_44px_-24px_rgba(31,230,7,0.55)]"
+              >
+                <img src={ninayuunLogo} alt="Ninayuun" className="max-h-20 w-full max-w-[280px] object-contain" />
+              </a>
+              <a
+                href="https://www.hivefoodsgroup.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Hive Foods Group"
+                className="grid min-h-40 place-items-center rounded-[24px] border-2 border-volt/80 bg-white px-8 py-6 shadow-[0_16px_40px_-28px_rgba(31,230,7,0.45)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-volt hover:shadow-[0_20px_44px_-24px_rgba(31,230,7,0.55)]"
+              >
+                <img src={hiveFoodsGroupLogo} alt="Hive Foods Group" className="max-h-28 w-full max-w-[320px] rounded-xl object-contain" />
+              </a>
             </div>
           </div>
         </section>
@@ -1436,12 +1728,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {service.slug === "social-media-design" && (
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="social-media-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <div className="mb-10">
-              <Eyebrow>Selected social media work</Eyebrow>
-              <h2 id="social-media-showcase-heading" className="mt-4 text-3xl sm:text-4xl">
-                Social media design <span className="accent-mark">showcase.</span>
-              </h2>
-            </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
               {SOCIAL_MEDIA_CASES.map((project) => (
                 <figure key={project.slug}>
@@ -1454,7 +1740,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
                     />
                   </div>
                   <figcaption className="pt-4">
-                    <p className="eyebrow text-[0.55rem] text-deep/50">{project.industry}</p>
                     <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>
                   </figcaption>
@@ -1482,9 +1767,11 @@ export default function ServiceDetail({ service }: { service: Service }) {
                   : service.description}
               </p>
             </div>
-            {["account-based-marketing", "paid-advertising"].includes(service.slug)
-              ? <AccountProgressAnimation />
-              : <LeadQualificationFunnel />}
+            {service.slug === "paid-advertising"
+              ? <PerformanceMarketingAnimation />
+              : service.slug === "account-based-marketing"
+                ? <AccountProgressAnimation />
+                : <LeadQualificationFunnel />}
           </div>
         </section>
       )}
@@ -1526,7 +1813,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-deep/70 sm:text-lg">{timeline.intro}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button to="/contact" variant="dark">Free Strategy Call</Button>
-              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
             </div>
 
             <div className="mt-14 grid items-center gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4" data-stagger>
@@ -1558,7 +1845,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/contact" variant="dark">Free Strategy Call</Button>
-              <Button to="/contact" variant="outline-dark">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
             </div>
 
             <div className="lead-channel-panel mt-12 grid min-h-[560px] overflow-hidden rounded-[24px] bg-ink text-white lg:mt-14 lg:grid-cols-[0.34fr_0.66fr]">
@@ -1711,7 +1998,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       {service.slug === "ecommerce-store" ? (
         <MarketingPlanCTA
-          title={"Get your free\nE-commerce *plan.*"}
+          title={"Get Your Free\nE-commerce *Growth Plan.*"}
           text="Book a free strategy call with a ZERVV specialist. We'll review your products, store and checkout journey, then give you a practical plan to improve conversions and grow sales."
         />
       ) : service.slug === "ui-ux-design" ? (
@@ -1723,6 +2010,17 @@ export default function ServiceDetail({ service }: { service: Service }) {
         <MarketingPlanCTA
           title={"Let's grow your\nStartups & Small *Businesses business.*"}
           text="Talk with ZERVV about a practical growth plan for your startups & small businesses business."
+        />
+      ) : service.slug === "web-design-development" ? (
+        <MarketingPlanCTA
+          title={"Get your free\nwebsite *quote.*"}
+          text="Tell us about your website goals and get a clear, tailored quote from a ZERVV specialist."
+        />
+      ) : cat.key === "creative" || cat.key === "graphic" ? (
+        <MarketingPlanCTA
+          title={service.slug === "social-media-design"
+            ? "Get your free\nSocial Media *Growth Plan.*"
+            : "Get Your Free\nCreative *Growth Plan.*"}
         />
       ) : ((cat.key !== "creative" && cat.key !== "graphic") || MARKETING_PLAN_CTA_SLUGS.has(service.slug)) && !AI_PAGES_WITH_SHARED_CTA.has(service.slug) && !isSeoContentService && <MarketingPlanCTA />}
       {cat.key !== "creative" && cat.key !== "graphic" && !isSeoContentService && !hasResultsPath && !["lead-generation", "account-based-marketing", "paid-advertising"].includes(service.slug) && <CTASection />}

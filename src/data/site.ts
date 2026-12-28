@@ -69,7 +69,7 @@ export const CONTACT = {
   phone: "+92 316 6371870",
   phoneHref: "tel:+923166371870",
   // Optional: set to a form endpoint (e.g. Formspree / Make / Zapier webhook) to POST submissions.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mzegjkzb",
 };
 export const CONTACT_EMAIL_COMPOSE_URL =
   `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}`;
@@ -216,12 +216,12 @@ export const CATEGORIES: Category[] = [
     toolOptions: [
       {
         name: "Canva",
-        tagline: "Professional Canva design your team can edit",
-        description: "ZERVV creates polished, on-brand designs and templates in Canva, so you get professional quality plus the freedom to make quick updates yourself.",
-        whyHeading: "Why Canva",
-        why: "Canva is ideal for businesses that publish content often and want their team to handle small edits without a designer. The risk is that DIY designs drift off-brand and start to look generic. We solve that by building a professional system inside Canva that keeps everything consistent.",
+        tagline: "Professional design your team can edit",
+        description: "ZERVV creates polished, on-brand designs and templates, giving you professional quality plus the freedom to make quick updates yourself.",
+        whyHeading: "Why this approach",
+        why: "This approach is ideal for businesses that publish content often and want their team to handle small edits without a designer. The risk is that DIY designs drift off-brand and start to look generic. We solve that by building a consistent, professional template system.",
         deliverables: [
-          { title: "Brand Kit Setup", description: "Your logos, colours and fonts loaded into Canva so every design starts on brand." },
+          { title: "Brand Kit Setup", description: "Your logos, colours and fonts loaded into the design workspace so every design starts on brand." },
           { title: "Custom Template Libraries", description: "Editable templates for social posts, stories, presentations, flyers and more, designed from scratch rather than reused." },
           { title: "Ready-to-Post Designs", description: "Finished graphics and content batches when you'd rather we handle it end to end." },
         ],

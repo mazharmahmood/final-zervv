@@ -135,7 +135,7 @@ export function MarketingPlanCTA({ title, text }: MarketingPlanCTAProps) {
 
           <div className="mt-5 flex flex-wrap gap-3" data-fade data-delay="0.2">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
-            <Button to="/contact" variant="ghost">Get in touch</Button>
+            <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
           </div>
         </div>
 

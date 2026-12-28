@@ -81,7 +81,7 @@ export function ServiceHero({ category, title, accent, text, image, imageAlt, vi
           </p>
           <div className="mt-8 flex flex-wrap gap-3" data-hero-fade data-delay="0.55">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
-            <Button to="/contact" variant="ghost">Get in Touch</Button>
+            <Button to="/about?s=about-inquiry" variant="ghost">Get in Touch</Button>
           </div>
 
           {!isPaidMedia && showMeta && (

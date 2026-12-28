@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { useSeo } from "@/lib/seo";
 import { CATEGORIES, CONTACT, CONTACT_EMAIL_COMPOSE_URL, FAQS, servicesIn } from "@/data/site";
@@ -7,6 +7,7 @@ import { FaqList } from "@/components/Cards";
 import { Button, Eyebrow, SectionHeading } from "@/components/ui";
 import { LOGO } from "@/components/Logo";
 import { cn } from "@/utils/cn";
+import { submitForm } from "@/lib/formSubmission";
 
 type Fields = { name: string; email: string; company: string; phone: string; service: string; message: string };
 const EMPTY: Fields = { name: "", email: "", company: "", phone: "", service: "", message: "" };
@@ -22,6 +23,7 @@ export default function Contact() {
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const submitting = useRef(false);
 
   const set = (k: keyof Fields) => (v: string) => {
     setF((p) => ({ ...p, [k]: v }));
@@ -31,7 +33,7 @@ export default function Contact() {
   const validate = () => {
     const e: typeof errors = {};
     if (!f.name.trim()) e.name = "Please enter your name";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = "Please enter a valid email";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Please enter a valid email";
     if (f.message.trim().length < 10) e.message = "Tell us a little more (10+ characters)";
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -39,25 +41,26 @@ export default function Contact() {
 
   const submit = async (ev: FormEvent) => {
     ev.preventDefault();
+    if (submitting.current) return;
     if (!validate()) return;
+    submitting.current = true;
     setStatus("sending");
-    const subject = `New enquiry from ${f.name}${f.service ? ` — ${f.service}` : ""}`;
-    const body = `Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company || "-"}\nPhone: ${f.phone || "-"}\nInterested in: ${f.service || "-"}\n\n${f.message}`;
     try {
-      if (CONTACT.formEndpoint) {
-        const res = await fetch(CONTACT.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...f, subject }),
-        });
-        if (!res.ok) throw new Error("Request failed");
-      } else {
-        window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
+      await submitForm({
+        formType: "contact",
+        fullName: f.name.trim(),
+        email: f.email.trim(),
+        company: f.company.trim(),
+        phone: f.phone.trim(),
+        service: f.service,
+        projectDetails: f.message.trim(),
+      });
       setStatus("sent");
       setF(EMPTY);
     } catch {
       setStatus("error");
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -124,14 +127,7 @@ export default function Contact() {
                 <CheckCircle2 className="h-16 w-16 text-deep" />
                 <h2 className="mt-6 text-4xl text-ink sm:text-5xl">Thank you!</h2>
                 <p className="mt-4 max-w-md text-lg text-deep/70">
-                  {CONTACT.formEndpoint
-                    ? "Your message has been sent. Our team will get back to you shortly."
-                    : (
-                      <>
-                        Your email app should now be open with your message ready to send. If it didn't open, email us directly at{" "}
-                        <a className="cursor-pointer underline transition-colors duration-300 hover:text-deep" href={CONTACT_EMAIL_COMPOSE_URL} target="_blank" rel="noopener noreferrer">{CONTACT.email}</a>.
-                      </>
-                    )}
+                  Your message has been sent. Our team will get back to you shortly.
                 </p>
                 <div className="mt-8">
                   <Button variant="dark" onClick={() => setStatus("idle")}>Send another message</Button>

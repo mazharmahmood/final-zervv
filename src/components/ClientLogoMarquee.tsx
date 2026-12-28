@@ -51,13 +51,13 @@ export function ClientLogoMarquee({
             {logos.map((logo) => (
               <div
                 key={logo.name}
-                className="flex min-w-0 flex-1 items-center justify-center px-2"
+                className="group/logo flex min-w-0 flex-1 items-center justify-center px-2"
                 role="listitem"
               >
                 <img
                   src={logo.src}
                   alt={logo.name}
-                  className={`max-h-[68px] max-w-[190px] object-contain${monochrome ? " grayscale" : ""}`}
+                  className={`max-h-[68px] max-w-[190px] object-contain transition-[filter] duration-300${monochrome ? " grayscale group-hover/logo:grayscale-0" : ""}`}
                 />
               </div>
             ))}

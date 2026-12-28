@@ -8,7 +8,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer, ReviewRibbon } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
 import { PageTransition, type TransitionHandle } from "@/components/PageTransition";
-import { Cursor } from "@/components/Cursor";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import ServiceDetail from "@/pages/ServiceDetail";
@@ -25,6 +24,7 @@ import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
 import Skills from "@/pages/Skills";
 import { BlogPage, CareersPage } from "@/pages/CompanyPlaceholder";
+import BlogArticle from "@/pages/BlogArticle";
 import CareerPositionPage from "@/pages/CareerPosition";
 
 function renderPage(route: Route): ReactNode {
@@ -35,7 +35,8 @@ function renderPage(route: Route): ReactNode {
     case "about":
       return <About />;
     case "blog":
-      return <BlogPage />;
+      if (!b) return <BlogPage />;
+      return c ? <NotFound /> : <BlogArticle slug={b} />;
     case "careers":
       if (!b) return <CareersPage />;
       return b === "lead-generation-business-development-specialist" && !c
@@ -209,7 +210,6 @@ export default function App() {
         </a>
         {!ready && <Preloader onDone={() => setReady(true)} />}
         <PageTransition ref={transition} />
-        <Cursor />
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
           <PageShell key={route.path} ready={ready}>

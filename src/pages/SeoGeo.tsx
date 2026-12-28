@@ -68,7 +68,7 @@ export default function SeoGeo() {
       >
         <div className="flex flex-wrap gap-3">
           <Button to="/contact" variant="volt">Get a Free AI Visibility Check</Button>
-          <Button to="/contact" variant="ghost">Get in Touch</Button>
+          <Button to="/about?s=about-inquiry" variant="ghost">Get in Touch</Button>
         </div>
       </PageHero>
 
@@ -167,7 +167,7 @@ export default function SeoGeo() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button to="/contact" variant="dark">Free Strategy Call</Button>
-            <Button to="/contact" variant="outline-dark">Get in touch</Button>
+            <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
           </div>
 
           <div className="mt-14 grid items-center gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4" data-stagger>

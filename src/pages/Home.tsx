@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/router";
 import { useSeo } from "@/lib/seo";
 import { gsap } from "@/lib/anim";
-import { CATEGORIES, INDUSTRIES, PROCESS, REASONS, STATS, servicesIn } from "@/data/site";
-import { IMG } from "@/data/site";
+import { CATEGORIES, INDUSTRIES, PROCESS, REASONS, servicesIn } from "@/data/site";
 import { LOGO } from "@/components/Logo";
-import { Button, Eyebrow, RollingNumber, SectionHeading, SplitText } from "@/components/ui";
+import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
 import { CTASection } from "@/components/Sections";
 import { IndustryCard } from "@/components/Cards";
 import { Orbit } from "@/components/Orbit";
 import { TeamSection } from "@/components/Team";
-import { ProcessAnimation } from "@/components/ProcessAnimation";
 import { CATEGORY_ICONS } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
@@ -26,7 +24,6 @@ export default function Home() {
       <About />
       <ServicesOverview />
       <Industries />
-      <WhyZervv />
       <Process />
       <TeamSection />
       <CTASection />
@@ -100,33 +97,25 @@ function Hero() {
 /* ============================ ABOUT ============================ */
 function About() {
   return (
-    <section className="relative bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-[32px] lg:col-span-7" data-img-reveal="up">
-            <img src={IMG.team} alt="ZERVV team collaborating" loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale-[60%]" />
-            <div className="absolute inset-0 bg-deep/30 mix-blend-multiply" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl bg-white/90 p-4 backdrop-blur-md sm:bottom-7 sm:left-7 sm:right-auto sm:gap-10">
-              <div>
-                <p className="eyebrow text-[0.56rem] text-deep/50">Our approach</p>
-                <p className="mt-1 font-display text-lg text-ink">Fully managed. Zero hassle.</p>
-              </div>
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-volt text-ink"><Check size={18} /></span>
-            </div>
+    <section className="relative bg-mint py-24 sm:py-32" id="why">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:px-10">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading title="A growth partner, not *just* a vendor." sub="We remove the friction of hiring, training and managing — so you can focus on running your business." />
+          <div className="mt-10 flex items-center gap-5" data-fade>
+            <img src={LOGO.badge} alt="" className="h-16 w-16" />
+            <p className="max-w-[16rem] text-sm text-deep/70">Every engagement starts with a free strategy call — no strings attached.</p>
           </div>
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="grid flex-1 grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-1">
-              {STATS.map((s, i) => (
-                <div key={s.label} className={cn("flex flex-col justify-between rounded-[28px] p-7", ["bg-mint", "bg-aqua", "bg-lavender"][i])} data-fade data-delay={i * 0.1}>
-                  <p className="eyebrow text-[0.6rem] text-deep/60">{s.label}</p>
-                  <p className="mt-6 font-display text-5xl text-ink sm:text-6xl lg:text-5xl xl:text-6xl">
-                    <RollingNumber value={s.value} suffix={s.suffix} />
-                  </p>
-                </div>
-              ))}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2" data-stagger>
+          {REASONS.map((r, i) => (
+            <div key={r.title} className="group relative isolate overflow-hidden rounded-[28px] bg-white p-8 ring-1 ring-ink/5">
+              <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-deep transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100" />
+              <span className="font-label text-xs text-deep/40 transition-colors group-hover:text-volt">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-10 text-2xl text-ink transition-colors duration-500 group-hover:text-white">{r.title}</h3>
+              <p className="mt-3 text-deep/70 transition-colors duration-500 group-hover:text-aqua/75">{r.text}</p>
+              <span className="mt-6 block h-[3px] w-10 rounded-full bg-volt transition-all duration-700 group-hover:w-20" />
             </div>
-            <Button to="/about" variant="outline-dark" className="self-start">More about ZERVV</Button>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -141,7 +130,7 @@ function ServicesOverview() {
       <div className="grid-lines absolute inset-0" />
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading light eyebrow="Our services" title="Services that *grow with you.*" />
+          <SectionHeading light title="Services that *grow with you.*" />
           <div data-fade>
             <Button to="/services/paid-media" variant="ghost">All Services</Button>
           </div>
@@ -214,7 +203,6 @@ function Industries() {
       <div className="flex h-full items-center py-24 lg:py-0">
         <div className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 lg:w-max lg:overflow-visible lg:px-10" data-hscroll-track>
           <div className="flex w-[85vw] shrink-0 snap-start flex-col justify-center pr-6 sm:w-[60vw] lg:w-[34vw] lg:pr-16">
-            <Eyebrow>Industries We Serve</Eyebrow>
             <h2 className="mt-5 text-[2rem] leading-[1.1] text-ink sm:text-[2.6rem] lg:text-[3.25rem]" data-split>
               <SplitText text="Deep focus on the sectors we *know.*" accentClass="accent-mark" />
             </h2>
@@ -245,43 +233,12 @@ function Industries() {
   );
 }
 
-/* ============================ WHY ZERVV ============================ */
-export function WhyZervv() {
-  return (
-    <section className="relative bg-mint py-24 sm:py-32" id="why">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:px-10">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading eyebrow="Why Choose ZERVV" eyebrowClassName="text-ink" title="A growth partner, not *just* a vendor." sub="We remove the friction of hiring, training and managing — so you can focus on running your business." />
-          <div className="mt-10 flex items-center gap-5" data-fade>
-            <img src={LOGO.badge} alt="" className="h-16 w-16" />
-            <p className="max-w-[16rem] text-sm text-deep/70">Every engagement starts with a free strategy call — no strings attached.</p>
-          </div>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2" data-stagger>
-          {REASONS.map((r, i) => (
-            <div key={r.title} className="group relative isolate overflow-hidden rounded-[28px] bg-white p-8 ring-1 ring-ink/5">
-              <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-deep transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100" />
-              <span className="font-label text-xs text-deep/40 transition-colors group-hover:text-volt">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-10 text-2xl text-ink transition-colors duration-500 group-hover:text-white">{r.title}</h3>
-              <p className="mt-3 text-deep/70 transition-colors duration-500 group-hover:text-aqua/75">{r.text}</p>
-              <span className="mt-6 block h-[3px] w-10 rounded-full bg-volt transition-all duration-700 group-hover:w-20" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ============================ PROCESS ============================ */
 export function Process() {
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32" id="process">
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-          <SectionHeading light title="Simple, stress-free, *built* for momentum." />
-          <ProcessAnimation />
-        </div>
+        <SectionHeading light title="Simple, stress-free, *built* for momentum." />
         <div className="relative mt-20">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-white/10 lg:block" />
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-volt/30 lg:block" data-line />

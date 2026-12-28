@@ -33,18 +33,7 @@ export function Navbar() {
   const { route } = useNav();
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(null);
@@ -81,18 +70,12 @@ export function Navbar() {
 
   const isActive = (item: NavItem) => item.to === "/" ? route.path === "/" : route.path.startsWith(item.to);
 
-  const solid =
-    scrolled ||
-    open !== null ||
-    route.path === "/services/landing-pages-sales-funnels" ||
-    route.path === "/skills";
-
   return (
     <>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-[100] transition-[background-color,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          solid ? "border-b border-white/10 bg-deep/90 backdrop-blur-xl" : "border-b border-transparent bg-transparent",
+          "border-b border-white/10 bg-[#0e262c]",
         )}
         onMouseLeave={leave}
       >

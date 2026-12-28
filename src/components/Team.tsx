@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Mail, Phone } from "lucide-react";
 import { CONTACT, CONTACT_EMAIL_COMPOSE_URL, TEAM, type TeamMember } from "@/data/site";
 import { gsap, prefersReducedMotion } from "@/lib/anim";
+import { Link } from "@/lib/router";
 import { SectionHeading } from "./ui";
 
 /** Unique team entrance: 3D unfold → green curtain wipe → scan line → letter-by-letter name. */
@@ -182,7 +183,7 @@ function TeamCard({ m }: { m: TeamMember }) {
                   >
                     <Phone size={16} />
                   </a>
-                  <span className="ml-auto text-sm font-medium text-aqua">Get in touch</span>
+                  <Link to="/about?s=about-inquiry" className="ml-auto text-sm font-medium text-aqua transition-colors hover:text-volt">Get in touch</Link>
                 </div>
                 </div>
               </div>

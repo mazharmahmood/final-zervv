@@ -10,11 +10,11 @@ import { Link } from "@/lib/router";
 import { Button } from "@/components/ui";
 
 const DESIGN_TOOLS = [
-  { name: "Adobe Photoshop", left: "50%", top: "9%", logo: "photoshop" },
-  { name: "Adobe Illustrator", left: "89%", top: "37.3%", logo: "illustrator" },
-  { name: "Affinity", left: "74.1%", top: "83.2%", logo: "affinity" },
-  { name: "Figma", left: "25.9%", top: "83.2%", logo: "figma" },
-  { name: "Canva", left: "11%", top: "37.3%", logo: "canva" },
+  { left: "50%", top: "9%", logo: "photoshop" },
+  { left: "89%", top: "37.3%", logo: "illustrator" },
+  { left: "74.1%", top: "83.2%", logo: "affinity" },
+  { left: "25.9%", top: "83.2%", logo: "figma" },
+  { left: "11%", top: "37.3%", logo: "canva" },
 ] as const;
 
 const DESIGN_SERVICES = [
@@ -81,15 +81,14 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
         <div className="grid-lines absolute inset-0" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-36 -top-32 h-[620px] w-[620px] rounded-full bg-volt/[0.08] blur-[160px]" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-76px)] w-full max-w-[1440px] flex-col justify-center px-5 py-10 sm:px-8 lg:px-10">
-          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
-            <Link to="/" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-aqua/65" data-hero-fade data-delay="0.1">
+            <Link to="/" className="ulink inline-flex items-center gap-2 hover:text-white">
               <span className="h-2 w-2 rounded-full bg-volt" aria-hidden="true" />
               Home
             </Link>
-            <span aria-hidden="true" className="text-white/35">/</span>
-            <span className="text-volt">{category.name}</span>
+            <span className="text-white/30">/</span>
+            <span className="text-volt">Graphic Design &amp; Creative Homepage</span>
           </nav>
-
           <header className="flex flex-wrap items-center gap-10 py-4 sm:py-6 lg:gap-12">
             <div className="min-w-0 flex-[1_1_460px]">
               <h1 id="graphic-design-home-title" className="max-w-[720px] font-display text-[clamp(2.75rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
@@ -105,27 +104,25 @@ export function GraphicDesignHomepage({ category }: { category: Category }) {
                 >
                   Start a project
                 </Link>
-                <Button to="/contact" variant="ghost">Get in touch</Button>
+                <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
               </div>
             </div>
 
             <div
               className="graphic-design-orbit"
-              role="img"
-              aria-label="Tools we use: Adobe Photoshop, Adobe Illustrator, Affinity, Figma and Canva"
+              aria-hidden="true"
             >
               <span className="graphic-design-orbit__outline" />
               <span className="graphic-design-orbit__inner" />
               <div className="graphic-design-orbit__track" aria-hidden="true">
                 {DESIGN_TOOLS.map((tool) => (
                   <div
-                    key={tool.name}
+                    key={tool.logo}
                     className="graphic-design-orbit__position"
                     style={{ left: tool.left, top: tool.top }}
                   >
                     <div className="graphic-design-orbit__tile">
                       <ToolLogo kind={tool.logo} />
-                      <span>{tool.name}</span>
                     </div>
                   </div>
                 ))}

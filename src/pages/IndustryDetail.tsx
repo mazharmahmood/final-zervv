@@ -307,7 +307,7 @@ export default function IndustryDetail({ industry }: { industry: Industry }) {
             </div>
             <div className="flex flex-wrap gap-3 lg:pb-1">
               <Button to="/contact" variant="volt">Free Strategy Call</Button>
-              <Button to="/contact" variant="ghost">Get in touch</Button>
+              <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
             </div>
           </div>
 

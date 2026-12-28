@@ -84,7 +84,7 @@ export function AutomationHero({ description }: { description: string }) {
           <p className="mt-7 max-w-[580px] text-base leading-[1.65] text-aqua/75 sm:text-lg">{description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Free Strategy Call</Button>
-            <Button to="/contact" variant="ghost">Get in touch</Button>
+            <Button to="/about?s=about-inquiry" variant="ghost">Get in touch</Button>
           </div>
         </div>
 

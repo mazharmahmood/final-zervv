@@ -210,7 +210,7 @@ export default function PaidMedia() {
               <p className="text-base text-ink sm:text-lg">Want to see what this would look like for your targets?</p>
               <div className="flex flex-wrap gap-3">
                 <Button to="/contact" variant="dark">Free Strategy Call</Button>
-                <Button to="/contact" variant="outline-dark">Get in touch</Button>
+                <Button to="/about?s=about-inquiry" variant="outline-dark">Get in touch</Button>
               </div>
             </div>
           </div>
