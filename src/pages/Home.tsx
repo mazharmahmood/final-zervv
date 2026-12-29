@@ -5,7 +5,7 @@ import { useSeo } from "@/lib/seo";
 import { gsap } from "@/lib/anim";
 import { CATEGORIES, INDUSTRIES, PROCESS, REASONS, servicesIn } from "@/data/site";
 import { LOGO } from "@/components/Logo";
-import { Button, Eyebrow, SectionHeading, SplitText } from "@/components/ui";
+import { Button, SectionHeading, SplitText } from "@/components/ui";
 import { CTASection } from "@/components/Sections";
 import { IndustryCard } from "@/components/Cards";
 import { Orbit } from "@/components/Orbit";
@@ -72,7 +72,11 @@ function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-12 pt-32 sm:px-8 lg:px-10 lg:pt-36">
         <div data-hero-fade data-delay="0.1">
-          <Eyebrow light>Digital Growth Agency</Eyebrow>
+          <div className="agency-gradient-label" aria-label="Digital Growth Agency">
+            <span className="agency-gradient-label__dot" aria-hidden="true" />
+            <span className="agency-gradient-label__text">DIGITAL GROWTH AGENCY</span>
+            <span className="agency-gradient-label__line" aria-hidden="true" />
+          </div>
         </div>
         <h1 className="mt-7 text-[clamp(2.3rem,5.2vw,5.4rem)] leading-[1.05]" data-hero data-delay="0.2">
           <SplitText text={"Building Smarter\nStrategies.\nAccelerating\nBusiness *Growth.*"} />

@@ -1506,6 +1506,40 @@ export default function ServiceDetail({ service }: { service: Service }) {
         </section>
       )}
 
+      {service.slug === "video-editing" && (
+        <section className="bg-white py-16 text-ink sm:py-20" aria-labelledby="video-editing-clients-heading">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <h2 id="video-editing-clients-heading" className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+              Clients we have worked with
+            </h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: "Dividend Maxer", src: "/client-videos/dividend-maxer.mp4" },
+                { title: "Harry (right move) - Clapham Estate", src: "/client-videos/harry-right-move-clapham-estate.mp4" },
+                { title: "Malik E Trading - MMU", src: "/client-videos/malik-e-trading-mmu.mp4" },
+              ].map((video) => (
+                <article key={video.src} className="group overflow-hidden rounded-[30px] border border-ink/10 bg-mint shadow-[0_24px_60px_-38px_rgba(9,34,40,0.55)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_-36px_rgba(9,34,40,0.65)]">
+                  <video
+                    src={video.src}
+                    controls
+                    controlsList="nodownload noplaybackrate"
+                    disablePictureInPicture
+                    preload="metadata"
+                    playsInline
+                    onContextMenu={(event) => event.preventDefault()}
+                    className="aspect-video w-full bg-ink object-contain"
+                  />
+                  <div className="border-t border-ink/10 px-5 py-5">
+                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-deep/45">Client video</p>
+                    <h3 className="mt-2 font-display text-xl leading-tight text-ink">{video.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {service.pageContent?.industryExamples && !isIndustrySpecificAI && (
         <section className="bg-white py-16 sm:py-20" aria-labelledby={`${service.slug}-examples-heading`}>
           <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
@@ -1658,13 +1692,12 @@ export default function ServiceDetail({ service }: { service: Service }) {
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="graphic-design-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <div className="mb-10">
-              <Eyebrow>Selected client work</Eyebrow>
               <h2 id="graphic-design-showcase-heading" className="mt-4 text-3xl sm:text-4xl">
                 Graphic design <span className="accent-mark">showcase.</span>
               </h2>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {GRAPHIC_DESIGN_PROJECTS.map((project) => (
+              {GRAPHIC_DESIGN_PROJECTS.filter((project) => project.client !== "Fit Foodie").map((project) => (
                 <figure key={project.client} className="group rounded-[24px] bg-white p-3">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-deep">
                     <img
@@ -1682,7 +1715,6 @@ export default function ServiceDetail({ service }: { service: Service }) {
                     />
                   </div>
                   <figcaption className="px-2 pb-2 pt-4">
-                    <p className="eyebrow text-[0.55rem] text-deep/50">{project.industry}</p>
                     <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>
                   </figcaption>
@@ -1728,18 +1760,25 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {service.slug === "social-media-design" && (
         <section className="bg-mint py-16 sm:py-20" aria-labelledby="social-media-showcase-heading">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger="0.12">
               {SOCIAL_MEDIA_CASES.map((project) => (
-                <figure key={project.slug}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-deep">
+                <figure
+                  key={project.slug}
+                  className="group rounded-[24px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 motion-reduce:transition-none"
+                >
+                  <div
+                    className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-deep shadow-[0_18px_45px_-30px_rgba(9,39,44,0.55)] transition-[box-shadow,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:shadow-[0_28px_55px_-28px_rgba(9,39,44,0.7)]"
+                    data-img-reveal="up"
+                  >
                     <img
                       src={project.hoverImage}
                       alt={`${project.client} social media profile and post designs`}
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.055] motion-reduce:transition-none"
                     />
+                    <span className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-deep/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
                   </div>
-                  <figcaption className="pt-4">
+                  <figcaption className="px-1 pt-4 transition-transform duration-500 group-hover:translate-x-1">
                     <h3 className="mt-1 text-lg text-ink">{project.client}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-deep/65">{project.summary}</p>
                   </figcaption>

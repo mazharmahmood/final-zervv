@@ -42,7 +42,8 @@ import blogGraphics from "@/assets/graphic-design/02-greenhouse-creative-social-
 import blogBranding from "@/assets/Projects/suaad-fitbiz-brand-identity.jpg";
 import blogAnalytics from "@/assets/careers/zervv-hiring-lead-generation.png";
 import blogSocial from "@/assets/graphic-design/08-sr-rentals-social-media.webp";
-import blogWeb from "@/assets/wordpress.jpg";
+import blogWeb from "@/assets/wordpress-c.png";
+import leadGenerationStackTransparent from "@/assets/blog/lead-generation-stack-transparent.png";
 
 const OPEN_POSITION = {
   title: "Lead Generation & Business Development Specialist",
@@ -55,13 +56,16 @@ export type BlogPost = {
   date: string;
   title: string;
   description: string;
+  cardTitle?: string;
+  cardDescription?: string;
   Icon: LucideIcon;
   accent: string;
   featuredImage: string;
+  heroImage?: string;
 };
 
 export const BLOG_POSTS: BlogPost[] = [
-  { slug: "proven-lead-generation-strategies-2027", category: "Lead Generation", date: "Jan 15, 2027", title: "Proven Lead Generation Strategies for 2027", description: "Attract high-quality customers and grow your sales.", Icon: Target, accent: "text-[#35a6ff]", featuredImage: blogTeamMeeting },
+  { slug: "lead-generation-strategies-2027", category: "Lead Generation", date: "Jan 15, 2027", title: "Proven Lead Generation Strategies for 2027: Turn Prospects into Paying Customers", description: "A practical guide to attracting qualified leads and turning interest into measurable sales.", cardTitle: "Proven Lead Generation Strategies for 2027", cardDescription: "Attract high-quality customers and grow your sales.", Icon: Target, accent: "text-[#35a6ff]", featuredImage: blogTeamMeeting, heroImage: leadGenerationStackTransparent },
   { slug: "social-media-marketing-that-builds-demand", category: "Social Media Marketing", date: "Jan 16, 2027", title: "Social Media Marketing That Builds Demand", description: "Build brand awareness and turn followers into customers.", Icon: Share2, accent: "text-[#ff4ea3]", featuredImage: blogSocial },
   { slug: "email-sms-marketing-automation", category: "Email & SMS Marketing", date: "Jan 17, 2027", title: "Email & SMS Marketing Automation", description: "Boost customer retention with smart automation.", Icon: Mail, accent: "text-[#65a3ff]", featuredImage: blogWorking },
   { slug: "high-converting-websites-funnels", category: "Web Development", date: "Jan 18, 2027", title: "High-Converting Websites & Funnels", description: "Turn visitors into loyal customers.", Icon: Globe2, accent: "text-[#67a7ff]", featuredImage: blogWeb },
@@ -75,30 +79,29 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export function BlogPage() {
   useSeo("ZERVV Blog", "Insights on digital marketing, web design, AI and business growth from ZERVV.");
+  const leadPost = BLOG_POSTS[0];
+  const remainingPosts = [leadPost];
   return (
-    <div className="bg-[#091820] text-white">
-      <section className="grain relative isolate min-h-[410px] overflow-hidden border-b border-white/5">
-        <div className="grid-lines absolute inset-0" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-[#092228]" />
-        <div className="pointer-events-none absolute -right-[12%] top-[-55%] h-[520px] w-[520px] rounded-full bg-volt/[0.10] blur-[150px]" aria-hidden="true" />
-        <div className="pointer-events-none absolute -left-[10%] bottom-[-70%] h-[480px] w-[480px] rounded-full bg-deep/60 blur-[150px]" aria-hidden="true" />
-
-        <div className="relative mx-auto flex min-h-[410px] max-w-[1440px] items-center justify-center px-5 text-center sm:px-8 lg:px-10">
-          <div className="relative z-20 py-20 lg:py-10">
-            <h1 className="select-none font-normal leading-none tracking-[-0.04em] text-[clamp(3rem,5vw,5.2rem)]">
-              ZERVV <span className="select-none text-volt">Blog</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-[520px] text-lg leading-snug text-aqua/85 sm:text-xl">
-              Discover 10 proven marketing strategies to grow your business in 2027.
-            </p>
-          </div>
+    <div className="bg-white text-ink">
+      <section className="grain relative isolate grid min-h-[440px] place-items-center overflow-hidden bg-[#0E282D] px-5 text-center text-white sm:min-h-[520px] lg:min-h-[360px]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(31,230,7,0.035),transparent_55%)]" aria-hidden="true" />
+        <div className="relative z-10 -translate-y-2 lg:absolute lg:left-1/2 lg:top-[96px] lg:-translate-x-1/2 lg:translate-y-0">
+          <h1 className="select-none text-[clamp(3.2rem,6vw,5.4rem)] font-normal leading-none tracking-[-0.04em]">
+            ZERVV <span className="select-none text-volt">Blog</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[570px] text-base leading-snug text-aqua/85 sm:text-xl">
+            Insights, expert guides and growth strategies from the ZERVV team.
+          </p>
         </div>
       </section>
 
-      <main className="mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-10">
-        <section className="grid grid-cols-1 gap-5 py-8 md:grid-cols-2 lg:grid-cols-3" aria-label="Latest blog articles">
-          {BLOG_POSTS.map(({ slug, category, date, title, description, Icon, accent }) => (
-            <article key={title} className="group overflow-hidden rounded-[16px] border border-aqua/15 bg-[#0d2a36] transition-all duration-300 hover:-translate-y-1 hover:border-volt/50">
+      <main className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-10 lg:pb-20">
+        <div className="border-t border-ink/10 pt-10">
+          <h2 className="text-[clamp(2rem,4vw,3.25rem)] leading-tight tracking-[-0.04em] text-ink">More from ZERVV</h2>
+        </div>
+        <section className="grid grid-cols-1 gap-5 pt-8" aria-label="More blog articles">
+          {remainingPosts.map(({ slug, category, date, title, description, cardTitle, cardDescription, Icon, accent }) => (
+            <article key={slug} className="group mx-auto w-full max-w-[580px] overflow-hidden rounded-[16px] border border-aqua/15 bg-[#0d2a36] transition-all duration-300 hover:-translate-y-1 hover:border-volt/50">
               <div className="relative grid h-[210px] place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(75,151,211,0.35),transparent_23%),linear-gradient(135deg,#b4c3c9_0%,#dce4e6_55%,#8eaec0_100%)]">
                 <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,0.16)_20%,rgba(255,255,255,0.16)_22%,transparent_22%)]" />
                 <div className="relative grid h-[112px] w-[112px] place-items-center rounded-full border border-ink/10 bg-white/35 shadow-[0_24px_40px_rgba(9,24,32,0.18)]">
@@ -109,13 +112,14 @@ export function BlogPage() {
               <div className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-aqua/20 px-3 py-1.5 text-[11px] font-medium text-aqua/90">{category}</span>
-                  <span className="flex items-center gap-1.5 rounded-full border border-aqua/20 px-3 py-1.5 text-[11px] text-aqua/70">
-                    <CalendarDays size={12} /> {date}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-aqua/20 px-3 py-1.5 text-[11px] font-medium text-aqua/70">
+                    <CalendarDays size={12} aria-hidden="true" />
+                    {date}
                   </span>
                 </div>
 
-                <h2 className="mt-5 text-[21px] font-semibold leading-[1.25] text-white">{title}</h2>
-                <p className="mt-4 min-h-[72px] text-sm leading-[1.65] text-aqua/75">{description}</p>
+                <h2 className="mt-5 text-[21px] font-semibold leading-[1.25] text-white">{cardTitle ?? title}</h2>
+                <p className="mt-4 min-h-[72px] text-sm leading-[1.65] text-aqua/75">{cardDescription ?? description}</p>
                 <div className="mt-5 flex items-center gap-3">
                   <div className="grid h-9 w-9 place-items-center rounded-full bg-volt text-xs font-bold text-ink">Z</div>
                   <div>

@@ -11,10 +11,15 @@ import { PaidMediaConsultationCTA } from "@/components/PaidMediaConsultationCTA"
 import { PaidMediaTrustSection, PAID_MEDIA_AD_CLIENT_LOGOS } from "@/components/ClientLogoMarquee";
 import { LinkedInAudienceStats, LinkedInGrowthSection } from "@/components/LinkedInSections";
 import { CustomCodeHeroAnimation } from "@/components/CustomCodeHeroAnimation";
-import { WordPressHeroAnimation } from "@/components/WordPressHeroAnimation";
 import { PHOTO_AWAIS } from "@/assets/team/photos";
 import { Logo } from "@/components/Logo";
 import theVirtualzLogo from "@/assets/client-logos/the-virtualz.webp";
+import affinityCreativeSuite from "@/assets/affinity-creative-suite.png";
+import wordpressCreativeSuite from "@/assets/wordpress-c.png";
+import adobePhotoshopCreativeSuite from "@/assets/adobe-photoshop-creative-suite.png";
+import adobeIllustratorCreativeSuite from "@/assets/adobe-illustrator-creative-suite.png";
+import figmaCreativeSuite from "@/assets/figma-creative-suite.png";
+import canvaCreativeSuite from "@/assets/canva-creative-suite.png";
 
 type Platform = NonNullable<ReturnType<typeof platformBySlug>>;
 
@@ -1395,11 +1400,11 @@ const HUBSPOT_FEATURES = [
 
 const AUTOMATION_PLATFORM_PAGES: Record<string, AutomationPlatformPage> = {
   zapier: {
-    eyebrow: "Zapier · Workflow automation",
+    eyebrow: "",
     title: "Connect every tool",
     accent: "with dependable automation.",
     description: "ZERVV builds Zapier automations that link your favourite tools together, so data moves on its own and tasks happen without anyone lifting a finger.",
-    highlights: ["App integrations", "Reliable workflows", "Clear handoffs"],
+    highlights: [],
     previewLabel: "Lead capture → next best action",
     previewTrigger: "A prospect submits a contact form",
     previewSteps: [
@@ -1550,7 +1555,6 @@ function HubSpotHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">HubSpot · CRM and revenue operations</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Turn HubSpot into a <span className="text-volt">revenue machine</span>
           </h1>
@@ -1560,11 +1564,6 @@ function HubSpotHero({ platform }: { platform: Platform }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get started</Button>
             <Button to="/contact" variant="ghost">Book a call</Button>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>CRM setup</span>
-            <span>Marketing automation</span>
-            <span>Revenue reporting</span>
           </div>
         </div>
         <div className="relative z-10 mx-auto w-full max-w-[620px] px-1 py-6 sm:px-4 sm:py-10">
@@ -1643,11 +1642,10 @@ function HubSpotSections() {
 
   return (
     <>
-      <section className="bg-white pb-16 sm:pb-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-4xl">
-            <p className="eyebrow text-deep/55">HubSpot · CRM and automation</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why HubSpot</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05] text-ink">Why HubSpot</h2>
             <p className="mt-5 text-lg leading-relaxed text-deep/75">
               HubSpot is one of the most widely used CRM platforms for growing B2B and service businesses. Many companies pay for it but use only a fraction of its features. Properly configured, it tracks every lead, automates nurturing and gives clear reporting on what drives revenue, with built-in AI tools to speed up content and sales work.
             </p>
@@ -1660,8 +1658,7 @@ function HubSpotSections() {
       <section className="bg-[#f4f1e8] py-20 text-ink sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="eyebrow text-deep/60">HubSpot services</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,4rem)] leading-[1.05]">What we deliver</h2>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
             <article className="rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6">
@@ -1922,7 +1919,6 @@ function ZapierHubHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">Zapier · Connected automation</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Connect your apps. <span className="text-volt">Automate everything.</span>
           </h1>
@@ -1932,11 +1928,6 @@ function ZapierHubHero({ platform }: { platform: Platform }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="volt">Get started</Button>
             <Button to="/contact" variant="ghost">Book a call</Button>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm font-medium text-aqua/75 sm:text-base">
-            <span>App integrations</span>
-            <span>Automated workflows</span>
-            <span>Reliable handoffs</span>
           </div>
         </div>
 
@@ -1951,7 +1942,7 @@ function ZapierHubHero({ platform }: { platform: Platform }) {
               <circle cx="240" cy="220" r="52" className="zapier-hub-core" />
               {nodes.map(({ x, y, label }, index) => (
                 <g key={label}>
-                  <circle cx={x} cy={y} r="36" className={`zapier-hub-node${index % 2 === 0 ? " zapier-hub-node--pulse" : ""}`} style={{ animationDelay: `${index * 0.35}s` }} />
+                  <circle cx={x} cy={y} r="36" className="zapier-hub-node zapier-hub-node--pulse" style={{ animationDelay: `${index * 2.4}s` }} />
                   <text x={x} y={y + 5} className="zapier-hub-label">{label}</text>
                 </g>
               ))}
@@ -2070,40 +2061,22 @@ function ZapierShowcase() {
 }
 
 function KlaviyoInstantlyHeroVisual() {
-  const outboundRoutes = ["M70 335L300 265", "M70 335L300 335", "M70 335L300 405"];
+  const outboundRoutes = ["M84 220L278 150", "M84 220L278 220", "M84 220L278 290"];
+  const replyRoute = "M278 220L356 220";
 
   return (
-    <svg className="klaviyo-instantly-lanes mx-auto w-full max-w-[500px]" viewBox="0 0 500 440" role="img" aria-label="Klaviyo shoppers move from browsing to buying while Instantly outreach turns prospects into booked meetings">
+    <svg className="klaviyo-instantly-lanes mx-auto w-full max-w-[500px]" viewBox="0 0 500 360" role="img" aria-label="Instantly sends personalized campaigns to prospects, generates replies and books meetings">
       <defs>
-        <path id="kli-ecommerce-route" d="M60 90H440" />
         {outboundRoutes.map((route, index) => <path id={`kli-outbound-route-${index}`} d={route} key={route} />)}
-        <path id="kli-meeting-route" d="M300 335H415" />
+        <path id="kli-reply-route" d={replyRoute} />
       </defs>
-      <text className="klaviyo-instantly-label" x="20" y="30">E-commerce · Klaviyo</text>
-      <path className="klaviyo-instantly-line" d="M60 90H440" />
-      {[
-        { x: 60, label: "Browse" },
-        { x: 180, label: "Email" },
-        { x: 300, label: "SMS" },
-        { x: 440, label: "Buy" },
-      ].map(({ x, label }, index) => (
-        <g key={label}>
-          <circle className="klaviyo-instantly-node klaviyo-instantly-node--glow" style={{ animationDelay: `${index * 1.1}s` }} cx={x} cy="90" r="32" />
-          <text className="klaviyo-instantly-node-label" x={x} y="94">{label}</text>
-        </g>
-      ))}
-      <circle r="6" className="klaviyo-instantly-packet">
-        <animateMotion dur="4s" repeatCount="indefinite"><mpath href="#kli-ecommerce-route" /></animateMotion>
-      </circle>
-
-      <text className="klaviyo-instantly-label" x="20" y="215">B2B outbound · Instantly</text>
       {outboundRoutes.map((route) => <path className="klaviyo-instantly-line" d={route} key={route} />)}
-      <circle className="klaviyo-instantly-send" cx="70" cy="335" r="34" />
-      <text className="klaviyo-instantly-node-label" x="70" y="339">Send</text>
-      {[265, 335, 405].map((y) => (
+      <circle className="klaviyo-instantly-send" cx="84" cy="220" r="34" />
+      <text className="klaviyo-instantly-send-label" x="84" y="224">Campaign</text>
+      {[150, 220, 290].map((y) => (
         <g key={y}>
-          <circle className="klaviyo-instantly-node" cx="300" cy={y} r="26" />
-          <text className="klaviyo-instantly-node-label" x="300" y={y + 4}>Lead</text>
+          <circle className="klaviyo-instantly-node" cx="278" cy={y} r="30" />
+          <text className="klaviyo-instantly-node-label" x="278" y={y + 4}>Prospect</text>
         </g>
       ))}
       {outboundRoutes.map((route, index) => (
@@ -2113,12 +2086,12 @@ function KlaviyoInstantlyHeroVisual() {
           </animateMotion>
         </circle>
       ))}
-      <path className="klaviyo-instantly-line" d="M300 335H415" />
+      <path className="klaviyo-instantly-line" d={replyRoute} />
       <circle r="5" className="klaviyo-instantly-reply-packet">
-        <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#kli-meeting-route" /></animateMotion>
+        <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#kli-reply-route" /></animateMotion>
       </circle>
-      <rect className="klaviyo-instantly-meeting" x="345" y="320" width="140" height="30" rx="15" />
-      <text className="klaviyo-instantly-meeting-label" x="415" y="340">Meeting booked</text>
+      <rect className="klaviyo-instantly-meeting" x="356" y="202" width="132" height="36" rx="18" />
+      <text className="klaviyo-instantly-meeting-label" x="422" y="224">Meeting booked</text>
     </svg>
   );
 }
@@ -2137,7 +2110,6 @@ function KlaviyoInstantlyHero({ platform }: { platform: Platform }) {
             <span className="text-white/30">/</span>
             <span className="text-volt">{platform.name}</span>
           </nav>
-          <p className="eyebrow text-aqua/70">Klaviyo / Instantly · Email and outreach</p>
           <h1 className="mt-6 max-w-2xl text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Automated email that drives <span className="text-volt">sales and pipeline</span>
           </h1>
@@ -2573,7 +2545,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <section className="grain relative isolate overflow-hidden bg-ink text-white">
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
-          <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20 ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "min-h-[calc(100svh-76px)] gap-8 lg:grid-cols-[1.05fr_0.95fr]" : "min-h-[min(740px,calc(100svh-76px))]"}`}>
+          <div className={`relative mx-auto grid max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20 ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "min-h-[calc(100svh-76px)] gap-8 lg:grid-cols-[0.9fr_1.1fr]" : "min-h-[min(740px,calc(100svh-76px))]"}`}>
             <div className={`relative z-10 ${platform.slug === "custom-code" || platform.slug === "wordpress" ? "max-w-3xl" : "max-w-4xl"}`}>
               <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
                 <Link to="/" className="ulink hover:text-white">Home</Link>
@@ -2601,8 +2573,14 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
               </div>
             )}
             {platform.slug === "wordpress" && (
-              <div className="relative z-10 flex min-h-[350px] items-center justify-center sm:min-h-[420px] lg:min-h-[min(58svh,560px)]" data-img-reveal="up">
-                <WordPressHeroAnimation />
+              <div className="relative z-10 mx-auto w-full max-w-[820px] lg:-mr-8 xl:-mr-12" data-img-reveal="right">
+                <img
+                  src={wordpressCreativeSuite}
+                  alt="WordPress website editing and responsive design illustration"
+                  className="h-auto w-full scale-[1.08] object-contain"
+                  fetchPriority="high"
+                  loading="eager"
+                />
               </div>
             )}
           </div>
@@ -2611,7 +2589,7 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
         <section className="grain relative isolate overflow-hidden bg-ink text-white">
           <div className="grid-lines absolute inset-0" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-36 -top-40 h-[620px] w-[620px] rounded-full bg-volt/10 blur-[160px]" aria-hidden="true" />
-          <div className="relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20">
+          <div className={`relative mx-auto grid min-h-[min(740px,calc(100svh-76px))] max-w-[1440px] items-center gap-8 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pb-20 ${platform.slug === "affinity" || platform.slug === "adobe-photoshop" || platform.slug === "adobe-illustrator" || platform.slug === "figma" || platform.slug === "canva" ? "lg:grid-cols-[0.82fr_1.18fr]" : ""}`}>
             <div className="relative z-10 max-w-4xl">
               <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-aqua/70">
                 <Link to="/" className="ulink hover:text-white">Home</Link>
@@ -2631,6 +2609,60 @@ export default function PlatformDetail({ platform }: { platform: Platform }) {
                 <Button to={`/services/${categoryPageSlug(platform.category.key)}`} variant="ghost">Explore Graphic Design services</Button>
               </div>
             </div>
+            {platform.slug === "affinity" && (
+              <div className="relative z-10 mx-auto w-full max-w-[760px] px-2 sm:px-4" data-img-reveal="right">
+                <img
+                  src={affinityCreativeSuite}
+                  alt="Affinity creative suite illustration"
+                  className="block h-auto w-full object-contain"
+                  loading="eager"
+                />
+              </div>
+            )}
+            {platform.slug === "adobe-photoshop" && (
+              <div className="relative z-10 mx-auto w-full max-w-[760px] px-2 sm:px-4" data-img-reveal="right">
+                <img
+                  src={adobePhotoshopCreativeSuite}
+                  alt="Adobe Photoshop creative design illustration"
+                  className="block h-auto w-full object-contain"
+                  fetchPriority="high"
+                  loading="eager"
+                />
+              </div>
+            )}
+            {platform.slug === "adobe-illustrator" && (
+              <div className="relative z-10 mx-auto w-full max-w-[760px] px-2 sm:px-4" data-img-reveal="right">
+                <img
+                  src={adobeIllustratorCreativeSuite}
+                  alt="Adobe Illustrator vector design illustration"
+                  className="block h-auto w-full object-contain"
+                  fetchPriority="high"
+                  loading="eager"
+                />
+              </div>
+            )}
+            {platform.slug === "figma" && (
+              <div className="relative z-10 mx-auto w-full max-w-[760px] px-2 sm:px-4" data-img-reveal="right">
+                <img
+                  src={figmaCreativeSuite}
+                  alt="Figma collaborative design illustration"
+                  className="block h-auto w-full object-contain"
+                  fetchPriority="high"
+                  loading="eager"
+                />
+              </div>
+            )}
+            {platform.slug === "canva" && (
+              <div className="relative z-10 mx-auto w-full max-w-[760px] px-2 sm:px-4" data-img-reveal="right">
+                <img
+                  src={canvaCreativeSuite}
+                  alt="Canva design platform illustration"
+                  className="block h-auto w-full object-contain"
+                  fetchPriority="high"
+                  loading="eager"
+                />
+              </div>
+            )}
           </div>
         </section>
       ) : automationPage ? (

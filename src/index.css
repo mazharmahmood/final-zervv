@@ -1,5 +1,66 @@
 @import "tailwindcss";
 
+.agency-gradient-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid rgb(223 242 245 / 14%);
+  border-radius: 999px;
+  background: linear-gradient(110deg, rgb(255 255 255 / 5%), rgb(31 230 7 / 7%), rgb(255 255 255 / 5%));
+  box-shadow: inset 0 0 24px rgb(31 230 7 / 5%);
+  backdrop-filter: blur(12px);
+}
+.agency-gradient-label__dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #1fe607;
+  box-shadow: 0 0 0 4px rgb(31 230 7 / 10%), 0 0 16px rgb(31 230 7 / 55%);
+  animation: agency-dot-pulse 2.4s ease-in-out infinite;
+}
+.agency-gradient-label__text {
+  background: linear-gradient(90deg, #dff2f5, #1fe607, #dff2f5, #1fe607);
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: agency-gradient-flow 5s linear infinite;
+}
+.agency-gradient-label__line {
+  width: 28px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, #1fe607, transparent);
+  transform-origin: left;
+  animation: agency-line-breathe 2.4s ease-in-out infinite;
+}
+@keyframes agency-gradient-flow {
+  to { background-position: 300% 0; }
+}
+@keyframes agency-dot-pulse {
+  50% { transform: scale(.72); box-shadow: 0 0 0 7px rgb(31 230 7 / 4%), 0 0 22px rgb(31 230 7 / 70%); }
+}
+@keyframes agency-line-breathe {
+  50% { opacity: .45; transform: scaleX(.55); }
+}
+@media (max-width: 420px) {
+  .agency-gradient-label { gap: 9px; padding-right: 11px; }
+  .agency-gradient-label__text { font-size: .61rem; letter-spacing: .16em; }
+  .agency-gradient-label__line { width: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agency-gradient-label__dot,
+  .agency-gradient-label__text,
+  .agency-gradient-label__line { animation: none; }
+}
+
 /* Shared page container width and responsive side gutters. */
 :root {
   --site-container-max: 1440px;
@@ -479,7 +540,6 @@
     animation: none;
   }
 }
-
 /* GoHighLevel CRM pipeline preview */
 .ghl-pipeline-card {
   background: rgb(255 255 255 / 4%);
@@ -988,7 +1048,7 @@
   stroke-width: 2;
 }
 .zapier-hub-node--pulse {
-  animation: zapier-node-pulse 2.4s ease-in-out infinite;
+  animation: zapier-hub-node-sequence 14.4s ease-in-out infinite;
 }
 .zapier-hub-label {
   fill: #f7ffff;
@@ -1005,6 +1065,10 @@
 @keyframes zapier-node-pulse {
   0%, 100% { stroke: rgb(120 193 197 / 40%); }
   50% { stroke: #1fe607; }
+}
+@keyframes zapier-hub-node-sequence {
+  0%, 16.66% { stroke: #1fe607; }
+  16.67%, 100% { stroke: rgb(120 193 197 / 40%); }
 }
 .zapier-app-marquee {
   overflow: hidden;
@@ -1163,7 +1227,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .zapier-hub-ring,
-  .zapier-hub-node--pulse,
   .zapier-app-track,
   .zapier-copy-change,
   .zapier-spinner,
@@ -1173,6 +1236,10 @@
   .zapier-ai-demo > div,
   .zapier-monitor-demo span::before {
     animation: none;
+  }
+  .zapier-hub-node--pulse {
+    animation: none;
+    stroke: #1fe607;
   }
   .zapier-ai-demo > div { opacity: 1; }
 }
@@ -3067,6 +3134,87 @@ p { font-family: var(--font-sans); }
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; z-index: 1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.blog-article-featured-image::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, rgba(190,190,190,.72) 0, rgba(190,190,190,.42) 20%, transparent 34%);
+  content: "";
+  mix-blend-mode: saturation;
+  pointer-events: none;
+}
+.article-half-card {
+  background: linear-gradient(180deg, #0e282d 0%, #0e282d 50%, #fff 50%, #fff 100%);
+}
+.blog-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  background: #fff;
+}
+.blog-hero-grid__background {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  overflow: hidden;
+  background: #142b30;
+}
+.blog-hero-grid__text {
+  grid-column: 1;
+  grid-row: 1;
+  width: calc(100% - 32px);
+  max-width: 1133px;
+  margin: 0 auto 0 16px;
+  padding: 112px 0 64px;
+}
+.blog-hero-grid__image {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  align-self: start;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  min-width: 0;
+}
+.blog-hero-grid__image figure {
+  width: 100%;
+  max-width: 1064px;
+}
+@media (min-width: 640px) {
+  .blog-hero-grid__text {
+    width: calc(100% - 64px);
+    margin-left: 32px;
+    padding-top: 128px;
+    padding-inline: 0;
+  }
+  .blog-hero-grid__image {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-hero-grid__image {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-hero-grid__text {
+    width: calc(100% - 80px);
+    margin-left: 40px;
+  }
+  .blog-hero-grid__image {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1440px) {
+  .blog-hero-grid__text {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 40px;
+  }
+}
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
 @keyframes web-preview-float {
@@ -3192,17 +3340,22 @@ body::-webkit-scrollbar,
   font: 600 12px var(--font-sans);
 }
 .klaviyo-instantly-send {
-  fill: #1fe607;
+  fill: var(--color-volt);
+}
+.klaviyo-instantly-send-label {
+  fill: #09272c;
+  font: 700 10.5px var(--font-sans);
+  text-anchor: middle;
 }
 .klaviyo-instantly-packet,
 .klaviyo-instantly-reply-packet {
   fill: var(--color-aqua);
 }
 .klaviyo-instantly-outbound-packet {
-  fill: #1fe607;
+  fill: var(--color-volt);
 }
 .klaviyo-instantly-meeting {
-  fill: #1fe607;
+  fill: var(--color-aqua);
 }
 .klaviyo-instantly-meeting-label {
   fill: #09272c;
